@@ -1,0 +1,10 @@
+<app-controls>
+    <p>{{ i18n('ui.editHint') }}</p>
+    <ax-data-grid
+        caption="{{ i18n('ui.cities') }}"
+        [columns]="columns()"
+        [(rows)]="cities"
+        saveLabel="{{ i18n('ui.save') }}"
+        cancelLabel="{{ i18n('ui.cancel') }}">
+    </ax-data-grid>
+</app-controls>

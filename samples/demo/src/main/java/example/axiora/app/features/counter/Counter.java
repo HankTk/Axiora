@@ -18,7 +18,13 @@ import io.axiora.ui.AxTooltip.AxTooltip;
 import static io.axiora.reactive.Signals.*;
 
 @Component(
-    imports = { AxCard.class, AxProgress.class, AxButton.class, AxTooltip.class },
+    imports =
+    {
+        AxCard.class,
+        AxProgress.class,
+        AxButton.class,
+        AxTooltip.class
+    },
     selector = "app-counter",
     templateUrl = "counter.html",
     styleUrl = "counter.css"

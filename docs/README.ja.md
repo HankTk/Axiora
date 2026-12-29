@@ -223,19 +223,19 @@ Java のクラス名とファイル名は PascalCase とし、末尾に `Compone
 
 ナビバー（`ax-navbar`）は幅 640 CSS ピクセル以下で折りたたみ表示になります。ユーザー一覧（`ax-pagination`）は 1 ページ 5 件です。初期状態から 3 人追加すると 2 ページ目に移ります。ユーザー詳細のパンくず（`ax-breadcrumb`）から一覧やデモに戻れます。
 
-**UI 部品 → タスク設定** で、ドロップダウン（`ax-dropdown`）から優先度を選び、折りたたみ欄（`ax-collapse`）で下書きを編集できます。各優先度の説明はアコーディオン（`ax-accordion`）に表示します。優先度と下書きは「タスク」と共有します。矢印キー、Esc キー、フォーカス制御を有効にするには、[各部品のスクリプト](BOOTSTRAP.md#disclosure-and-selection)をルートの `globalScriptUrls` に登録します。
+**UI 部品 → 組み合わせ例 → タスク設定** で、ドロップダウン（`ax-dropdown`）から優先度を選び、折りたたみ欄（`ax-collapse`）で下書きを編集できます。各優先度の説明はアコーディオン（`ax-accordion`）に表示します。優先度と下書きは「タスク」と共有します。矢印キー、Esc キー、フォーカス制御を有効にするには、[各部品のスクリプト](BOOTSTRAP.md#disclosure-and-selection)をルートの `globalScriptUrls` に登録します。
 
-カウンターの増減ボタンには `ax-tooltip` を使っています。**UI 部品 → タスク** では「入力ヘルプ」で `ax-popover` が開き、タスクを追加すると `ax-toast` が表示されます。通知は既定で5秒後に閉じます。ポインターやフォーカスが通知内にある間はタイマーが停止し、外れると再開します。[部品ごとのスクリプトと設定例](BOOTSTRAP.md#tooltips-popovers-and-toasts)を参照してください。
+カウンターの増減ボタンには `ax-tooltip` を使っています。**UI 部品 → 組み合わせ例 → タスク** では「入力ヘルプ」で `ax-popover` が開き、タスクを追加すると `ax-toast` が表示されます。通知は既定で5秒後に閉じます。ポインターやフォーカスが通知内にある間はタイマーが停止し、外れると再開します。[部品ごとのスクリプトと設定例](BOOTSTRAP.md#tooltips-popovers-and-toasts)を参照してください。
 
-**UI 部品 → 使い方** では、カルーセル（`ax-carousel`）の左右のボタンまたは矢印キーで項目を選びます。「詳しい手順を見る」を押すと、選択した項目のサイドパネル（`ax-offcanvas`）が開きます。パネル内をスクロールすると、目次（`ax-scrollspy`）とスライドが連動します。Esc キーでパネルを閉じると、元のボタンにフォーカスが戻ります。[スクリプトの登録と使用例](BOOTSTRAP.md#offcanvas-carousel-and-scrollspy)を参照してください。
+**UI 部品 → 組み合わせ例 → 使い方** では、カルーセル（`ax-carousel`）の左右のボタンまたは矢印キーで項目を選びます。「詳しい手順を見る」を押すと、選択した項目のサイドパネル（`ax-offcanvas`）が開きます。パネル内をスクロールすると、目次（`ax-scrollspy`）とスライドが連動します。Esc キーでパネルを閉じると、元のボタンにフォーカスが戻ります。[スクリプトの登録と使用例](BOOTSTRAP.md#offcanvas-carousel-and-scrollspy)を参照してください。
 
-Demo の **UI 部品**（`/ui`）で、タスクの追加と優先度による絞り込みを試せます。データはこの画面を離れると消えます。
+Demo の **UI 部品**（`/ui`）では、選択欄から部品ごとのサンプルを開けます。初期表示の AxButton（`/ui/button`）では、色、アウトライン、ボタンの状態を比較できます。**組み合わせ例**（`/ui/examples`）ではタスクの追加と優先度による絞り込みを試せます。データはこの画面を離れると消えます。
 
 JavaFX アプリの Gradle 依存関係に `implementation project(':axiora-ui')` を追加します。別プロジェクトでは `./gradle/gradlew repositoryZip` で生成した Maven リポジトリを設定し、`implementation 'io.axiora:axiora-ui:1.0.0'` を追加します。部品の CSS は JAR に含まれ、Bootstrap は不要です。
 
 各部品の Java、HTML、CSS はクラス名と同じフォルダーにまとめます。例えば `libraries/ui/src/main/java/io/axiora/ui/AxDataGrid/` には `AxDataGrid.java`、`ax-data-grid.html`、`ax-data-grid.css` を配置します。
 
-親の Java クラスで部品ごとのパッケージからクラスをインポートし（例 `import io.axiora.ui.AxDataGrid.AxDataGrid;`）、`@Component` の `imports` に登録します。次の例は [Controls.java](../samples/demo/src/main/java/example/axiora/app/pages/controls/Controls.java) と [controls.html](../samples/demo/src/main/java/example/axiora/app/pages/controls/controls.html) の簡略版です。
+親の Java クラスで部品ごとのパッケージからクラスをインポートし（例 `import io.axiora.ui.AxDataGrid.AxDataGrid;`）、`@Component` の `imports` に登録します。次の例は [CombinedExample.java](../samples/demo/src/main/java/example/axiora/app/pages/controls/CombinedExample/CombinedExample.java) と [combined-example.html](../samples/demo/src/main/java/example/axiora/app/pages/controls/CombinedExample/combined-example.html) の簡略版です。
 
 ```java
 @Component(

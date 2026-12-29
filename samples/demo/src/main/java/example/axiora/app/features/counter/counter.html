@@ -3,40 +3,120 @@
     Displays the count and its double with controls to increment, decrement, or reset the count.
 -->
 
-<ax-card cardClass="panel" class="counter">
-    <div class="heading d-flex align-items-center mb-4">
-        <i class="bi bi-activity" aria-hidden="true"></i>
+<ax-card
+    cardClass="panel"
+    class="counter">
+    <div
+        class="heading d-flex align-items-center mb-4">
+        <i
+            class="bi bi-activity"
+            aria-hidden="true">
+        </i>
         <h2>{{ i18n('counter.title') }}</h2>
-        <ax-button class="ms-auto" buttonClass="btn btn-sm quiet" (action)="reset()" [disabled]="count() == 0"
-                   iconClass="bi bi-arrow-counterclockwise" label="{{ i18n('counter.reset') }}"></ax-button>
+        <ax-button
+            class="ms-auto"
+            buttonClass="btn btn-sm quiet"
+            (action)="reset()"
+            [disabled]="count() == 0"
+            iconClass="bi bi-arrow-counterclockwise"
+            label="{{ i18n('counter.reset') }}">
+        </ax-button>
     </div>
-    <div class="display">
-        <svg class="rings" viewBox="0 0 320 250" aria-hidden="true">
-            <g fill="none" stroke="#75fbd2" transform="rotate(-35 230 150)">
-                <ellipse cx="230" cy="150" rx="80" ry="46"/>
-                <ellipse cx="230" cy="150" rx="96" ry="56"/>
-                <ellipse cx="230" cy="150" rx="112" ry="66"/>
-                <ellipse cx="230" cy="150" rx="128" ry="76"/>
-                <ellipse cx="230" cy="150" rx="144" ry="86"/>
-                <ellipse cx="230" cy="150" rx="160" ry="96"/>
-                <ellipse cx="230" cy="150" rx="176" ry="106"/>
-                <ellipse cx="230" cy="150" rx="192" ry="116"/>
+    <div
+        class="display">
+        <svg
+            class="rings"
+            viewBox="0 0 320 250"
+            aria-hidden="true">
+            <g
+                fill="none"
+                stroke="#75fbd2"
+                transform="rotate(-35 230 150)">
+                <ellipse
+                    cx="230"
+                    cy="150"
+                    rx="80"
+                    ry="46"/>
+                <ellipse
+                    cx="230"
+                    cy="150"
+                    rx="96"
+                    ry="56"/>
+                <ellipse
+                    cx="230"
+                    cy="150"
+                    rx="112"
+                    ry="66"/>
+                <ellipse
+                    cx="230"
+                    cy="150"
+                    rx="128"
+                    ry="76"/>
+                <ellipse
+                    cx="230"
+                    cy="150"
+                    rx="144"
+                    ry="86"/>
+                <ellipse
+                    cx="230"
+                    cy="150"
+                    rx="160"
+                    ry="96"/>
+                <ellipse
+                    cx="230"
+                    cy="150"
+                    rx="176"
+                    ry="106"/>
+                <ellipse
+                    cx="230"
+                    cy="150"
+                    rx="192"
+                    ry="116"/>
             </g>
         </svg>
         <span>{{ i18n('counter.current') }}</span>
-        <strong [class.positive]="count() > 10">{{ count() }}</strong>
-        <div class="computed"><span>{{ i18n('counter.double') }}</span> <b>{{ doubleCount() }}</b></div>
+        <strong
+            [class.positive]="count() > 10">
+            {{ count() }}
+        </strong>
+        <div
+            class="computed">
+            <span>{{ i18n('counter.double') }}</span>
+            <b>{{ doubleCount() }}</b>
+        </div>
     </div>
-    <ax-progress [value]="count()" [max]="10" label="{{ i18n('counter.progress') }}"></ax-progress>
-    <div class="actions d-flex gap-3">
-        <ax-tooltip text="{{ i18n('counter.decrement') }}">
-            <ax-button variant="secondary" [outline]="true" (action)="decrement()"
-                       ariaLabel="{{ i18n('counter.decrement') }}" iconClass="bi bi-dash-lg"></ax-button>
+    <ax-progress
+        [value]="count()"
+        [max]="10"
+        label="{{ i18n('counter.progress') }}">
+    </ax-progress>
+    <div
+        class="actions d-flex gap-3">
+        <ax-tooltip
+            text="{{ i18n('counter.decrement') }}">
+            <ax-button
+                variant="secondary"
+                [outline]="true"
+                (action)="decrement()"
+                ariaLabel="{{ i18n('counter.decrement') }}"
+                iconClass="bi bi-dash-lg">
+            </ax-button>
         </ax-tooltip>
-        <ax-tooltip text="{{ i18n('counter.increment') }}">
-            <ax-button class="increment" variant="primary" buttonClass="primary" (action)="increment()"
-                       ariaLabel="{{ i18n('counter.increment') }}" iconClass="bi bi-plus-lg"></ax-button>
+        <ax-tooltip
+            text="{{ i18n('counter.increment') }}">
+            <ax-button
+                class="increment"
+                variant="primary"
+                buttonClass="primary"
+                (action)="increment()"
+                ariaLabel="{{ i18n('counter.increment') }}"
+                iconClass="bi bi-plus-lg">
+            </ax-button>
         </ax-tooltip>
     </div>
-    <p class="notice" *axIf="count() > 10">{{ i18n('counter.notice') }}</p>
+    <p
+        class="notice"
+        *axIf="count() > 10">
+        {{ i18n('counter.notice') }}
+    </p>
 </ax-card>

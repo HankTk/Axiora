@@ -25,7 +25,15 @@ import java.util.List;
 import java.util.NoSuchElementException;
 
 @Component(
-    imports = { AxAlert.class, AxBreadcrumb.class, AxButton.class, AxCard.class, AxPlaceholder.class, AxSpinner.class },
+    imports =
+    {
+        AxAlert.class,
+        AxBreadcrumb.class,
+        AxButton.class,
+        AxCard.class,
+        AxPlaceholder.class,
+        AxSpinner.class
+    },
     selector = "app-user-detail",
     templateUrl = "user-detail.html"
 )

@@ -1,0 +1,32 @@
+<app-controls>
+    <ax-button
+        variant="primary"
+        label="{{ i18n('ui.open') }}"
+        (action)="show()">
+    </ax-button>
+    <ax-modal
+        [(open)]="open"
+        labelledBy="sample-title"
+        [centered]="true">
+        <div
+            class="modal-header">
+            <h3
+                id="sample-title"
+                class="modal-title">
+                {{ i18n('ui.help') }}
+            </h3>
+        </div>
+        <div
+            class="modal-body">
+            {{ i18n('ui.helpText') }}
+        </div>
+        <div
+            class="modal-footer">
+            <ax-button
+                variant="primary"
+                label="{{ i18n('about.close') }}"
+                data-bs-dismiss="modal">
+            </ax-button>
+        </div>
+    </ax-modal>
+</app-controls>

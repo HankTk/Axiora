@@ -1,0 +1,10 @@
+<app-controls>
+    <ax-pagination
+        [pageCount]="5"
+        [(page)]="page"
+        label="{{ i18n('ui.list') }}"
+        previousLabel="{{ i18n('ui.previous') }}"
+        nextLabel="{{ i18n('ui.next') }}">
+    </ax-pagination>
+    <output>{{ page() }} / 5</output>
+</app-controls>

@@ -1,0 +1,63 @@
+<app-controls>
+    <section
+        class="variants">
+        <h3>{{ i18n('ui.variants') }}</h3>
+        <div
+            class="buttons">
+            <ax-button
+                *axFor="let color of colors"
+                [variant]="color"
+                [label]="color">
+            </ax-button>
+            <ax-button
+                variant="link"
+                label="link">
+            </ax-button>
+        </div>
+    </section>
+    <section
+        class="outlines">
+        <h3>{{ i18n('ui.outline') }}</h3>
+        <div
+            class="buttons">
+            <ax-button
+                *axFor="let color of colors"
+                [variant]="color"
+                [outline]="true"
+                [label]="color">
+            </ax-button>
+        </div>
+    </section>
+    <section
+        class="states">
+        <h3>{{ i18n('ui.states') }}</h3>
+        <div
+            class="buttons">
+            <ax-button
+                variant="primary"
+                label="{{ i18n('ui.normal') }}">
+            </ax-button>
+            <ax-button
+                variant="primary"
+                [active]="true"
+                label="{{ i18n('ui.active') }}">
+            </ax-button>
+            <ax-button
+                variant="primary"
+                [disabled]="true"
+                label="{{ i18n('ui.disabled') }}">
+            </ax-button>
+            <ax-button
+                variant="primary"
+                [toggle]="true"
+                [(pressed)]="pressed"
+                label="{{ i18n('ui.toggle') }}">
+            </ax-button>
+            <output
+                aria-live="polite">
+                aria-pressed = {{ pressed() }}
+            </output>
+        </div>
+        <p>{{ i18n('ui.hoverHint') }}</p>
+    </section>
+</app-controls>

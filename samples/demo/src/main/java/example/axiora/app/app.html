@@ -4,18 +4,58 @@
 -->
 
 <app-header></app-header>
-<main class="container-fluid wrap">
-    <ax-navbar label="{{ i18n('nav.label') }}" toggleLabel="{{ i18n('nav.menu') }}">
-        <a routerLink="/">{{ i18n('nav.home') }}</a>
-        <a routerLink="/users">{{ i18n('users.title') }}</a>
-        <a routerLink="/ui">{{ i18n('ui.title') }}</a>
-        <ax-button class="ms-auto" buttonClass="btn btn-sm quiet" (action)="back()" [disabled]="!router.canGoBack"
-                   ariaLabel="{{ i18n('nav.back') }}" title="{{ i18n('nav.back') }}"
-                   iconClass="bi bi-arrow-left"></ax-button>
-        <ax-button buttonClass="btn btn-sm quiet" (action)="forward()" [disabled]="!router.canGoForward"
-                   ariaLabel="{{ i18n('nav.forward') }}" title="{{ i18n('nav.forward') }}"
-                   iconClass="bi bi-arrow-right"></ax-button>
+<div
+    class="layout">
+    <ax-navbar
+        class="sidebar"
+        label="{{ i18n('nav.label') }}"
+        toggleLabel="{{ i18n('nav.menu') }}">
+        <a
+            routerLink="/">
+            <i
+                class="bi bi-house-door"
+                aria-hidden="true">
+            </i>
+            {{ i18n('nav.home') }}
+        </a>
+        <a
+            routerLink="/users">
+            <i
+                class="bi bi-people"
+                aria-hidden="true">
+            </i>
+            {{ i18n('users.title') }}
+        </a>
+        <a
+            routerLink="/ui">
+            <i
+                class="bi bi-grid"
+                aria-hidden="true">
+            </i>
+            {{ i18n('ui.title') }}
+        </a>
+        <div
+            class="history">
+            <ax-button
+                buttonClass="btn btn-sm quiet"
+                (action)="back()"
+                [disabled]="!router.canGoBack"
+                ariaLabel="{{ i18n('nav.back') }}"
+                title="{{ i18n('nav.back') }}"
+                iconClass="bi bi-arrow-left">
+            </ax-button>
+            <ax-button
+                buttonClass="btn btn-sm quiet"
+                (action)="forward()"
+                [disabled]="!router.canGoForward"
+                ariaLabel="{{ i18n('nav.forward') }}"
+                title="{{ i18n('nav.forward') }}"
+                iconClass="bi bi-arrow-right">
+            </ax-button>
+        </div>
     </ax-navbar>
-    <router-outlet></router-outlet>
+    <main>
+        <router-outlet></router-outlet>
+    </main>
     <footer>{{ i18n('app.footer') }}</footer>
-</main>
+</div>

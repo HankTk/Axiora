@@ -22,7 +22,15 @@ import io.axiora.ui.AxTextField.AxTextField;
 import java.util.List;
 
 @Component(
-    imports = { AxCard.class, AxListGroup.class, AxBadge.class, AxButton.class, AxPagination.class, AxTextField.class },
+    imports =
+    {
+        AxCard.class,
+        AxListGroup.class,
+        AxBadge.class,
+        AxButton.class,
+        AxPagination.class,
+        AxTextField.class
+    },
     selector = "app-user-list",
     templateUrl = "user-list.html",
     styleUrl = "user-list.css"

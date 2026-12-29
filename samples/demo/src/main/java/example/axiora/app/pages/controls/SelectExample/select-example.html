@@ -1,0 +1,8 @@
+<app-controls>
+    <ax-select
+        label="{{ i18n('ui.priority') }}"
+        [options]="options"
+        [(value)]="priority">
+    </ax-select>
+    <output>{{ priority() }}</output>
+</app-controls>

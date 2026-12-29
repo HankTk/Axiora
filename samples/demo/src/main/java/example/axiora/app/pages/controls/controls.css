@@ -1,30 +1,46 @@
-h1 { font-size: 1.55rem; margin-bottom: 6px; }
-.entry {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 9rem auto;
-    align-items: end;
-    gap: 16px;
-    margin: 24px 0;
-}
-ax-table { display: block; width: 100%; overflow-x: auto; margin-top: 14px; }
-@media (max-width: 640px) {
-    .entry { grid-template-columns: 1fr; }
+.toolbar
+{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
-ax-tabs { display: block; margin: 16px 0 24px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.examples, .browser { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr); gap: 24px; }
-aside { background: #f3f7fa; border-radius: 10px; padding: 16px; }
-h2 { font-size: 1.1rem; margin-bottom: 12px; }
-output { margin-top: 18px; font-weight: 600; color: var(--accent); }
-ax-data-grid { display: block; margin-bottom: 20px; }
-@media (max-width: 760px) {
-    .examples, .browser { grid-template-columns: minmax(0, 1fr); }
+h1
+{
+    font-size: 1.55rem;
+    margin-right: auto;
 }
 
-.settings { max-width: 42rem; padding-bottom: 1rem; }
-.settings ax-collapse { margin: 1rem 0; }
-.settings ax-text-field { width: 100%; }
-.task-options { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
-.tour { max-width: 42rem; }
-.read-more { margin-top: 1rem; }
-.tour ax-scrollspy { --ax-scrollspy-height: min(32rem, 65vh); }
+h2
+{
+    font-size: 1.25rem;
+    margin: 12px 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+ax-select
+{
+    width: 15rem;
+    max-width: 100%;
+}
+
+a
+{
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.sample
+{
+    min-width: 0;
+}
+
+@media (max-width: 640px)
+{
+    h1, ax-select
+    {
+        width: 100%;
+    }
+}

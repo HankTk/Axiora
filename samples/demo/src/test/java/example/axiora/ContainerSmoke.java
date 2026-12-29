@@ -15,7 +15,14 @@ import static io.axiora.reactive.Signals.signal;
 @Component(
     selector = "test-containers",
     templateUrl = "containers.html",
-    imports = { AxCard.class, AxListGroup.class, AxButtonGroup.class, AxButton.class, AxPlaceholder.class }
+    imports =
+    {
+        AxCard.class,
+        AxListGroup.class,
+        AxButtonGroup.class,
+        AxButton.class,
+        AxPlaceholder.class
+    }
 )
 public class ContainerSmoke
 {

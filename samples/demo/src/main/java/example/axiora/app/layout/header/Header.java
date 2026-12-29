@@ -22,7 +22,13 @@ import static io.axiora.reactive.Signals.computed;
 import static io.axiora.reactive.Signals.signal;
 
 @Component(
-    imports = { AxButtonGroup.class, AxCloseButton.class, AxButton.class, AxModal.class },
+    imports =
+    {
+        AxButtonGroup.class,
+        AxCloseButton.class,
+        AxButton.class,
+        AxModal.class
+    },
     selector = "app-header",
     templateUrl = "header.html",
     styleUrl = "header.css",

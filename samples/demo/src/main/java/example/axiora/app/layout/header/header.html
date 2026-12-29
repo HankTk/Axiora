@@ -4,36 +4,96 @@
 -->
 
 <header>
-    <div class="container-fluid wrap bar d-flex align-items-center">
-        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-            <rect width="36" height="36" rx="11" fill="#083e40"/>
-            <path d="M5 28 15 8h6L11 28z" fill="#fff"/>
-            <path d="M15 8h6l10 20h-6l-2-4h-9l2-4h5z" fill="#61e5bb"/>
+    <div
+        class="bar d-flex align-items-center">
+        <svg
+            width="36"
+            height="36"
+            viewBox="0 0 36 36"
+            aria-hidden="true">
+            <rect
+                width="36"
+                height="36"
+                rx="11"
+                fill="#083e40"/>
+            <path
+                d="M5 28 15 8h6L11 28z"
+                fill="#fff"/>
+            <path
+                d="M15 8h6l10 20h-6l-2-4h-9l2-4h5z"
+                fill="#61e5bb"/>
         </svg>
         <b>{{ title() }}</b>
-        <span class="subtitle">{{ i18n(subtitle) }}</span>
-        <ax-button class="version" buttonClass="btn btn-sm" data-bs-toggle="modal" data-bs-target="#about-axiora"
-                   ariaLabel="{{ i18n('about.title') }}" iconClass="bi bi-info-circle" label="v1.0.0"></ax-button>
-        <ax-button-group class="languages" label="{{ i18n('header.language') }}">
-            <ax-button buttonClass="btn btn-sm" lang="en" (action)="setLanguage('en')" [pressed]="!japanese()"
-                       label="{{ i18n('language.english') }}"></ax-button>
-            <ax-button buttonClass="btn btn-sm" lang="ja" (action)="setLanguage('ja')" [pressed]="japanese()"
-                       label="{{ i18n('language.japanese') }}"></ax-button>
+        <span
+            class="subtitle">
+            {{ i18n(subtitle) }}
+        </span>
+        <ax-button
+            class="version"
+            buttonClass="btn btn-sm"
+            data-bs-toggle="modal"
+            data-bs-target="#about-axiora"
+            ariaLabel="{{ i18n('about.title') }}"
+            iconClass="bi bi-info-circle"
+            label="v1.0.0">
+        </ax-button>
+        <ax-button-group
+            class="languages"
+            label="{{ i18n('header.language') }}">
+            <ax-button
+                buttonClass="btn btn-sm"
+                lang="en"
+                (action)="setLanguage('en')"
+                [pressed]="!japanese()"
+                label="{{ i18n('language.english') }}">
+            </ax-button>
+            <ax-button
+                buttonClass="btn btn-sm"
+                lang="ja"
+                (action)="setLanguage('ja')"
+                [pressed]="japanese()"
+                label="{{ i18n('language.japanese') }}">
+            </ax-button>
         </ax-button-group>
     </div>
 </header>
-
-<ax-modal modalId="about-axiora" labelledBy="about-title" describedBy="about-description"
-          [centered]="true" [(open)]="aboutOpen">
-    <div class="modal-header">
-        <h2 id="about-title" class="modal-title">{{ i18n('about.title') }}</h2>
-        <ax-close-button class="ms-auto" data-bs-dismiss="modal" label="{{ i18n('about.close') }}"></ax-close-button>
+<ax-modal
+    modalId="about-axiora"
+    labelledBy="about-title"
+    describedBy="about-description"
+    [centered]="true"
+    [(open)]="aboutOpen">
+    <div
+        class="modal-header">
+        <h2
+            id="about-title"
+            class="modal-title">
+            {{ i18n('about.title') }}
+        </h2>
+        <ax-close-button
+            class="ms-auto"
+            data-bs-dismiss="modal"
+            label="{{ i18n('about.close') }}">
+        </ax-close-button>
     </div>
-    <div class="modal-body">
-        <p class="mb-2" id="about-description">{{ i18n('about.description') }}</p>
-        <small class="text-body-secondary">Axiora 1.0.0 · Bootstrap 5.3.9</small>
+    <div
+        class="modal-body">
+        <p
+            class="mb-2"
+            id="about-description">
+            {{ i18n('about.description') }}
+        </p>
+        <small
+            class="text-body-secondary">
+            Axiora 1.0.0 · Bootstrap 5.3.9
+        </small>
     </div>
-    <div class="modal-footer">
-        <ax-button variant="primary" data-bs-dismiss="modal" label="{{ i18n('about.close') }}"></ax-button>
+    <div
+        class="modal-footer">
+        <ax-button
+            variant="primary"
+            data-bs-dismiss="modal"
+            label="{{ i18n('about.close') }}">
+        </ax-button>
     </div>
 </ax-modal>

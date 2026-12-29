@@ -124,6 +124,8 @@ public final class RenderingSmoke
             page.update(app -> app.router.navigate("/users"));
             page.assertText(".users .number", "2");
             page.click("nav a:last-of-type");
+            verifyCatalog(page);
+            page.click("a[href='/ui/examples']");
             page.assertAttribute("ax-alert .alert-info", "role", "alert");
             page.assertAttribute("ax-alert ax-close-button button", "aria-label", "Close");
             page.click("ax-alert ax-close-button button");
@@ -195,9 +197,57 @@ public final class RenderingSmoke
         }
     }
 
+    private static void verifyCatalog(ComponentFixture<App> page)
+    {
+        page.await("edge-to-edge controls layout", () -> Boolean.TRUE.equals(page.evaluate("""
+                (() => {
+                    const box = selector => document.querySelector(selector).getBoundingClientRect();
+                    return box('.sidebar').left === 0 &&
+                        box('.sidebar').right === box('main').left &&
+                        box('main').top === box('header').bottom &&
+                        box('main').right === document.documentElement.clientWidth;
+                })()
+                """)));
+        page.assertText(".catalog h2", "AxButton");
+        page.assertText(".states button:disabled", "Disabled");
+        page.assertText(".states button.active:not([aria-pressed])", "Active");
+        for (String color : new String[]
+        {
+            "primary", "secondary", "success", "danger", "warning", "info", "light", "dark"
+        })
+        {
+            page.assertText(".variants .btn-" + color, color);
+            page.assertText(".outlines .btn-outline-" + color, color);
+        }
+        page.assertText(".variants .btn-link", "link");
+        page.click(".states button[aria-pressed]");
+        page.assertText(".states output", "aria-pressed = false");
+        page.click(".states button[aria-pressed]");
+        page.assertText(".states output", "aria-pressed = true");
+        page.click("ax-button[lang=ja] button");
+        page.assertText(".states button:disabled", "無効");
+        page.click("ax-button[lang=en] button");
+        String options = page.evaluate("Array.from(document.querySelectorAll('.toolbar option'), o => o.value).join(',')").toString();
+        if (options.split(",").length != 34)
+        {
+            throw new AssertionError("Incomplete component catalog: " + options);
+        }
+        for (String name : options.split(","))
+        {
+            page.evaluate("document.querySelector('.toolbar select').value = '" + name + "'");
+            page.dispatch(".toolbar select", "change");
+            page.assertText(".catalog h2", name);
+            String tag = name.replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase(java.util.Locale.ROOT);
+            if (!Boolean.TRUE.equals(page.evaluate("!!document.querySelector('.sample " + tag + "')")))
+            {
+                throw new AssertionError("Missing sample for " + name);
+            }
+        }
+    }
+
     private static void verifyTour(ComponentFixture<App> page)
     {
-        page.update(app -> app.router.navigate("/ui"));
+        page.update(app -> app.router.navigate("/ui/examples"));
         page.click("ax-button[lang=ja] button");
         page.click("ax-tabs [role=tablist] button:last-child");
         page.assertText("ax-tabs [role=tablist] .active", "使い方");
@@ -273,7 +323,28 @@ public final class RenderingSmoke
     {
         page.click("ax-button[lang=en] button");
         page.assertAttribute("ax-navbar a[href='/']", "aria-current", "page");
-        page.setWindowWidth(560);
+        for (int width : new int[]
+        {
+            1400, 1024, 560
+        })
+        {
+            page.setWindowWidth(width);
+            page.await("playground viewport " + width, () -> Boolean.TRUE.equals(page.evaluate(
+                    "Math.abs(document.documentElement.clientWidth - " + width + ") < 48")));
+            if (!Boolean.TRUE.equals(page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")))
+            {
+                throw new AssertionError("Playground width " + width + " overflows to " +
+                        page.evaluate("document.documentElement.scrollWidth"));
+            }
+        }
+        if (!Boolean.TRUE.equals(page.evaluate("""
+                getComputedStyle(document.querySelector('main')).backgroundColor ===
+                    getComputedStyle(document.body).backgroundColor &&
+                getComputedStyle(document.body).backgroundColor !== 'rgb(255, 255, 255)'
+                """)))
+        {
+            throw new AssertionError("Main content must use the application background");
+        }
         page.await("collapsed navbar", () -> Boolean.TRUE.equals(page.evaluate("""
                 document.querySelector('ax-navbar .navbar-toggler').getAttribute('aria-controls') ===
                     document.querySelector('ax-navbar nav').id &&
@@ -292,7 +363,20 @@ public final class RenderingSmoke
                 getComputedStyle(document.querySelector('ax-navbar nav')).display === 'flex' &&
                 getComputedStyle(document.querySelector('ax-navbar .navbar-toggler')).display === 'none'
                 """)));
-        for (String name : new String[] { "Pat", "Lee", "Robin" })
+        page.await("sidebar to the left of main content", () -> Boolean.TRUE.equals(page.evaluate("""
+                document.querySelector('.sidebar').getBoundingClientRect().right <=
+                    document.querySelector('main').getBoundingClientRect().left &&
+                document.querySelector('.sidebar a').getBoundingClientRect().bottom <=
+                    document.querySelector('.sidebar a[href="/users"]').getBoundingClientRect().top
+                """)));
+        page.click(".history ax-button:first-child button");
+        page.assertAttribute("ax-navbar a[href='/']", "aria-current", "page");
+        page.click(".history ax-button:last-child button");
+        page.assertAttribute("ax-navbar a[href='/users']", "aria-current", "page");
+        for (String name : new String[]
+        {
+            "Pat", "Lee", "Robin"
+        })
         {
             page.input("#new-user", name);
             page.click(".users button[type=submit]");

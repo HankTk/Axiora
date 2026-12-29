@@ -1,0 +1,16 @@
+<app-controls>
+    <ax-button
+        variant="primary"
+        label="{{ i18n('ui.open') }}"
+        (action)="show()">
+    </ax-button>
+    <ax-dialog
+        [(open)]="open"
+        title="{{ i18n('ui.reset') }}"
+        message="{{ i18n('ui.confirm') }}"
+        confirmLabel="{{ i18n('ui.reset') }}"
+        cancelLabel="{{ i18n('ui.cancel') }}"
+        (result)="record($event)">
+    </ax-dialog>
+    <output>{{ result() }}</output>
+</app-controls>

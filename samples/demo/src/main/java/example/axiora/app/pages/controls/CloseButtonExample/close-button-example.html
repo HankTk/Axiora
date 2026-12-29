@@ -1,0 +1,17 @@
+<app-controls>
+    <div
+        *axIf="visible()"
+        class="d-flex align-items-center gap-3">
+        {{ i18n('ui.example') }}
+        <ax-close-button
+            label="{{ i18n('about.close') }}"
+            (action)="toggle()">
+        </ax-close-button>
+    </div>
+    <ax-button
+        *axIf="!visible()"
+        variant="primary"
+        label="{{ i18n('ui.open') }}"
+        (action)="toggle()">
+    </ax-button>
+</app-controls>

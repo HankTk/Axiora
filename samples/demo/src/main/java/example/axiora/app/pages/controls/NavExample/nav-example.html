@@ -1,0 +1,21 @@
+<app-controls>
+    <ax-nav
+        variant="pills"
+        label="{{ i18n('nav.label') }}">
+        <a
+            class="nav-link"
+            routerLink="/">
+            {{ i18n('nav.home') }}
+        </a>
+        <a
+            class="nav-link"
+            routerLink="/users">
+            {{ i18n('users.title') }}
+        </a>
+        <a
+            class="nav-link active"
+            routerLink="/ui/nav">
+            AxNav
+        </a>
+    </ax-nav>
+</app-controls>

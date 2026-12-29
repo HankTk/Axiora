@@ -13,10 +13,21 @@ import static io.axiora.reactive.Signals.signal;
 @Component(
     selector = "test-bootstrap",
     templateUrl = "bootstrap-smoke.html",
-    imports = {AxButton.class, AxModal.class, AxNav.class, AxTabs.class},
+    imports =
+    {
+        AxButton.class,
+        AxModal.class,
+        AxNav.class,
+        AxTabs.class
+    },
     globalStyleUrl = "/vendor/bootstrap/bootstrap.min.css",
-    globalScriptUrls = {"/vendor/bootstrap/bootstrap.bundle.min.js", "/io/axiora/ui/AxButton/ax-button.js",
-        "/io/axiora/ui/AxModal/ax-modal.js", "/io/axiora/ui/AxTabs/ax-tabs.js"}
+    globalScriptUrls =
+    {
+        "/vendor/bootstrap/bootstrap.bundle.min.js",
+        "/io/axiora/ui/AxButton/ax-button.js",
+        "/io/axiora/ui/AxModal/ax-modal.js",
+        "/io/axiora/ui/AxTabs/ax-tabs.js"
+    }
 )
 public class BootstrapSmoke
 {

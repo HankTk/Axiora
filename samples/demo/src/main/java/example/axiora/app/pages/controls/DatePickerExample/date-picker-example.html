@@ -1,0 +1,9 @@
+<app-controls>
+    <ax-date-picker
+        label="{{ i18n('ui.due') }}"
+        [weekdays]="weekdays()"
+        clearLabel="{{ i18n('ui.clear') }}"
+        [(value)]="date">
+    </ax-date-picker>
+    <output>{{ date() }}</output>
+</app-controls>

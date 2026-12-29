@@ -1,10 +1,29 @@
-<ax-card title="{{ heading() }}">
-    <ax-list-group label="Items" [numbered]="true">
-        <li class="list-group-item" *axFor="let item of items(); track item">{{ item }}</li>
+<ax-card
+    title="{{ heading() }}">
+    <ax-list-group
+        label="Items"
+        [numbered]="true">
+        <li
+            class="list-group-item"
+            *axFor="let item of items(); track item">
+            {{ item }}
+        </li>
     </ax-list-group>
-    <ax-button-group label="Actions" [disabled]="locked()" [vertical]="vertical()">
-        <ax-button label="Reverse" (action)="reverse()"></ax-button>
-        <ax-button label="Clear" (action)="clear()"></ax-button>
+    <ax-button-group
+        label="Actions"
+        [disabled]="locked()"
+        [vertical]="vertical()">
+        <ax-button
+            label="Reverse"
+            (action)="reverse()">
+        </ax-button>
+        <ax-button
+            label="Clear"
+            (action)="clear()">
+        </ax-button>
     </ax-button-group>
-    <ax-placeholder [width]="width()" [animated]="false"></ax-placeholder>
+    <ax-placeholder
+        [width]="width()"
+        [animated]="false">
+    </ax-placeholder>
 </ax-card>

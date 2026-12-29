@@ -1,0 +1,8 @@
+<app-controls>
+    <ax-tree-view
+        label="{{ i18n('ui.files') }}"
+        [nodes]="files"
+        [(selected)]="file">
+    </ax-tree-view>
+    <output>{{ file() }}</output>
+</app-controls>

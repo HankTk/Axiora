@@ -1,0 +1,8 @@
+<app-controls>
+    <ax-text-field
+        label="{{ i18n('ui.task') }}"
+        placeholder="{{ i18n('ui.example') }}"
+        [(value)]="draft">
+    </ax-text-field>
+    <output>{{ draft() }}</output>
+</app-controls>

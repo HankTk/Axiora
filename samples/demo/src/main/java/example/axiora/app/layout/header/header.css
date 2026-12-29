@@ -12,7 +12,8 @@
 .bar
 {
     gap: 12px;
-    height: 76px;
+    height: var(--header-height);
+    padding: var(--layout-padding);
 }
 
 header

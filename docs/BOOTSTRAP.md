@@ -85,7 +85,7 @@ The parent slices its own data. When the page count shrinks, the pagination cont
 | Accordion | `ax-accordion` | Bind `[items]` to a list of `AxAccordion.Item(title, body)` records. Use a third argument of `true` to disable a section. `[(active)]` holds one zero-based index or −1 for all closed |
 | Dropdowns | `ax-dropdown` | Bind `[options]` to a list of `AxDropdown.Option(value, label)` records with unique string values. `[(selected)]` holds the value. Pass a third argument of `true` to disable an option or set `[disabled]` on the menu |
 
-Import the controls in the parent. The [task settings example](../samples/demo/src/main/java/example/axiora/app/pages/controls/Controls.java) shares signals with the task form and translates the guide when the locale changes.
+Import the controls in the parent. The [task settings example](../samples/demo/src/main/java/example/axiora/app/pages/controls/CombinedExample/CombinedExample.java) shares signals with the task form and translates the guide when the locale changes.
 
 ```html
 <ax-dropdown label="Priority" [options]="priorityOptions" [(selected)]="priority"></ax-dropdown>
@@ -138,7 +138,7 @@ globalScriptUrls = {
 
 The toast delay is in milliseconds. Zero disables automatic dismissal. Increment `revision` for a new notification while one is already visible. This restarts the timeout without requiring a second toast. The timer stops during hover or keyboard focus and restarts when both leave. Removing the toast from the document cancels its pending timer.
 
-See the [counter buttons](../samples/demo/src/main/java/example/axiora/app/features/counter/counter.html) and [task controls](../samples/demo/src/main/java/example/axiora/app/pages/controls/controls.html).
+See the [counter buttons](../samples/demo/src/main/java/example/axiora/app/features/counter/counter.html) and [task controls](../samples/demo/src/main/java/example/axiora/app/pages/controls/CombinedExample/combined-example.html).
 
 ## Offcanvas, carousel and scrollspy
 
@@ -148,7 +148,7 @@ See the [counter buttons](../samples/demo/src/main/java/example/axiora/app/featu
 | Carousel | `ax-carousel` | Supply `List<AxCarousel.Slide>` with title and body text. Previous, next, indicators and arrow keys select slides. Set `[wrap]="false"` to stop at either end. Slides advance manually |
 | Scrollspy | `ax-scrollspy` | Supply `List<AxScrollspy.Section>` with title and body text. The contents buttons scroll the internal viewport. Scrolling updates the active button and its `aria-current` attribute |
 
-The [Quick guide](../samples/demo/src/main/java/example/axiora/app/pages/controls/Controls.java) shares one zero-based integer signal between the carousel and scrollspy. Keep both lists in the same order. The selected topic stays in sync even when the panel is closed. The controls clamp out-of-range indices for display and show no items for an empty list.
+The [Quick guide](../samples/demo/src/main/java/example/axiora/app/pages/controls/CombinedExample/CombinedExample.java) shares one zero-based integer signal between the carousel and scrollspy. Keep both lists in the same order. The selected topic stays in sync even when the panel is closed. The controls clamp out-of-range indices for display and show no items for an empty list.
 
 ```html
 <ax-carousel label="Quick guide" [items]="slides()" [(active)]="topic"

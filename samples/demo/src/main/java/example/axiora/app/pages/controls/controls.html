@@ -1,66 +1,38 @@
-<ax-card cardClass="panel">
-    <h1>{{ i18n('ui.title') }}</h1>
-    <ax-tabs label="{{ i18n('ui.title') }}" [items]="tabs()" [(selected)]="tab" [linked]="true" variant="tabs">
-        <div class="tab-pane">
-            <ax-alert message="{{ i18n('ui.intro') }}" [dismissible]="true" closeLabel="{{ i18n('about.close') }}"></ax-alert>
-            <div class="entry">
-                <ax-text-field label="{{ i18n('ui.task') }}" placeholder="{{ i18n('ui.example') }}" [(value)]="draft"></ax-text-field>
-                <ax-select label="{{ i18n('ui.priority') }}" [options]="priorities" [(value)]="priority"></ax-select>
-                <ax-button variant="primary" label="{{ i18n('ui.add') }}" [disabled]="blank()" (action)="add()"></ax-button>
-            </div>
-            <div class="task-options">
-                <ax-checkbox label="{{ i18n('ui.filter') }}" [(checked)]="urgentOnly"></ax-checkbox>
-                <ax-popover label="{{ i18n('ui.help') }}" heading="{{ i18n('ui.task') }}"
-                            message="{{ i18n('ui.helpText') }}"></ax-popover>
-            </div>
-            <ax-table caption="{{ i18n('ui.list') }}" [columns]="columns()" [rows]="rows()"
-                      emptyText="{{ i18n('ui.empty') }}"></ax-table>
-        </div>
-        <div class="tab-pane">
-            <div class="examples">
-                <ax-radio-button label="{{ i18n('ui.priority') }}" [options]="priorities" [(value)]="level"></ax-radio-button>
-                <ax-date-picker label="{{ i18n('ui.due') }}" [weekdays]="weekdays()" clearLabel="{{ i18n('ui.clear') }}"
-                                [(value)]="due"></ax-date-picker>
-            </div>
-            <output>{{ level() }} · {{ due() }}</output>
-        </div>
-        <div class="tab-pane">
-            <div class="browser">
-                <aside>
-                    <h2>{{ i18n('ui.files') }}</h2>
-                    <ax-tree-view label="{{ i18n('ui.files') }}" [nodes]="files" [(selected)]="file"></ax-tree-view>
-                    <output>{{ file() }}</output>
-                </aside>
-                <div>
-                    <p>{{ i18n('ui.editHint') }}</p>
-                    <ax-data-grid caption="{{ i18n('ui.cities') }}" [columns]="gridColumns()" [(rows)]="cities"
-                                  saveLabel="{{ i18n('ui.save') }}" cancelLabel="{{ i18n('ui.cancel') }}"></ax-data-grid>
-                    <ax-button label="{{ i18n('ui.reset') }}" (action)="askReset()"></ax-button>
-                </div>
-            </div>
-        </div>
-        <div class="tab-pane settings">
-            <ax-dropdown label="{{ i18n('ui.priority') }}" [options]="priorityOptions" [(selected)]="priority"></ax-dropdown>
-            <ax-collapse label="{{ i18n('ui.editDraft') }}" [(expanded)]="editingDraft">
-                <ax-text-field label="{{ i18n('ui.task') }}" placeholder="{{ i18n('ui.example') }}"
-                               [(value)]="draft"></ax-text-field>
-            </ax-collapse>
-            <h2>{{ i18n('ui.guide') }}</h2>
-            <ax-accordion [items]="guide()" [(active)]="section"></ax-accordion>
-        </div>
-        <div class="tab-pane">
-            <div class="tour" *axIf="tab() == 4">
-                <ax-carousel label="{{ i18n('ui.tour') }}" [items]="slides()" [(active)]="topic"
-                             previousLabel="{{ i18n('ui.previousSlide') }}" nextLabel="{{ i18n('ui.nextSlide') }}"></ax-carousel>
-                <ax-button class="read-more" label="{{ i18n('ui.readMore') }}" (action)="showHelp()"></ax-button>
-                <ax-offcanvas title="{{ i18n('ui.tour') }}" closeLabel="{{ i18n('about.close') }}" [(open)]="helpOpen">
-                    <ax-scrollspy label="{{ i18n('ui.contents') }}" [items]="chapters()" [(active)]="topic"></ax-scrollspy>
-                </ax-offcanvas>
-            </div>
-        </div>
-    </ax-tabs>
-    <ax-toast [(open)]="showNotice" [revision]="additions()" message="{{ i18n('ui.added', lastTask()) }}"
-              closeLabel="{{ i18n('about.close') }}"></ax-toast>
-    <ax-dialog [(open)]="confirming" title="{{ i18n('ui.reset') }}" message="{{ i18n('ui.confirm') }}"
-               confirmLabel="{{ i18n('ui.reset') }}" cancelLabel="{{ i18n('ui.cancel') }}" (result)="reset($event)"></ax-dialog>
-</ax-card>
+<section
+    class="catalog"
+    data-ax-content
+    data-ax-nested>
+    <div
+        class="toolbar">
+        <h1>{{ i18n('ui.title') }}</h1>
+        <ax-select
+            *axIf="!combined"
+            label="{{ i18n('ui.component') }}"
+            [options]="components"
+            [value]="current"
+            (valueChange)="navigate($event)">
+        </ax-select>
+        <a
+            *axIf="!combined"
+            routerLink="/ui/examples">
+            {{ i18n('ui.combined') }}
+        </a>
+        <a
+            *axIf="combined"
+            routerLink="/ui">
+            {{ i18n('ui.component') }}
+        </a>
+    </div>
+    <h2
+        *axIf="!combined">
+        {{ current }}
+    </h2>
+    <h2
+        *axIf="combined">
+        {{ i18n('ui.combined') }}
+    </h2>
+    <div
+        class="sample"
+        data-ax-slot>
+    </div>
+</section>

@@ -1,0 +1,13 @@
+<app-controls>
+    <ax-button
+        variant="primary"
+        label="{{ i18n('ui.open') }}"
+        (action)="show()">
+    </ax-button>
+    <ax-offcanvas
+        [(open)]="open"
+        title="{{ i18n('ui.help') }}"
+        closeLabel="{{ i18n('about.close') }}">
+        <p>{{ i18n('ui.helpText') }}</p>
+    </ax-offcanvas>
+</app-controls>

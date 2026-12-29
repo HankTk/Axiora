@@ -5,6 +5,8 @@
 
 :root
 {
+    --header-height: calc(36px + 2 * var(--layout-padding));
+    --layout-padding: 16px;
     --accent: #006653;
     --line: #c3d0d9;
     --muted: #344b5c;
@@ -15,13 +17,6 @@
     --bs-body-font-size: 15px;
     --bs-border-color: var(--line);
     --bs-border-radius: 6px;
-}
-
-.wrap
-{
-    width: 90%;
-    max-width: 1180px;
-    padding-inline: 0;
 }
 
 h1, h2, p

@@ -223,19 +223,19 @@ Place markup inside `ax-card`, `ax-list-group` and `ax-button-group` to retain t
 
 The demo navbar (`ax-navbar`) collapses at 640 CSS pixels or less. The user list uses `ax-pagination` with five users per page. Add three users to the initial list to reach page two. The `ax-breadcrumb` links on the detail screen lead back to the list and playground.
 
-In **UI controls → Task settings**, choose the priority in `ax-dropdown`, edit the draft in `ax-collapse` and read the priority guide in `ax-accordion`. The Tasks tab shares the draft and priority. Register the [component scripts](BOOTSTRAP.md#disclosure-and-selection) in the root’s `globalScriptUrls` for arrow keys, Escape and focus handling.
+In **UI controls → Combined examples → Task settings**, choose the priority in `ax-dropdown`, edit the draft in `ax-collapse` and read the priority guide in `ax-accordion`. The Tasks tab shares the draft and priority. Register the [component scripts](BOOTSTRAP.md#disclosure-and-selection) in the root’s `globalScriptUrls` for arrow keys, Escape and focus handling.
 
-The counter buttons use `ax-tooltip`. In **UI controls → Tasks**, open **Task help** for an `ax-popover` or add a task to see an `ax-toast`. The default five-second timeout restarts when the pointer and focus leave the notification. See [scripts and examples](BOOTSTRAP.md#tooltips-popovers-and-toasts).
+The counter buttons use `ax-tooltip`. In **UI controls → Combined examples → Tasks**, open **Task help** for an `ax-popover` or add a task to see an `ax-toast`. The default five-second timeout restarts when the pointer and focus leave the notification. See [scripts and examples](BOOTSTRAP.md#tooltips-popovers-and-toasts).
 
-In **UI controls → Quick guide**, choose a topic in `ax-carousel` with the controls or the Left and Right keys. **Read instructions** opens `ax-offcanvas` at that topic. Scrolling the guide updates `ax-scrollspy` and the selected slide. Escape closes the drawer and restores focus to the opener. See [scripts and examples](BOOTSTRAP.md#offcanvas-carousel-and-scrollspy).
+In **UI controls → Combined examples → Quick guide**, choose a topic in `ax-carousel` with the controls or the Left and Right keys. **Read instructions** opens `ax-offcanvas` at that topic. Scrolling the guide updates `ax-scrollspy` and the selected slide. Escape closes the drawer and restores focus to the opener. See [scripts and examples](BOOTSTRAP.md#offcanvas-carousel-and-scrollspy).
 
-Open **UI controls** (`/ui`) in Demo to add tasks and filter by priority. Leaving the page clears the list.
+Open **UI controls** (`/ui`) and choose a component from the list. The initial AxButton sample (`/ui/button`) shows variants, outlines and button states. Use **Combined examples** (`/ui/examples`) to add tasks and filter by priority. Leaving the page clears the list.
 
 Add `implementation project(':axiora-ui')` to the JavaFX app's Gradle dependencies. In a separate project, configure the Maven repository produced by `./gradle/gradlew repositoryZip` and add `implementation 'io.axiora:axiora-ui:1.0.0'`. The JAR includes scoped CSS. Bootstrap is optional.
 
 Keep Java, HTML and CSS in a folder named after the class. For example, `libraries/ui/src/main/java/io/axiora/ui/AxDataGrid/` contains `AxDataGrid.java`, `ax-data-grid.html` and `ax-data-grid.css`.
 
-Import controls from their individual packages (e.g. `import io.axiora.ui.AxDataGrid.AxDataGrid;`) and register them in the parent's `@Component` imports. This example simplifies [Controls.java](../samples/demo/src/main/java/example/axiora/app/pages/controls/Controls.java) and [controls.html](../samples/demo/src/main/java/example/axiora/app/pages/controls/controls.html).
+Import controls from their individual packages (e.g. `import io.axiora.ui.AxDataGrid.AxDataGrid;`) and register them in the parent's `@Component` imports. This example simplifies [CombinedExample.java](../samples/demo/src/main/java/example/axiora/app/pages/controls/CombinedExample/CombinedExample.java) and [combined-example.html](../samples/demo/src/main/java/example/axiora/app/pages/controls/CombinedExample/combined-example.html).
 
 ```java
 @Component(

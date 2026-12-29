@@ -1,0 +1,12 @@
+<app-controls>
+    <ax-button
+        variant="primary"
+        label="{{ i18n('ui.open') }}"
+        (action)="show()">
+    </ax-button>
+    <ax-toast
+        [(open)]="open"
+        message="{{ i18n('ui.example') }}"
+        closeLabel="{{ i18n('about.close') }}">
+    </ax-toast>
+</app-controls>

@@ -47,7 +47,12 @@ import io.axiora.ui.AxNavbar.AxNavbar;
     {
         @Provider(provide = UserDirectory.class, useExisting = UserService.class)
     },
-    imports = { Header.class, AxButton.class, AxNavbar.class }
+    imports =
+    {
+        Header.class,
+        AxButton.class,
+        AxNavbar.class
+    }
 )
 public class App
 {
