@@ -1,0 +1,5 @@
+<button type="button" class="trigger" [disabled]="disabled()" [attr.aria-controls]="panelId"
+        [attr.aria-expanded]="expanded()" (click)="toggle()">
+    <span aria-hidden="true">›</span> {{ label() }}
+</button>
+<div data-ax-content class="collapse" [attr.id]="panelId" [class.show]="expanded()" [hidden]="!expanded()"></div>

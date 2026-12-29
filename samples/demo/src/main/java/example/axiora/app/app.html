@@ -5,7 +5,7 @@
 
 <app-header></app-header>
 <main class="container-fluid wrap">
-    <nav class="d-flex align-items-center gap-2" aria-label="{{ i18n('nav.label') }}">
+    <ax-navbar label="{{ i18n('nav.label') }}" toggleLabel="{{ i18n('nav.menu') }}">
         <a routerLink="/">{{ i18n('nav.home') }}</a>
         <a routerLink="/users">{{ i18n('users.title') }}</a>
         <a routerLink="/ui">{{ i18n('ui.title') }}</a>
@@ -15,7 +15,7 @@
         <ax-button buttonClass="btn btn-sm quiet" (action)="forward()" [disabled]="!router.canGoForward"
                    ariaLabel="{{ i18n('nav.forward') }}" title="{{ i18n('nav.forward') }}"
                    iconClass="bi bi-arrow-right"></ax-button>
-    </nav>
+    </ax-navbar>
     <router-outlet></router-outlet>
     <footer>{{ i18n('app.footer') }}</footer>
 </main>

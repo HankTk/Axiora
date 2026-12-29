@@ -1,0 +1,30 @@
+:host { display: block; min-width: 0; }
+.accordion-item { border: 1px solid var(--bs-border-color, #c3d0d9); }
+.accordion-item + .accordion-item { border-top: 0; }
+.accordion-header { margin: 0; font-size: 1rem; }
+.accordion-button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: .85rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    color: inherit;
+    background: var(--bs-body-bg, white);
+    border: 0;
+    cursor: pointer;
+}
+.accordion-button::after {
+    content: "›";
+    margin-left: auto;
+    background: none;
+    text-align: center;
+    transform: none;
+}
+.accordion-button:not(.collapsed) { color: var(--ax-accent, #006653); background: #e4f4ef; }
+.accordion-button:not(.collapsed)::after { background: none; transform: rotate(90deg); }
+.accordion-button:disabled { opacity: .55; cursor: default; }
+.accordion-button:focus-visible { outline: 2px solid #2483bf; outline-offset: -2px; }
+.accordion-collapse[hidden] { display: none; }
+.accordion-body { padding: 1rem; overflow-wrap: anywhere; }

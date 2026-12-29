@@ -33,7 +33,7 @@ public final class ReleaseSmoke
                     for (int i = 0; i < 5; i++)
                     {
                         page.click(".users .name");
-                        page.click("app-user-detail a");
+                        page.click("app-user-detail ax-breadcrumb a[href='/users']");
                         page.assertText(".users .number", "3");
                     }
                 }
@@ -64,7 +64,7 @@ public final class ReleaseSmoke
         page.click(".users li:last-child .name");
         page.await("New user detail", () -> Boolean.TRUE.equals(page.evaluate(
                 "document.querySelector('app-user-detail h2')?.textContent.trim() === '<b>Morgan</b>'")));
-        page.click("app-user-detail a");
+        page.click("app-user-detail ax-breadcrumb a[href='/users']");
         page.assertText(".users li:last-child .name", "<b>Morgan</b>");
         page.click(".users li:last-child .delete");
         page.assertText(".users .number", "3");

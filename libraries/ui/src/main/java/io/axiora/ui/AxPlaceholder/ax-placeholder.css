@@ -1,0 +1,15 @@
+:host { display: block; }
+.placeholder {
+    display: inline-block;
+    min-height: 1em;
+    vertical-align: middle;
+    border-radius: .25rem;
+    background-color: currentColor;
+    opacity: .35;
+    cursor: wait;
+}
+.placeholder-glow .placeholder { animation: ax-placeholder-pulse 1.6s ease-in-out infinite; }
+@keyframes ax-placeholder-pulse { 50% { opacity: .15; } }
+@media (prefers-reduced-motion: reduce) {
+    .placeholder-glow .placeholder { animation: none; }
+}

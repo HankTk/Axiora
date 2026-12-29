@@ -1,0 +1,8 @@
+<div role="tablist" [attr.class]="classes()" [attr.aria-label]="label()" [attr.aria-orientation]="orientation()"
+     [attr.data-ax-selected]="current()" [attr.data-ax-fade]="fade()" (axready)="connected()">
+    <button type="button" class="nav-link" *axFor="let tab of tabs(); track tab.id" role="tab"
+            [attr.id]="tab.id" [attr.aria-controls]="tab.panel" [disabled]="tab.disabled"
+            [attr.data-ax-active]="current() == $index" [attr.aria-selected]="current() == $index"
+            (click)="activate($index)" (axselected)="select($index)">{{ tab.label }}</button>
+</div>
+<div data-ax-content class="tab-content"></div>

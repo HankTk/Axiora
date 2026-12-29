@@ -1,0 +1,4 @@
+<div *axIf="open()" class="alert alert-{{ variant() }}" role="alert">
+    <span>{{ message() }}</span>
+    <ax-close-button *axIf="dismissible()" label="{{ closeLabel() }}" (action)="dismiss()"></ax-close-button>
+</div>

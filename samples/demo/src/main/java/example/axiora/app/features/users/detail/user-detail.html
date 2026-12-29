@@ -3,25 +3,30 @@
     Presents the current request state and offers cancellation or retry.
 -->
 
-<section class="card panel">
+<ax-breadcrumb class="mb-3" label="{{ i18n('nav.breadcrumb') }}" [parents]="ancestors()"
+               current="{{ i18n('users.detail') }}"></ax-breadcrumb>
+<ax-card cardClass="panel">
     <h1 class="h3 mb-3">{{ i18n('users.detail') }}</h1>
+    <div *axIf="lookup.loading">
+        <ax-spinner [small]="true" label="{{ i18n('users.loading') }}"></ax-spinner>
+        <div class="mt-3" aria-busy="true">
+            <ax-placeholder [width]="45"></ax-placeholder>
+            <ax-placeholder [width]="25"></ax-placeholder>
+        </div>
+    </div>
     <div role="status" aria-live="polite">
-        <p *axIf="lookup.loading" class="d-flex align-items-center gap-2">
-            <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-            {{ i18n('users.loading') }}
-        </p>
         <div *axIf="lookup.succeeded">
             <h2>{{ lookup.value.name }}</h2>
             <p>{{ i18n('users.id', lookup.value.id) }}</p>
         </div>
-        <p *axIf="lookup.failed" class="text-danger">{{ i18n(errorKey()) }}</p>
         <p *axIf="lookup.cancelled">{{ i18n('users.cancelled') }}</p>
     </div>
+    <ax-alert *axIf="lookup.failed" variant="danger" message="{{ i18n(errorKey()) }}"></ax-alert>
     <div class="d-flex align-items-center gap-2 mt-4">
-        <ax-button *axIf="lookup.loading" buttonClass="btn btn-outline-secondary"
+        <ax-button *axIf="lookup.loading" variant="secondary" [outline]="true"
                    label="{{ i18n('users.cancel') }}" (action)="cancel()"></ax-button>
-        <ax-button *axIf="!lookup.loading" buttonClass="btn btn-primary" iconClass="bi bi-arrow-clockwise"
+        <ax-button *axIf="!lookup.loading" variant="primary" iconClass="bi bi-arrow-clockwise"
                    label="{{ i18n(reloadKey()) }}" (action)="reload()"></ax-button>
         <a class="btn quiet" routerLink="/users">{{ i18n('users.title') }}</a>
     </div>
-</section>
+</ax-card>

@@ -3,11 +3,11 @@
     Displays the name input, user list, and delete buttons.
 -->
 
-<section class="card panel users">
+<ax-card cardClass="panel" class="users">
   <div class="heading d-flex align-items-center mb-4">
     <i class="bi bi-people" aria-hidden="true"></i>
     <h2>{{ i18n('users.title') }}</h2>
-    <span class="badge rounded-pill number">{{ userCount() }}</span>
+    <ax-badge class="number" variant="success" [pill]="true" label="{{ userCount() }}"></ax-badge>
     <ax-button class="ms-auto" buttonClass="btn btn-sm quiet" (action)="clearUsers()" [disabled]="users().isEmpty()"
                iconClass="bi bi-trash3" label="{{ i18n('users.clear') }}"></ax-button>
   </div>
@@ -25,14 +25,17 @@
     </div>
   </form>
   <p class="preview" *axIf="!newUser().isBlank()">{{ i18n('users.preview', newUser()) }}</p>
-  <ul class="list-group list-group-flush mt-4">
-    <li class="list-group-item d-flex align-items-center gap-3 px-0" *axFor="let user of users(); track user.id">
-      <span class="avatar">{{ $index }}</span>
+  <ax-list-group class="mt-4" [flush]="true" label="{{ i18n('users.title') }}">
+    <li class="list-group-item d-flex align-items-center gap-3 px-0" *axFor="let user of visibleUsers(); track user.id">
+      <span class="avatar">{{ user.id }}</span>
       <a class="name" routerLink="/users/{{ user.id }}">{{ user.name }}</a>
       <ax-button class="ms-auto" buttonClass="btn btn-sm quiet delete" (action)="removeUser(user)"
                  ariaLabel="{{ i18n('users.deleteLabel', user.name) }}" iconClass="bi bi-trash"
                  label="{{ i18n('users.delete') }}"></ax-button>
     </li>
-  </ul>
+  </ax-list-group>
+  <ax-pagination *axIf="pageCount() > 0" class="mt-3" [(page)]="page" [pageCount]="pageCount()"
+                 label="{{ i18n('users.pages') }}" previousLabel="{{ i18n('nav.previous') }}"
+                 nextLabel="{{ i18n('nav.next') }}"></ax-pagination>
   <p *axIf="users().isEmpty()" class="empty">{{ i18n('users.empty') }}</p>
-</section>
+</ax-card>

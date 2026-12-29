@@ -1,0 +1,11 @@
+:host { display: inline-block; }
+.badge {
+    display: inline-block;
+    padding: .35em .65em;
+    border-radius: .375rem;
+    background: #526570;
+    color: white;
+    font-size: .8em;
+    font-weight: 700;
+}
+.rounded-pill { border-radius: 50rem; }

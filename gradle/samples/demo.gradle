@@ -61,3 +61,9 @@ distributions.main.contents.from('src/main/resources/vendor',
     include '**/LICENSE', '**/POPPER-LICENSE.md'
     into 'licenses'
 })
+
+distributions.main.contents.from(project(':axiora-ui').file('src/main/resources/vendor'),
+{
+    include 'bootstrap/LICENSE', 'bootstrap/POPPER-LICENSE.md'
+    into 'licenses'
+})

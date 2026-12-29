@@ -1,0 +1,12 @@
+:host { display: block; min-width: 0; }
+.list-group {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--bs-list-group-border-color, #c3d0d9);
+    border-radius: var(--bs-list-group-border-radius, .5rem);
+}
+.list-group-flush { border: 0; border-radius: 0; }
+.list-group-numbered { list-style: decimal inside; }

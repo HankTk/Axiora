@@ -1,0 +1,9 @@
+<div class="offcanvas-backdrop show" aria-hidden="true" [hidden]="!open()" (click)="dismiss()"></div>
+<section data-ax-content class="offcanvas" role="dialog" aria-modal="true" tabindex="-1"
+         [attr.aria-labelledby]="titleId" [hidden]="!open()" [class.show]="open()"
+         [class.offcanvas-start]="placement() == 'start'" [class.offcanvas-end]="placement() != 'start'">
+    <div class="offcanvas-header">
+        <h2 class="offcanvas-title" [attr.id]="titleId">{{ title() }}</h2>
+        <ax-close-button label="{{ closeLabel() }}" (action)="dismiss()"></ax-close-button>
+    </div>
+</section>

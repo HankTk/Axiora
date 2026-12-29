@@ -67,12 +67,25 @@ strong
     font-size: 22px;
 }
 
+ax-progress
+{
+    margin-top: 12px;
+    --bs-progress-height: .5rem;
+    --bs-progress-bar-bg: var(--accent);
+}
+
 .actions
 {
     margin-top: 18px;
 }
 
 .actions ax-button
+{
+    width: 100%;
+    height: 100%;
+}
+
+.actions ax-tooltip
 {
     flex: 1;
     height: 52px;

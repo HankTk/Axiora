@@ -1,0 +1,21 @@
+.toast.show {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1090;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    box-sizing: border-box;
+    width: 22rem;
+    max-width: calc(100vw - 2rem);
+    padding: .75rem 1rem;
+    border: 1px solid var(--bs-border-color, #c3d0d9);
+    border-left: .3rem solid var(--ax-accent, #006653);
+    border-radius: .5rem;
+    background: white;
+    color: #153344;
+    box-shadow: 0 4px 18px #153a4526;
+}
+.toast-body { padding: 0; overflow-wrap: anywhere; }

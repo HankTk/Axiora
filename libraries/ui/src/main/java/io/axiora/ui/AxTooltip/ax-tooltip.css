@@ -1,0 +1,21 @@
+:host { display: inline-block; max-width: 100%; }
+.target { display: block; height: 100%; }
+.tooltip {
+    position: fixed;
+    z-index: 1080;
+    pointer-events: none;
+    padding: 0;
+    opacity: 1;
+    font: 14px/1.4 sans-serif;
+}
+.tooltip[hidden] { display: none; }
+.tooltip-inner {
+    display: block;
+    width: max-content;
+    max-width: min(18rem, 90vw);
+    padding: .35rem .65rem;
+    border-radius: .375rem;
+    background: var(--bs-tooltip-bg, #102d37);
+    color: var(--bs-tooltip-color, white);
+    overflow-wrap: anywhere;
+}

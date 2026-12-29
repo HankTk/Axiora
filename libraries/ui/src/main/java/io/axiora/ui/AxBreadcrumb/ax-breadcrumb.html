@@ -1,0 +1,8 @@
+<nav [attr.aria-label]="label()">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item" *axFor="let item of parents(); track item.path">
+            <a [routerLink]="item.path">{{ item.label }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">{{ current() }}</li>
+    </ol>
+</nav>

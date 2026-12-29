@@ -1,0 +1,16 @@
+<nav *axIf="total() > 0" [attr.aria-label]="label()">
+    <ul class="pagination">
+        <li class="page-item">
+            <button class="page-link previous" type="button" [attr.aria-label]="previousLabel()"
+                    [disabled]="disabled() || current() == 1" (click)="previous()">‹</button>
+        </li>
+        <li class="page-item" *axFor="let item of pages(); track item.number" [class.active]="item.number == current()">
+            <button class="page-link" type="button" [attr.aria-current]="item.current"
+                    [disabled]="disabled()" (click)="select(item.number)">{{ item.number }}</button>
+        </li>
+        <li class="page-item">
+            <button class="page-link next" type="button" [attr.aria-label]="nextLabel()"
+                    [disabled]="disabled() || current() == total()" (click)="next()">›</button>
+        </li>
+    </ul>
+</nav>

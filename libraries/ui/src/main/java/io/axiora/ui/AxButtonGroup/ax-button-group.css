@@ -1,0 +1,12 @@
+:host { display: inline-flex; max-width: 100%; }
+fieldset {
+    display: inline-flex;
+    align-items: stretch;
+    min-width: 0;
+    gap: var(--ax-button-gap, 2px);
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+.btn-group-vertical { flex-direction: column; }
+fieldset:disabled { opacity: .65; }

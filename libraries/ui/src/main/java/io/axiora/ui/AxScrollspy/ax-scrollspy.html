@@ -1,0 +1,13 @@
+<div *axIf="!items().isEmpty()" class="spy" [attr.data-ax-section]="current()">
+    <nav class="nav" [attr.aria-label]="label()">
+        <button class="nav-link" type="button" *axFor="let section of items()"
+                [class.active]="current() == $index" aria-controls="{{ prefix }}-{{ $index }}"
+                (click)="select($index)" (axactivate)="select($index)">{{ section.title }}</button>
+    </nav>
+    <div class="viewport" role="region" tabindex="0" [attr.aria-label]="label()">
+        <section *axFor="let section of items()" id="{{ prefix }}-{{ $index }}">
+            <h3>{{ section.title }}</h3>
+            <p>{{ section.body }}</p>
+        </section>
+    </div>
+</div>

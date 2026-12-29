@@ -45,7 +45,7 @@ footer, p
     --bs-card-bg: white;
     --bs-card-border-radius: 11px;
     --bs-card-border-color: var(--line);
-    padding: 28px;
+    --ax-card-padding: 28px;
     box-shadow: 0 2px 5px rgba(15,39,56,.09);
 }
 
@@ -120,7 +120,7 @@ h2
 {
     .panel
     {
-        padding: 22px;
+        --ax-card-padding: 22px;
     }
 }
 

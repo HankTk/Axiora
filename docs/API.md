@@ -10,7 +10,7 @@ Open the following indexes in the extracted release bundle. Each Maven module al
 | [Forms](../api/axiora-forms/index.html) | Bind a FormControl through axModel. Group controls with FormGroup and check validation before changing a service. |
 | [Core](../api/axiora-core/index.html) | Declare a Component with a selector and template. Use constructor injection for services, Input and Output for parent communication, and DestroyRef for cleanup. |
 | [JavaFX](../api/axiora-javafx/index.html) | Construct AxioraView on the JavaFX application thread, attach view() to a scene and close the view on shutdown. Use UiExecutor for delivery from background tasks. |
-| [UI](../api/axiora-ui/index.html) | [Reusable UI controls](README.md#reusable-ui-controls) — 11 controls including inputs, date picker, dialog, tabs, tree, table and editable grid |
+| [UI](../api/axiora-ui/index.html) | [Reusable UI controls](README.md#reusable-ui-controls) — 34 controls including inputs, date picker, dialog, tabs, tree, table and editable grid |
 
 ## First component
 

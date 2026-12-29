@@ -1,0 +1,13 @@
+:host { display: block; min-width: 0; }
+.card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--ax-card-padding, 1rem);
+    overflow-wrap: anywhere;
+    background-color: var(--bs-card-bg, white);
+    border: 1px solid var(--bs-card-border-color, #c3d0d9);
+    border-radius: var(--bs-card-border-radius, .5rem);
+}
+.card-title { margin: 0 0 .5rem; font-size: 1.25rem; }

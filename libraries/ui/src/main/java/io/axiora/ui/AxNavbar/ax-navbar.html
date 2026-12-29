@@ -1,0 +1,5 @@
+<button type="button" class="navbar-toggler" [attr.aria-controls]="menuId"
+        [attr.aria-expanded]="expanded()" (click)="toggle()">
+    <span aria-hidden="true">☰</span> {{ toggleLabel() }}
+</button>
+<nav data-ax-content [attr.id]="menuId" class="navbar" [class.show]="expanded()" [attr.aria-label]="label()"></nav>

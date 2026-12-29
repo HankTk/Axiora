@@ -1,0 +1,11 @@
+<div class="dropdown">
+    <button type="button" class="dropdown-toggle" aria-haspopup="menu" [attr.aria-expanded]="open()"
+            [attr.aria-controls]="menuId" [disabled]="unavailable()" (click)="toggle()">{{ caption() }}</button>
+    <div class="dropdown-menu" role="menu" [attr.id]="menuId" [attr.aria-label]="label()"
+         [class.show]="open()" [hidden]="!open()">
+        <button type="button" class="dropdown-item" role="menuitemradio" tabindex="-1"
+                *axFor="let option of options(); track option.value"
+                [attr.aria-checked]="option.value == selected()" [disabled]="option.disabled"
+                (click)="choose($index)">{{ option.label }}</button>
+    </div>
+</div>

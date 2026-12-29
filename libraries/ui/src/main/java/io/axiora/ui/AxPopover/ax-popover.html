@@ -1,0 +1,6 @@
+<button type="button" [attr.aria-controls]="panelId" [attr.aria-expanded]="open()"
+        [attr.aria-describedby]="description()" (click)="toggle()">{{ label() }}</button>
+<div class="popover" role="note" [attr.id]="panelId" [hidden]="!open()">
+    <h3 class="popover-header" *axIf="!heading().isEmpty()">{{ heading() }}</h3>
+    <div class="popover-body">{{ message() }}</div>
+</div>

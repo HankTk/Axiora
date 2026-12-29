@@ -135,7 +135,7 @@ Axiora/
 | `axiora-forms` | Form state and validation | reactive |
 | `axiora-core` | Components, DI, lifecycle, templates, W3C DOM bindings, routing, localization and asynchronous tasks | reactive, forms |
 | `axiora-javafx` | WebView rendering, WebKit input validity, UI dispatch and optional test fixtures | core |
-| `axiora-ui` | 11 controls including inputs, date picker, dialog, tabs, tree, table and editable grid | core |
+| `axiora-ui` | 34 controls including inputs, date picker, dialog, tabs, tree, table and editable grid | core |
 | `samples:demo` | Desktop application, translations, Bootstrap and Bootstrap Icons | javafx, ui |
 | `samples:counter` | Counter example with a standalone build | javafx |
 
@@ -217,19 +217,31 @@ This creates `OrderDetail.java`, `order-detail.html`, and `order-detail.css` in 
 
 ### Reusable UI controls
 
+See [Bootstrap 5.3 coverage and planned components](BOOTSTRAP.md) for examples. Alerts, badges, close buttons, progress bars and spinners work without Bootstrap JavaScript. Load Bootstrap CSS in the app for contextual colors.
+
+Place markup inside `ax-card`, `ax-list-group` and `ax-button-group` to retain the parent’s variables and handlers. See the user list and language switcher in the demo. User details show `ax-placeholder` while loading.
+
+The demo navbar (`ax-navbar`) collapses at 640 CSS pixels or less. The user list uses `ax-pagination` with five users per page. Add three users to the initial list to reach page two. The `ax-breadcrumb` links on the detail screen lead back to the list and playground.
+
+In **UI controls → Task settings**, choose the priority in `ax-dropdown`, edit the draft in `ax-collapse` and read the priority guide in `ax-accordion`. The Tasks tab shares the draft and priority. Register the [component scripts](BOOTSTRAP.md#disclosure-and-selection) in the root’s `globalScriptUrls` for arrow keys, Escape and focus handling.
+
+The counter buttons use `ax-tooltip`. In **UI controls → Tasks**, open **Task help** for an `ax-popover` or add a task to see an `ax-toast`. The default five-second timeout restarts when the pointer and focus leave the notification. See [scripts and examples](BOOTSTRAP.md#tooltips-popovers-and-toasts).
+
+In **UI controls → Quick guide**, choose a topic in `ax-carousel` with the controls or the Left and Right keys. **Read instructions** opens `ax-offcanvas` at that topic. Scrolling the guide updates `ax-scrollspy` and the selected slide. Escape closes the drawer and restores focus to the opener. See [scripts and examples](BOOTSTRAP.md#offcanvas-carousel-and-scrollspy).
+
 Open **UI controls** (`/ui`) in Demo to add tasks and filter by priority. Leaving the page clears the list.
 
 Add `implementation project(':axiora-ui')` to the JavaFX app's Gradle dependencies. In a separate project, configure the Maven repository produced by `./gradle/gradlew repositoryZip` and add `implementation 'io.axiora:axiora-ui:1.0.0'`. The JAR includes scoped CSS. Bootstrap is optional.
 
-Each control keeps Java, HTML and CSS together under `libraries/ui/src/main/java/io/axiora/ui/<name>/`. For example, `datagrid/` contains `DataGrid.java`, `data-grid.html` and `data-grid.css`.
+Keep Java, HTML and CSS in a folder named after the class. For example, `libraries/ui/src/main/java/io/axiora/ui/AxDataGrid/` contains `AxDataGrid.java`, `ax-data-grid.html` and `ax-data-grid.css`.
 
-Import controls from their individual packages (e.g. `import io.axiora.ui.datagrid.DataGrid;`) and register them in the parent's `@Component` imports. This example simplifies [Controls.java](../samples/demo/src/main/java/example/axiora/app/pages/controls/Controls.java) and [controls.html](../samples/demo/src/main/java/example/axiora/app/pages/controls/controls.html).
+Import controls from their individual packages (e.g. `import io.axiora.ui.AxDataGrid.AxDataGrid;`) and register them in the parent's `@Component` imports. This example simplifies [Controls.java](../samples/demo/src/main/java/example/axiora/app/pages/controls/Controls.java) and [controls.html](../samples/demo/src/main/java/example/axiora/app/pages/controls/controls.html).
 
 ```java
 @Component(
     selector = "app-controls",
     templateUrl = "controls.html",
-    imports = { Button.class, Checkbox.class, TextField.class, Select.class, Table.class }
+    imports = { AxButton.class, AxCheckbox.class, AxTextField.class, AxSelect.class, AxTable.class }
 )
 ```
 
@@ -262,12 +274,12 @@ Try **Inputs and dates** and **Tree and grid** in Demo. Register the required cl
 <ax-dialog title="Reset" message="Discard changes?" [(open)]="confirming" (result)="reset($event)"></ax-dialog>
 ```
 
-- `RadioButton` isolates each group by name. Supply a list of unique strings.
-- `DatePicker` uses an ISO date string such as `2026-12-29` or an empty string. Pass seven Monday-first labels to `[weekdays]`.
-- `Tabs` emits a zero-based index. Switch panels in the parent using `[hidden]` or `*axIf`.
-- `TreeView` accepts a `List<TreeView.Node>`. Each node takes a unique ID, a label and an optional list of children. Selection returns the ID.
-- `Dialog` emits true on confirmation and false on cancellation. Add `"/io/axiora/ui/dialog/dialog.js"` to the root's `globalScriptUrls` for focus management and Escape handling.
-- `DataGrid` toggles ascending and descending case-insensitive text order on header clicks. Supply one string per column in each row. Click a cell to edit. Saving emits a new list in source order through `rowsChange`. Cancellation leaves the data unchanged. Replacing the rows from the parent discards pending edits. Use `[editable]="false"` to disable editing. The application handles persistence.
+- `AxRadioButton` isolates each group by name. Supply a list of unique strings.
+- `AxDatePicker` uses an ISO date string such as `2026-12-29` or an empty string. Pass seven Monday-first labels to `[weekdays]`.
+- `AxTabs` emits a zero-based index. Use `[linked]="true"` with one panel per item. See [Bootstrap setup for AxButton, AxNav, AxTabs and AxModal](BOOTSTRAP.md#bootstrap-53-runtime).
+- `AxTreeView` accepts a `List<AxTreeView.Node>`. Each node takes a unique ID, a label and an optional list of children. Selection returns the ID.
+- `AxDialog` emits true on confirmation and false on cancellation. Add `"/io/axiora/ui/AxDialog/ax-dialog.js"` to the root's `globalScriptUrls` for focus management and Escape handling.
+- `AxDataGrid` toggles ascending and descending case-insensitive text order on header clicks. Supply one string per column in each row. Click a cell to edit. Saving emits a new list in source order through `rowsChange`. Cancellation leaves the data unchanged. Replacing the rows from the parent discards pending edits. Use `[editable]="false"` to disable editing. The application handles persistence.
 
 ### Lifecycle and cleanup
 
@@ -465,7 +477,7 @@ Each child must be a public concrete class with one public constructor. The cons
 ```java
 @Component(
     selector = "app-counter",
-    imports = io.axiora.ui.button.Button.class,
+    imports = io.axiora.ui.AxButton.AxButton.class,
     templateUrl = "counter.html",
     styleUrl = "counter.css"
 )
@@ -875,7 +887,7 @@ AxioraView view = new AxioraView(App.class, Map.of(I18n.class, messages));
 
 ### Bootstrap in the desktop demo
 
-The demo packages [Bootstrap 5.3.9 CSS and JavaScript](https://getbootstrap.com/docs/5.3/getting-started/introduction/), including Popper, in the JAR. The [Bootstrap license](../samples/demo/src/main/resources/vendor/bootstrap/LICENSE) and [Popper license](../samples/demo/src/main/resources/vendor/bootstrap/POPPER-LICENSE.md) are included. No CDN connection is needed at runtime. The root component loads Bootstrap first, followed by [styles.css](../samples/demo/src/main/resources/styles.css) for theme overrides. Keep the vendor file unchanged.
+The UI library packages [Bootstrap 5.3.9 CSS and JavaScript](https://getbootstrap.com/docs/5.3/getting-started/introduction/), including Popper, in the JAR. The [Bootstrap license](../libraries/ui/src/main/resources/vendor/bootstrap/LICENSE) and [Popper license](../libraries/ui/src/main/resources/vendor/bootstrap/POPPER-LICENSE.md) are included. No CDN connection is needed at runtime. The root component loads Bootstrap first, followed by [styles.css](../samples/demo/src/main/resources/styles.css) for theme overrides. Keep the vendor file unchanged.
 
 The workspace uses a Bootstrap row with `col-12 col-lg-5` and `col-12 col-lg-7`. The panels stack below 992 CSS pixels. Use `card`, `btn`, `form-control`, and `list-group` directly in component templates. Axiora manages application state and Java event handlers. Bootstrap handles interactions declared through its data attributes.
 
@@ -883,7 +895,7 @@ The demo loads [Bootstrap Icons 1.13.1](https://icons.getbootstrap.com/) globall
 
 #### Bootstrap JavaScript plugins
 
-Click the version button in the header to open the About modal. Hover over a counter button or tab to it to see its translated tooltip.
+Click the version button in the header to open the About modal. The counter uses `AxTooltip`. Avoid applying the Bootstrap tooltip plugin to the same trigger.
 
 The root component declares `globalScriptUrls`. Axiora embeds each trusted classpath script once at the end of the body, in declaration order, before Java bindings mount. Child components use the same scripts. No Java object is exposed to page scripts. Leave this option empty for a script-free template.
 

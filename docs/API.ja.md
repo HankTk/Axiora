@@ -10,7 +10,7 @@
 | [Forms](../api/axiora-forms/index.html) | `axModel` で `FormControl` を入力要素に結び付けます。`FormGroup` で複数の項目をまとめ、サービスの状態を変更する前に入力の検証結果を確認します。 |
 | [Core](../api/axiora-core/index.html) | `@Component` にセレクターとテンプレートを指定します。サービスはコンストラクターで注入し、親とのデータの受け渡しには `@Input` と `@Output`、後処理には `DestroyRef` を使います。 |
 | [JavaFX](../api/axiora-javafx/index.html) | JavaFX アプリケーションスレッドで `AxioraView` を作成し、`view()` が返すノードをシーンに配置します。終了時にはビューを閉じます。バックグラウンド処理の結果を UI スレッドに渡すには `UiExecutor` を使います。 |
-| [UI](../api/axiora-ui/index.html) | [再利用できる UI 部品](README.ja.md#再利用できる-ui-部品) — 入力、選択、日付、確認ダイアログ、タブ、ツリー、表、編集グリッドなど全11種類 |
+| [UI](../api/axiora-ui/index.html) | [再利用できる UI 部品](README.ja.md#再利用できる-ui-部品) — 入力、選択、日付、確認ダイアログ、タブ、ツリー、表、編集グリッドなど全34種類 |
 
 ## はじめてのコンポーネント
 

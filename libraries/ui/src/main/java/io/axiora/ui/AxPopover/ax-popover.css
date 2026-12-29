@@ -1,0 +1,30 @@
+:host { position: relative; display: inline-block; }
+button {
+    padding: .4rem .75rem;
+    border: 1px solid var(--ax-accent, #006653);
+    border-radius: .4rem;
+    color: var(--ax-accent, #006653);
+    background: white;
+    font: inherit;
+    cursor: pointer;
+}
+button[aria-expanded="true"] { color: white; background: var(--ax-accent, #006653); }
+button:focus-visible { outline: 2px solid #2483bf; outline-offset: 2px; }
+.popover {
+    position: absolute;
+    top: calc(100% + .5rem);
+    left: 0;
+    z-index: 1070;
+    width: min(19rem, 88vw);
+    max-height: 80vh;
+    overflow: auto;
+    border: 1px solid var(--bs-border-color, #c3d0d9);
+    border-radius: .5rem;
+    background: white;
+    box-shadow: 0 4px 16px #153a4524;
+    color: #153344;
+    overflow-wrap: anywhere;
+}
+.popover[hidden] { display: none; }
+.popover-header { padding: .6rem .9rem; margin: 0; font-size: 1rem; background: #edf5f4; }
+.popover-body { padding: .9rem; }

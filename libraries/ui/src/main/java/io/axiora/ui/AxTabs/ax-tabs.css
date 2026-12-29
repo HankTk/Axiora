@@ -1,0 +1,9 @@
+:host { display: block; }
+.nav { display: flex; flex-wrap: wrap; }
+.nav.flex-column { flex-direction: column; align-items: stretch; }
+.nav-link { cursor: pointer; }
+.nav-link:disabled { cursor: default; }
+.nav-link:focus-visible { outline: 2px solid #2483bf; outline-offset: -2px; }
+.tab-content:not(:empty) { margin-top: 1rem; }
+.nav-link:not([data-bs-toggle]) { font: inherit; padding: .5rem .75rem; border: none; background: transparent; }
+.nav-link:not([data-bs-toggle])[data-ax-active="true"] { background: var(--ax-accent, #006653); color: white; }

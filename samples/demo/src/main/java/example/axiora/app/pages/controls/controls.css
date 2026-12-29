@@ -20,3 +20,11 @@ ax-data-grid { display: block; margin-bottom: 20px; }
 @media (max-width: 760px) {
     .examples, .browser { grid-template-columns: minmax(0, 1fr); }
 }
+
+.settings { max-width: 42rem; padding-bottom: 1rem; }
+.settings ax-collapse { margin: 1rem 0; }
+.settings ax-text-field { width: 100%; }
+.task-options { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.tour { max-width: 42rem; }
+.read-more { margin-top: 1rem; }
+.tour ax-scrollspy { --ax-scrollspy-height: min(32rem, 65vh); }

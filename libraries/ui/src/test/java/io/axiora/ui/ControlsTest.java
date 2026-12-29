@@ -1,7 +1,7 @@
 package io.axiora.ui;
 
-import io.axiora.ui.datagrid.DataGrid;
-import io.axiora.ui.datepicker.DatePicker;
+import io.axiora.ui.AxDataGrid.AxDataGrid;
+import io.axiora.ui.AxDatePicker.AxDatePicker;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
@@ -13,7 +13,7 @@ class ControlsTest
     @Test
     void editUsesOriginalPositionEvenForDuplicateRows()
     {
-        var grid = new DataGrid();
+        var grid = new AxDataGrid();
         var before = List.of(List.of("Z"), List.of("A"), List.of("A"));
         grid.columns.set(List.of("Name"));
         grid.rows.set(before);
@@ -32,7 +32,7 @@ class ControlsTest
     @Test
     void refreshCancelsPendingEdit()
     {
-        var grid = new DataGrid();
+        var grid = new AxDataGrid();
         grid.columns.set(List.of("Name"));
         grid.rows.set(List.of(List.of("A")));
         grid.edit(0, 0);
@@ -47,7 +47,7 @@ class ControlsTest
     @Test
     void leapDayAndYearBoundary()
     {
-        var picker = new DatePicker();
+        var picker = new AxDatePicker();
         picker.value.set("2024-02-29");
         picker.toggle();
         assertEquals("2024-02-29", picker.days.get().getLast().iso());

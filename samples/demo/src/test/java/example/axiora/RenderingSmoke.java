@@ -20,6 +20,9 @@ public final class RenderingSmoke
         try
         {
             verify();
+            ContainerSmoke.verify();
+            ToastSmoke.verify();
+            BootstrapSmoke.verify();
             System.out.println("PASS: provider overrides, DOM events, locale, local assets, Bootstrap and UI controls");
         }
         finally
@@ -37,7 +40,17 @@ public final class RenderingSmoke
         {
             page.click("ax-button[lang=en] button");
             page.assertText("h1", "Component playground");
-            page.assertText(".users .name", "Fixture");
+            page.assertText("ax-card.users .card ax-list-group .list-group-flush li .name", "Fixture");
+            page.assertAttribute("ax-button-group .btn-group", "role", "group");
+            if (!Boolean.TRUE.equals(page.evaluate("""
+                    getComputedStyle(document.querySelector('ax-card.users .card')).paddingLeft === '28px' &&
+                    document.querySelector('ax-button-group fieldset').getBoundingClientRect().width > 0
+                    """)))
+            {
+                throw new AssertionError("Card spacing or language switcher layout is incorrect");
+            }
+            page.assertText("ax-badge .badge.rounded-pill.text-bg-success", "1");
+            page.assertAttribute("ax-progress .progress", "aria-valuenow", "0");
             page.assertAttribute("ax-button[lang=en] button", "aria-pressed", "true");
             page.input("#new-user", "  ");
             page.dispatch("#new-user", "blur");
@@ -52,6 +65,9 @@ public final class RenderingSmoke
             page.assertText(".users .number", "2");
             page.assertText(".users li:last-child .name", "Morgan");
             page.click(".actions .primary");
+            page.assertAttribute("ax-progress .progress", "aria-valuenow", "1");
+            page.assertAttribute("ax-progress .progress", "aria-valuemax", "10");
+            page.assertText("ax-badge .badge", "2");
             page.assertText(".display strong", "1");
             page.await("Bootstrap CSS and the local icon font", () -> Boolean.TRUE.equals(page.evaluate("""
                     document.fonts.check('16px bootstrap-icons') &&
@@ -83,29 +99,64 @@ public final class RenderingSmoke
                     getComputedStyle(document.querySelector('#about-axiora')).opacity === '1'
                     """)));
             page.assertText("#about-title", "Axiora について");
-            page.click(".modal-footer button");
+            page.click(".modal-header ax-close-button button");
             page.await("modal backdrop removal", () -> Boolean.TRUE.equals(page.evaluate("""
                     !document.querySelector('.modal-backdrop') &&
                     document.querySelector('#about-axiora').dataset.ready === 'no'
                     """)));
             page.dispatch(".actions .increment", "mouseover");
-            page.await("translated Bootstrap tooltip", () -> Boolean.TRUE.equals(page.evaluate("""
+            page.await("translated AxTooltip", () -> Boolean.TRUE.equals(page.evaluate("""
                     document.querySelector('.tooltip.show .tooltip-inner')?.textContent === '1増やす'
                     """)));
             page.dispatch(".actions .increment", "mouseout");
-            page.await("tooltip removal", () -> Boolean.TRUE.equals(page.evaluate("!document.querySelector('.tooltip')")));
+            page.await("tooltip removal", () -> Boolean.TRUE.equals(page.evaluate("!document.querySelector('.tooltip.show')")));
             page.click("ax-button[lang=en] button");
             page.assertText("h1", "Component playground");
+            page.evaluate("document.querySelector('.increment button').focus()");
+            page.await("tooltip describes the focused button", () -> Boolean.TRUE.equals(page.evaluate("""
+                    document.getElementById(document.activeElement.getAttribute('aria-describedby'))
+                        ?.matches('.tooltip.show[role=tooltip]') === true
+                    """)));
+            page.assertText(".tooltip.show .tooltip-inner", "Increment");
+            page.evaluate("document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape'}))");
+            page.await("Escape dismisses tooltip", () -> Boolean.TRUE.equals(page.evaluate(
+                    "!document.querySelector('.tooltip.show')")));
             page.update(app -> app.router.navigate("/users"));
             page.assertText(".users .number", "2");
             page.click("nav a:last-of-type");
+            page.assertAttribute("ax-alert .alert-info", "role", "alert");
+            page.assertAttribute("ax-alert ax-close-button button", "aria-label", "Close");
+            page.click("ax-alert ax-close-button button");
+            if (!Boolean.TRUE.equals(page.evaluate("!document.querySelector('ax-alert .alert')")))
+            {
+                throw new AssertionError("Dismissed alert is still visible");
+            }
             page.assertText("ax-table p", "No tasks to display.");
+            page.click("ax-popover button");
+            page.assertAttribute("ax-popover button", "aria-expanded", "true");
+            page.assertText("ax-popover .popover-header", "Task");
+            if (!Boolean.TRUE.equals(page.evaluate("""
+                    document.getElementById(document.querySelector('ax-popover button').getAttribute('aria-describedby'))
+                        ?.getBoundingClientRect().width > 0
+                    """)))
+            {
+                throw new AssertionError("Popover does not describe its trigger");
+            }
+            page.evaluate("document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape'}))");
+            checkFocus(page, "ax-popover button");
+            page.assertAttribute("ax-popover button", "aria-expanded", "false");
+            page.click("ax-popover button");
+            page.click("app-controls h1");
+            page.assertAttribute("ax-popover button", "aria-expanded", "false");
             page.input("ax-text-field input", "  ");
             page.click(".entry ax-button button");
             page.assertText("ax-table p", "No tasks to display.");
             page.input("ax-text-field input", "Review");
             page.click(".entry ax-button button");
             page.assertText("ax-table td", "Review");
+            page.assertText("ax-toast .toast-body", "Task added: Review");
+            page.click("ax-toast .btn-close");
+            page.await("toast dismissed", () -> Boolean.TRUE.equals(page.evaluate("!document.querySelector('.toast')")));
             page.assertText("ax-table td:last-child", "P2");
             if (!Boolean.TRUE.equals(page.evaluate("""
                     document.querySelector('ax-text-field input').value === '' &&
@@ -122,21 +173,154 @@ public final class RenderingSmoke
             page.click(".entry ax-button button");
             page.assertText("ax-table td", "Ship");
             page.click("ax-button[lang=ja] button");
+            page.assertText("ax-toast .toast-body", "タスクを追加しました：Ship");
             page.assertText("ax-table th", "タスク名");
             page.assertText(".entry ax-button button", "追加");
             page.click("ax-checkbox input");
             page.assertText("ax-table tbody tr:first-child td", "Review");
             page.assertText("ax-table tbody tr:last-child td", "Ship");
             verifyControls(page);
+            page.click("ax-popover button");
+            page.click(".entry ax-button button");
+            page.assertText("ax-toast .toast-body", "Task added: Plan");
+            page.update(app -> app.router.navigate("/users"));
+            page.await("route clears overlays", () -> Boolean.TRUE.equals(page.evaluate(
+                    "!document.querySelector('ax-toast, ax-popover, .tooltip.show')")));
         }
         try (var fresh = ComponentFixture.mount(App.class))
         {
             fresh.assertText(".users .number", "3");
+            verifyNavigation(fresh);
+            verifyTour(fresh);
         }
     }
+
+    private static void verifyTour(ComponentFixture<App> page)
+    {
+        page.update(app -> app.router.navigate("/ui"));
+        page.click("ax-button[lang=ja] button");
+        page.click("ax-tabs [role=tablist] button:last-child");
+        page.assertText("ax-tabs [role=tablist] .active", "使い方");
+        page.assertText("ax-carousel .active h3", "タスク");
+        page.click("ax-carousel .previous");
+        page.assertText("ax-carousel .active h3", "ツリーと表");
+        page.evaluate("""
+                window.tourKey = (key, shiftKey = false) => document.activeElement.dispatchEvent(
+                    new KeyboardEvent('keydown', {key, shiftKey, bubbles: true, cancelable: true}));
+                document.querySelector('ax-carousel .next').focus();
+                tourKey('ArrowRight');
+                """);
+        page.assertText("ax-carousel .active h3", "タスク");
+        page.click("ax-carousel .indicator:nth-child(3)");
+        page.assertText("ax-carousel .active h3", "入力と日付");
+        page.evaluate("""
+                window.oldOverflow = document.body.style.overflow;
+                document.querySelector('ax-carousel .next').focus();
+                """);
+        page.click(".read-more button");
+        page.await("focus inside offcanvas", () -> Boolean.TRUE.equals(page.evaluate("""
+                document.activeElement.matches('ax-offcanvas .btn-close') &&
+                document.body.style.overflow === 'hidden'
+                """)));
+        page.assertText("ax-scrollspy [aria-current=location]", "入力と日付");
+        if (!Boolean.TRUE.equals(page.evaluate("""
+                ['.offcanvas.show', '.carousel-item.active'].every(selector =>
+                    (getComputedStyle(document.querySelector(selector)).animationName !== 'none') ===
+                    window.matchMedia('(prefers-reduced-motion: no-preference)').matches)
+                """)))
+        {
+            throw new AssertionError("Animations do not match the motion preference");
+        }
+        page.await("scroll to selected chapter", () -> Boolean.TRUE.equals(page.evaluate("""
+                Math.abs(document.querySelector('ax-scrollspy .viewport').scrollTop -
+                    document.querySelector('ax-scrollspy section:nth-child(2)').offsetTop) < 2
+                """)));
+        page.evaluate("tourKey('Tab', true)");
+        checkFocus(page, "ax-scrollspy .viewport");
+        page.evaluate("tourKey('Tab')");
+        checkFocus(page, "ax-offcanvas .btn-close");
+        page.click("ax-scrollspy .nav-link:last-child");
+        page.assertText("ax-carousel .active h3", "ツリーと表");
+        page.evaluate("document.querySelector('ax-scrollspy .viewport').scrollTop = 0");
+        page.await("scroll updates navigation and slide", () -> Boolean.TRUE.equals(page.evaluate("""
+                document.querySelector('ax-scrollspy [aria-current=location]')?.textContent.trim() === 'タスク' &&
+                document.querySelector('ax-carousel .active h3').textContent.trim() === 'タスク'
+                """)));
+        page.evaluate("tourKey('Escape')");
+        page.await("drawer returns focus", () -> Boolean.TRUE.equals(page.evaluate("""
+                document.activeElement.matches('.read-more button') &&
+                document.body.style.overflow === window.oldOverflow
+                """)));
+        page.click(".read-more button");
+        page.click("ax-offcanvas .offcanvas-backdrop");
+        page.await("backdrop closes drawer", () -> Boolean.TRUE.equals(page.evaluate(
+                "document.querySelector('ax-offcanvas .offcanvas').hidden")));
+        page.click("ax-button[lang=en] button");
+        page.assertText("ax-tabs [role=tablist] .active", "Quick guide");
+        page.click(".read-more button");
+        page.await("reopened drawer", () -> Boolean.TRUE.equals(page.evaluate(
+                "document.activeElement.matches('ax-offcanvas .btn-close')")));
+        page.update(app -> app.router.navigate("/users"));
+        page.await("route releases scroll and focus", () -> Boolean.TRUE.equals(page.evaluate("""
+                !document.querySelector('ax-offcanvas, ax-carousel, ax-scrollspy') &&
+                document.body.style.overflow === window.oldOverflow
+                """)));
+        page.evaluate("document.querySelector('#new-user').focus()");
+        checkFocus(page, "#new-user");
+    }
+
+    private static void verifyNavigation(ComponentFixture<App> page)
+    {
+        page.click("ax-button[lang=en] button");
+        page.assertAttribute("ax-navbar a[href='/']", "aria-current", "page");
+        page.setWindowWidth(560);
+        page.await("collapsed navbar", () -> Boolean.TRUE.equals(page.evaluate("""
+                document.querySelector('ax-navbar .navbar-toggler').getAttribute('aria-controls') ===
+                    document.querySelector('ax-navbar nav').id &&
+                getComputedStyle(document.querySelector('ax-navbar nav')).display === 'none' &&
+                getComputedStyle(document.querySelector('ax-navbar .navbar-toggler')).display !== 'none'
+                """)));
+        page.click("ax-navbar .navbar-toggler");
+        page.assertAttribute("ax-navbar .navbar-toggler", "aria-expanded", "true");
+        page.await("visible navigation links", () -> Boolean.TRUE.equals(page.evaluate(
+                "document.querySelector('ax-navbar a').getBoundingClientRect().width > 0")));
+        page.click("ax-navbar a[href='/users']");
+        page.assertAttribute("ax-navbar a[href='/users']", "aria-current", "page");
+        page.click("ax-navbar .navbar-toggler");
+        page.setWindowWidth(1200);
+        page.await("desktop navbar", () -> Boolean.TRUE.equals(page.evaluate("""
+                getComputedStyle(document.querySelector('ax-navbar nav')).display === 'flex' &&
+                getComputedStyle(document.querySelector('ax-navbar .navbar-toggler')).display === 'none'
+                """)));
+        for (String name : new String[] { "Pat", "Lee", "Robin" })
+        {
+            page.input("#new-user", name);
+            page.click(".users button[type=submit]");
+        }
+        page.assertText("ax-pagination [aria-current=page]", "2");
+        page.assertText(".users .name", "Robin");
+        page.click("ax-pagination .next");
+        page.assertText("ax-pagination [aria-current=page]", "2");
+        page.click("ax-pagination .previous");
+        page.assertText(".users .name", "Alex");
+        page.click("ax-pagination li:nth-child(3) button");
+        page.assertText(".users .name", "Robin");
+        page.click(".users .delete");
+        page.assertText("ax-pagination [aria-current=page]", "1");
+        page.assertText(".users .name", "Alex");
+        page.click(".users .name");
+        page.assertText("ax-breadcrumb [aria-current=page]", "User details");
+        page.click("ax-button[lang=ja] button");
+        page.assertText("ax-breadcrumb [aria-current=page]", "ユーザー詳細");
+        page.assertText("ax-breadcrumb a[href='/users']", "ユーザー一覧");
+        page.click("ax-breadcrumb a[href='/']");
+        page.assertAttribute("ax-navbar a[href='/']", "aria-current", "page");
+        page.assertAttribute("ax-pagination .next", "aria-label", "次のページ");
+    }
+
     private static void verifyControls(ComponentFixture<App> page)
     {
-        page.click("ax-tabs button:nth-child(2)");
+        page.click("ax-tabs [role=tablist] button:nth-child(2)");
         page.click("ax-radio-button input");
         page.click("ax-date-picker .trigger");
         page.click("ax-date-picker .next");
@@ -147,7 +331,7 @@ public final class RenderingSmoke
         page.click("ax-date-picker .clear");
         page.assertText(".examples + output", "P1 ·");
 
-        page.click("ax-tabs button:last-child");
+        page.click("ax-tabs [role=tablist] button:nth-child(3)");
         page.click("ax-tree-view .branch");
         page.click("ax-tree-view li:nth-child(3) .branch");
         page.click("ax-tree-view li:nth-child(4) .node");
@@ -179,5 +363,63 @@ public final class RenderingSmoke
         page.click(".browser ax-button button");
         page.click("ax-dialog .choices .active");
         page.assertText(first, "Tokyo");
+        verifySettings(page);
+    }
+
+    private static void verifySettings(ComponentFixture<App> page)
+    {
+        page.click("ax-tabs [role=tablist] button:nth-child(4)");
+        page.assertText("ax-tabs [role=tablist] .active", "タスク設定");
+        page.evaluate("""
+                window.pressKey = key => document.activeElement.dispatchEvent(
+                    new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+                document.querySelector('ax-dropdown .dropdown-toggle').focus();
+                pressKey('ArrowDown');
+                """);
+        page.assertAttribute("ax-dropdown .dropdown-toggle", "aria-expanded", "true");
+        page.evaluate("pressKey('End'); pressKey('Enter')");
+        page.assertText("ax-dropdown .dropdown-toggle", "優先度 · P3");
+        page.assertAttribute("ax-dropdown .dropdown-toggle", "aria-expanded", "false");
+        page.click("ax-dropdown .dropdown-toggle");
+        page.evaluate("pressKey('ArrowUp'); pressKey('Escape')");
+        page.assertAttribute("ax-dropdown .dropdown-toggle", "aria-expanded", "false");
+        page.assertAttribute("ax-dropdown .dropdown-item:last-child", "aria-checked", "true");
+        checkFocus(page, "ax-dropdown .dropdown-toggle");
+        page.click("ax-dropdown .dropdown-toggle");
+        page.click("ax-collapse .trigger");
+        page.assertAttribute("ax-dropdown .dropdown-toggle", "aria-expanded", "false");
+        page.assertAttribute("ax-collapse .trigger", "aria-expanded", "true");
+        page.input("ax-collapse input", "Plan");
+        page.evaluate("document.querySelector('ax-collapse input').focus(); pressKey('Escape')");
+        page.assertAttribute("ax-collapse .trigger", "aria-expanded", "false");
+        checkFocus(page, "ax-collapse .trigger");
+        page.click("ax-accordion .accordion-button");
+        page.evaluate("document.querySelector('ax-accordion button').focus(); pressKey('ArrowDown')");
+        String second = "ax-accordion .accordion-item:nth-child(2) button";
+        checkFocus(page, second);
+        page.click(second);
+        page.assertAttribute("ax-accordion button", "aria-expanded", "false");
+        page.assertAttribute(second, "aria-expanded", "true");
+        page.assertText("ax-accordion .show .accordion-body", "通常の優先度です。今回の作業予定に組み込みます。");
+        page.evaluate("pressKey('Escape')");
+        page.assertAttribute(second, "aria-expanded", "false");
+        page.click("ax-button[lang=en] button");
+        page.assertText("ax-dropdown .dropdown-toggle", "Priority · P3");
+        page.click("ax-tabs [role=tablist] button:first-child");
+        if (!Boolean.TRUE.equals(page.evaluate("""
+                document.querySelector('.entry input').value === 'Plan' &&
+                document.querySelector('.entry select').value === 'P3'
+                """)))
+        {
+            throw new AssertionError("Settings did not update the task form");
+        }
+    }
+
+    private static void checkFocus(ComponentFixture<App> page, String selector)
+    {
+        if (!Boolean.TRUE.equals(page.evaluate("document.activeElement === document.querySelector('" + selector + "')")))
+        {
+            throw new AssertionError("Expected focus on " + selector);
+        }
     }
 }

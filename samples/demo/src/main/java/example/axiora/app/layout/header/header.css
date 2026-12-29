@@ -47,7 +47,7 @@ header
 
 .languages
 {
-    gap: 2px;
+    --ax-button-gap: 2px;
     padding: 3px;
     background: #dee8ec;
     border-radius: 5px;

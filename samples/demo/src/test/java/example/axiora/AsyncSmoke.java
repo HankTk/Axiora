@@ -61,19 +61,24 @@ public final class AsyncSmoke
                 document.querySelector('.users .name').click();
                 window.detail = () => document.querySelector('app-user-detail');
                 window.action = () => detail().querySelector('button');
+                detail().querySelector('ax-spinner .spinner-border-sm') !== null &&
+                detail().querySelectorAll('[aria-busy=true] ax-placeholder [aria-hidden=true] .placeholder').length === 2 &&
                 action().textContent.trim() === 'Cancel'
                 """);
         check("action().click(); detail().textContent.includes('Loading cancelled.')");
+        check("!detail().querySelector('ax-placeholder')");
         check("action().click(); action().textContent.trim() === 'Cancel'");
         await("detail().textContent.includes('Alex') && action().textContent.trim() === 'Reload'");
+        check("!detail().querySelector('ax-placeholder')");
         check("""
                 action().click();
-                detail().querySelector('a').click();
+                detail().querySelector("ax-breadcrumb a[href='/users']").click();
                 document.querySelector('.users .delete').click();
                 document.querySelector('nav button').click();
                 action().textContent.trim() === 'Cancel'
                 """);
         await("detail().textContent.includes('This user is no longer available.')");
+        page.assertText("ax-alert .alert-danger", "This user is no longer available.");
         check("action().textContent.trim() === 'Try again'");
         page.click("ax-button[lang=ja] button");
         check("action().textContent.trim() === '再試行'");

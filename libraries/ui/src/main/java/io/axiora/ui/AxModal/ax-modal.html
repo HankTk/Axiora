@@ -1,0 +1,10 @@
+<div data-ax-content data-ax-nested class="modal" tabindex="-1" aria-hidden="true" [attr.id]="id()"
+     [class.fade]="fade()" [attr.aria-label]="label()" [attr.aria-labelledby]="labelledBy()"
+     [attr.aria-describedby]="describedBy()" [attr.data-bs-backdrop]="backdrop()"
+     [attr.data-bs-keyboard]="keyboard()" [attr.data-bs-focus]="focus()" [attr.data-ax-open]="open()"
+     (axshown)="didShow()" (axhidden)="didHide()" (axprevented)="prevented()"
+     (axopened)="sync(true)" (axclosed)="sync(false)">
+    <div [attr.class]="classes()">
+        <div class="modal-content" data-ax-slot></div>
+    </div>
+</div>

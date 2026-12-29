@@ -3,7 +3,7 @@
     Displays the count and its double with controls to increment, decrement, or reset the count.
 -->
 
-<section class="card panel counter">
+<ax-card cardClass="panel" class="counter">
     <div class="heading d-flex align-items-center mb-4">
         <i class="bi bi-activity" aria-hidden="true"></i>
         <h2>{{ i18n('counter.title') }}</h2>
@@ -27,13 +27,16 @@
         <strong [class.positive]="count() > 10">{{ count() }}</strong>
         <div class="computed"><span>{{ i18n('counter.double') }}</span> <b>{{ doubleCount() }}</b></div>
     </div>
+    <ax-progress [value]="count()" [max]="10" label="{{ i18n('counter.progress') }}"></ax-progress>
     <div class="actions d-flex gap-3">
-        <ax-button buttonClass="btn btn-outline-secondary" (action)="decrement()" data-bs-toggle="tooltip"
-                   data-bs-title="{{ i18n('counter.decrement') }}" ariaLabel="{{ i18n('counter.decrement') }}"
-                   iconClass="bi bi-dash-lg"></ax-button>
-        <ax-button class="increment" buttonClass="btn btn-primary primary" (action)="increment()"
-                   data-bs-toggle="tooltip" data-bs-title="{{ i18n('counter.increment') }}"
-                   ariaLabel="{{ i18n('counter.increment') }}" iconClass="bi bi-plus-lg"></ax-button>
+        <ax-tooltip text="{{ i18n('counter.decrement') }}">
+            <ax-button variant="secondary" [outline]="true" (action)="decrement()"
+                       ariaLabel="{{ i18n('counter.decrement') }}" iconClass="bi bi-dash-lg"></ax-button>
+        </ax-tooltip>
+        <ax-tooltip text="{{ i18n('counter.increment') }}">
+            <ax-button class="increment" variant="primary" buttonClass="primary" (action)="increment()"
+                       ariaLabel="{{ i18n('counter.increment') }}" iconClass="bi bi-plus-lg"></ax-button>
+        </ax-tooltip>
     </div>
     <p class="notice" *axIf="count() > 10">{{ i18n('counter.notice') }}</p>
-</section>
+</ax-card>

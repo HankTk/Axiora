@@ -1,0 +1,14 @@
+<button *axIf="!link() && !input()" [attr.type]="type()" [attr.class]="classes()" [disabled]="disabled()"
+        [attr.name]="name()" [attr.value]="value()" [attr.aria-label]="ariaLabel()" [attr.aria-pressed]="state()"
+        [attr.data-bs-toggle]="plugin()" (axpressed)="setPressed(true)" (axreleased)="setPressed(false)"
+        (axmanaged)="connected()" (click)="activate()">
+    <i *axIf="!iconClass().isEmpty()" [attr.class]="iconClass()" aria-hidden="true"></i> {{ label() }}
+</button>
+<a *axIf="link()" role="button" [attr.href]="destination()" [attr.tabindex]="tabIndex()" [attr.class]="classes()"
+   [attr.aria-disabled]="disabled()" [attr.aria-label]="ariaLabel()" [attr.aria-pressed]="state()"
+   [attr.data-bs-toggle]="plugin()" (axpressed)="setPressed(true)" (axreleased)="setPressed(false)" (axmanaged)="connected()" (click)="activate()">
+    <i *axIf="!iconClass().isEmpty()" [attr.class]="iconClass()" aria-hidden="true"></i> {{ label() }}
+</a>
+<input *axIf="input()" [attr.type]="type()" [attr.class]="classes()" [disabled]="disabled()"
+       [attr.value]="label()" [attr.name]="name()" [attr.aria-label]="ariaLabel()" [attr.aria-pressed]="state()"
+       [attr.data-bs-toggle]="plugin()" (axpressed)="setPressed(true)" (axreleased)="setPressed(false)" (axmanaged)="connected()" (click)="activate()">

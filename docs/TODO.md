@@ -1,5 +1,9 @@
 # Axiora framework assessment and development roadmap
 
+## Bootstrap UI components
+
+Track the [component inventory and phased implementation plan](BOOTSTRAP.md) as controls are added.
+
 ## v1.0.0 update
 
 The local [release](RELEASE.md) includes MIT terms, versioned artifacts, [API documentation](API.md), sources and examples. Public upload is deferred. macOS ARM64 was tested locally. Windows and Linux remain pending in the [desktop matrix](../.github/workflows/release-check.yml).

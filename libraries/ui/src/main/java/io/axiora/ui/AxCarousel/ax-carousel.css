@@ -1,0 +1,31 @@
+:host { display: block; min-width: 0; }
+.carousel { padding: 1.25rem; border-radius: .75rem; background: #edf6f4; color: #123a38; }
+.carousel-inner { overflow: hidden; }
+.carousel-item { float: none; margin: 0; width: 100%; overflow-wrap: anywhere; }
+.carousel-item[hidden] { display: none; }
+.carousel-item.active { display: block; }
+h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 700; margin: 0 0 .5rem; }
+p { margin: 0; line-height: 1.6; }
+.controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+button {
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: var(--ax-accent, #006653);
+    border: 0;
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+    font-size: 1.65rem;
+    line-height: 1;
+}
+button:hover { background: #cfe8e4; }
+button:focus-visible { outline: 2px solid #2483bf; }
+button:disabled { opacity: .4; cursor: default; }
+.indicator::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; opacity: .35; }
+.indicator[aria-pressed="true"]::before { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .carousel-item.active { animation: ax-slide-in .2s ease-out; }
+}
+@keyframes ax-slide-in { from { opacity: .4; transform: translateX(.8rem); } }

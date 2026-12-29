@@ -1,0 +1,23 @@
+:host { display: block; min-width: 0; }
+.nav { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .75rem; }
+.nav-link {
+    background: #eaf1f4;
+    color: #173a48;
+    border: 0;
+    border-radius: .375rem;
+    padding: .45rem .75rem;
+    font: inherit;
+    cursor: pointer;
+}
+.nav-link.active { background: var(--ax-accent, #006653); color: white; }
+.viewport {
+    position: relative;
+    height: var(--ax-scrollspy-height, min(20rem, 50vh));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+section { box-sizing: border-box; padding: 1rem .75rem; border-top: 1px solid #c3d0d9; overflow-wrap: anywhere; }
+section:last-child { min-height: 100%; }
+h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+p { margin: 0; line-height: 1.65; white-space: pre-line; }
+button:focus-visible, .viewport:focus-visible { outline: 2px solid #2483bf; outline-offset: -2px; }

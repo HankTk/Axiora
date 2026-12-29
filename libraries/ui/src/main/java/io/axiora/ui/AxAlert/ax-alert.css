@@ -1,0 +1,18 @@
+:host { display: block; }
+.alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--bs-alert-border-color, #9bd6df);
+    border-radius: var(--bs-alert-border-radius, .375rem);
+    background: var(--bs-alert-bg, #dcf5fa);
+    color: var(--bs-alert-color, #114955);
+    overflow-wrap: anywhere;
+}
+.alert-danger {
+    background: var(--bs-alert-bg, #fbe1e4);
+    border-color: var(--bs-alert-border-color, #efacb3);
+    color: var(--bs-alert-color, #761d27);
+}

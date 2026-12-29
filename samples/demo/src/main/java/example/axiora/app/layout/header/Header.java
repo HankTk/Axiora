@@ -13,13 +13,16 @@ import io.axiora.core.Self;
 import io.axiora.i18n.I18n;
 import io.axiora.reactive.Computed;
 import io.axiora.reactive.Signal;
-import io.axiora.ui.button.Button;
+import io.axiora.ui.AxButton.AxButton;
+import io.axiora.ui.AxButtonGroup.AxButtonGroup;
+import io.axiora.ui.AxCloseButton.AxCloseButton;
+import io.axiora.ui.AxModal.AxModal;
 import java.util.Locale;
 import static io.axiora.reactive.Signals.computed;
 import static io.axiora.reactive.Signals.signal;
 
 @Component(
-    imports = Button.class,
+    imports = { AxButtonGroup.class, AxCloseButton.class, AxButton.class, AxModal.class },
     selector = "app-header",
     templateUrl = "header.html",
     styleUrl = "header.css",
@@ -39,6 +42,7 @@ public class Header
     {
     }
 
+    public final Signal<Boolean> aboutOpen = signal(false);
     private final I18n messages;
     public final Computed<Boolean> japanese;
     public final Signal<String> title;

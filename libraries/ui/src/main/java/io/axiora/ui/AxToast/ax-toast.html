@@ -1,0 +1,6 @@
+<div role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast show" *axIf="open()" [attr.data-ax-delay]="delay()" [attr.data-ax-revision]="revision()">
+        <div class="toast-body">{{ message() }}</div>
+        <ax-close-button label="{{ closeLabel() }}" (action)="dismiss()"></ax-close-button>
+    </div>
+</div>

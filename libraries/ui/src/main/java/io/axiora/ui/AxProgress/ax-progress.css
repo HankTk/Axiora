@@ -1,0 +1,9 @@
+:host { display: block; }
+.progress {
+    display: flex;
+    height: var(--bs-progress-height, 1rem);
+    overflow: hidden;
+    background: var(--bs-progress-bg, #dee6e9);
+    border-radius: var(--bs-progress-border-radius, .375rem);
+}
+.progress-bar { background: var(--bs-progress-bar-bg, var(--ax-accent, #006653)); }

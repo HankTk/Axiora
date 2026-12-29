@@ -251,9 +251,36 @@ public final class DomBinder implements AutoCloseable
         }
         else
         {
+            // The compiler prepends the component template to the caller's markup.
+            // A final, static root marked data-ax-content receives the following siblings.
+            Element target = null;
             for (Node child : children(element))
             {
+                if (target != null)
+                {
+                    target.appendChild(child);
+                    bind(child, context, scope);
+                    continue;
+                }
                 bind(child, content, scope);
+                if (bindings != null && child instanceof Element root && root.hasAttribute("data-ax-content"))
+                {
+                    target = root;
+                    // A container may place its single insertion point inside a static wrapper.
+                    if (root.hasAttribute("data-ax-nested"))
+                    {
+                        var descendants = root.getElementsByTagName("*");
+                        for (int i = 0; i < descendants.getLength(); i++)
+                        {
+                            Element candidate = (Element) descendants.item(i);
+                            if (candidate.hasAttribute("data-ax-slot"))
+                            {
+                                target = candidate;
+                                break;
+                            }
+                        }
+                    }
+                }
             }
         }
         // Initial selection must follow option creation, including repeated options.

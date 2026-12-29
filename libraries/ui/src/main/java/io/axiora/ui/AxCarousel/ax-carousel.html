@@ -1,0 +1,18 @@
+<section class="carousel" *axIf="!items().isEmpty()" [attr.aria-label]="label()">
+    <div class="carousel-inner" aria-live="polite" aria-atomic="true">
+        <div class="carousel-item" *axFor="let slide of items()" [class.active]="current() == $index"
+             [hidden]="current() != $index">
+            <h3>{{ slide.title }}</h3>
+            <p>{{ slide.body }}</p>
+        </div>
+    </div>
+    <div class="controls" *axIf="last() > 0">
+        <button type="button" class="previous" [attr.aria-label]="previousLabel()"
+                [disabled]="!wrap() && current() == 0" (click)="previous()">‹</button>
+        <button type="button" class="indicator" *axFor="let slide of items()"
+                [attr.aria-label]="slide.title" [attr.aria-pressed]="current() == $index"
+                (click)="select($index)"></button>
+        <button type="button" class="next" [attr.aria-label]="nextLabel()"
+                [disabled]="!wrap() && current() == last()" (click)="next()">›</button>
+    </div>
+</section>

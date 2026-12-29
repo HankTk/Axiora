@@ -1,0 +1,16 @@
+:host { display: inline-block; }
+.spinner-border {
+    display: inline-block;
+    vertical-align: middle;
+    width: 2rem;
+    height: 2rem;
+    border: .2em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: ax-spinner-turn .75s linear infinite;
+}
+.spinner-border-sm { width: 1rem; height: 1rem; }
+@keyframes ax-spinner-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    .spinner-border { animation: none; }
+}

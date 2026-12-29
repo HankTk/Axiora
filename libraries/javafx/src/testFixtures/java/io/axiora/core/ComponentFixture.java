@@ -111,6 +111,16 @@ public final class ComponentFixture<T> implements AutoCloseable
         checkFailures();
     }
 
+    /** Resize the fixture window. Await the resulting layout before measuring it. */
+    public void setWindowWidth(double width)
+    {
+        fx(() ->
+        {
+            stage.setWidth(width);
+            return null;
+        });
+    }
+
     public Object evaluate(String script)
     {
         Object value = fx(() -> view.view().getEngine().executeScript(script));

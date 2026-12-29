@@ -1,0 +1,12 @@
+<ax-button variant="danger" size="lg" [outline]="true" [toggle]="true" [(pressed)]="pressed" label="Toggle"></ax-button>
+<output id="pressed">{{ pressed() }}</output>
+<ax-button tag="a" [disabled]="true" href="#test" label="Disabled"></ax-button>
+<ax-nav variant="underline"><a class="nav-link" href="#test">Link</a></ax-nav>
+<ax-tabs [items]="labels" [(selected)]="selected" [disabled]="disabled" [linked]="true" [vertical]="true" variant="pills" [fade]="true">
+    <section>First</section><section>Second</section><section>Third</section>
+</ax-tabs>
+<output id="selected">{{ selected() }}</output>
+<ax-modal *axIf="mounted()" [(open)]="open" [fade]="false" [scrollable]="true" [centered]="true" size="lg" fullscreen="md" backdrop="static" [keyboard]="false" label="Test">
+    <button data-bs-dismiss="modal">Close</button>
+</ax-modal>
+<output id="open">{{ open() }}</output>

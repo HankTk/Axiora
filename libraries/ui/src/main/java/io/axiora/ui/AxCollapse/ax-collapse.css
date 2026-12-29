@@ -1,0 +1,19 @@
+:host { display: block; }
+.trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .5rem 0;
+    border: 0;
+    color: var(--ax-accent, #006653);
+    background: transparent;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.trigger span { font-size: 1.35em; line-height: 1; }
+.trigger[aria-expanded="true"] span { transform: rotate(90deg); }
+.trigger:disabled { opacity: .55; cursor: default; }
+.trigger:focus-visible { outline: 2px solid #2483bf; }
+.collapse[hidden] { display: none; }
+.collapse.show { padding: .5rem 0; }

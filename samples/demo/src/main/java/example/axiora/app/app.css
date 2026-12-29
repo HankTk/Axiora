@@ -3,13 +3,12 @@
  * Styles the persistent navigation, page outlet, and footer.
  */
 
-nav
+ax-navbar
 {
-    flex-wrap: wrap;
     margin: 16px 0 20px;
 }
 
-nav a
+ax-navbar a
 {
     padding: 8px 12px;
     color: var(--muted);
@@ -18,7 +17,7 @@ nav a
     border-radius: 6px;
 }
 
-nav a:hover, nav a.router-link-active
+ax-navbar a:hover, ax-navbar a.router-link-active
 {
     background: #d4ebe6;
     color: var(--accent);

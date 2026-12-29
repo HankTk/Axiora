@@ -7,10 +7,10 @@ package sample.counter;
 
 import io.axiora.core.Component;
 import io.axiora.reactive.Signal;
-import io.axiora.ui.button.Button;
+import io.axiora.ui.AxButton.AxButton;
 
 @Component(
-    imports = Button.class,
+    imports = AxButton.class,
     selector = "sample-counter",
     templateUrl = "counter.html",
     styleUrl = "counter.css"
