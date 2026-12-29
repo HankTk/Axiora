@@ -1,0 +1,18 @@
+button {
+    font: inherit;
+    color: #163745;
+    background: white;
+    border: 1px solid #b4c8cf;
+    border-radius: 7px;
+    padding: 7px 12px;
+    cursor: pointer;
+}
+button:hover { background: #eaf6f2; }
+button:focus-visible { outline: 3px solid #2483bf; outline-offset: 1px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.active { background: var(--ax-accent, #006653); color: white; border-color: transparent; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { display: flex; align-items: center; margin: 3px 0; }
+button { border-color: transparent; text-align: left; }
+.branch, .leaf { width: 32px; text-align: center; padding: 6px; }
+.node { flex: 1; overflow-wrap: anywhere; }

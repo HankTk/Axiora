@@ -1,0 +1,91 @@
+/*
+ * Axiora | generate-component.gradle
+ * Creates a Java controller and its sibling template and stylesheet.
+ */
+
+import java.nio.file.Files
+import java.nio.file.StandardOpenOption
+import javax.lang.model.SourceVersion
+
+tasks.register('generateComponent',
+{
+    group = 'axiora'
+    description = 'Generate a component with -Pcomponent=features/orders/order-detail'
+    def component = providers.gradleProperty('component')
+    def sourceRoot = layout.projectDirectory.dir('src/main/java/example/axiora/app').asFile
+    doLast(
+    {
+        String path = component.getOrElse('')
+        if (!(path ==~ /([a-z][a-z0-9]*\/)*[a-z][a-z0-9]*(-[a-z][a-z0-9]*)*/))
+        {
+            throw new GradleException('Use -Pcomponent=features/orders/order-detail with lowercase names.')
+        }
+        String leaf = path.tokenize('/').last()
+        String relative = path.replace('-', '')
+        String namespace = 'example.axiora.app.' + relative.replace('/', '.')
+        if (!SourceVersion.isName(namespace))
+        {
+            throw new GradleException("Invalid Java package: ${namespace}")
+        }
+        String type = leaf.tokenize('-').collect(
+        { word ->
+            word.capitalize()
+        }).join('')
+        // Avoid an import collision when the requested class is itself named Component.
+        String annotation = type == 'Component' ? '@io.axiora.core.Component' :
+            'import io.axiora.core.Component;\n\n@Component'
+        def dir = new File(sourceRoot, relative).canonicalFile.toPath()
+        if (!dir.startsWith(sourceRoot.canonicalFile.toPath()))
+        {
+            throw new GradleException('Component path escapes the application source directory.')
+        }
+        def files = [
+            ("${type}.java"): """/*
+ * Axiora | ${type}.java
+ * Controls the app-${leaf} view.
+ */
+
+package ${namespace};
+
+${annotation}(
+    selector = "app-${leaf}",
+    templateUrl = "${leaf}.html",
+    styleUrl = "${leaf}.css"
+)
+public class ${type}
+{
+}
+""",
+            ("${leaf}.html"): """<!--
+    Axiora | ${leaf}.html
+    Defines the app-${leaf} view.
+-->
+
+<section></section>
+""",
+            ("${leaf}.css"): """/*
+ * Axiora | ${leaf}.css
+ * Styles the app-${leaf} view.
+ */
+
+:host
+{
+    display: block;
+}
+"""
+        ]
+        for (String name : files.keySet())
+        {
+            if (Files.exists(dir.resolve(name), java.nio.file.LinkOption.NOFOLLOW_LINKS))
+            {
+                throw new GradleException("Component file already exists: ${dir.resolve(name)}")
+            }
+        }
+        Files.createDirectories(dir)
+        files.each(
+        { name, source ->
+            Files.writeString(dir.resolve(name), source, StandardOpenOption.CREATE_NEW)
+        })
+        logger.lifecycle("Created ${namespace}.${type} with selector app-${leaf}")
+    })
+})

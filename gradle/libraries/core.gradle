@@ -1,0 +1,22 @@
+/*
+ * Axiora | core.gradle
+ * Builds component services and the standard Java DOM binding engine.
+ */
+
+plugins(
+{
+    id 'java-library'
+})
+
+dependencies(
+{
+    api project(':axiora-reactive')
+    api project(':axiora-forms')
+})
+
+tasks.register('coreSmoke', JavaExec,
+{
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'io.axiora.template.CoreSmoke'
+})

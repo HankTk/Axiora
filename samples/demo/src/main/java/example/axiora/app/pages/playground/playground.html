@@ -1,0 +1,11 @@
+<!--
+    Axiora | playground.html
+    Displays both interactive examples on the landing page.
+-->
+
+<h1>{{ i18n('app.title') }}</h1>
+<p>{{ i18n('app.description') }}</p>
+<div class="workspace row g-4 align-items-start">
+    <app-counter class="col-12 col-lg-5" [(count)]="count"></app-counter>
+    <app-user-list class="col-12 col-lg-7"></app-user-list>
+</div>

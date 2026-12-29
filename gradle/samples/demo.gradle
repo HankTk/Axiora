@@ -1,0 +1,63 @@
+/*
+ * Axiora | demo.gradle
+ * Configures the demo entry point and JavaFX dependencies.
+ */
+
+plugins(
+{
+    id 'application'
+    id 'org.openjfx.javafxplugin'
+})
+
+javafx(
+{
+    version = '21.0.8'
+    modules = ['javafx.controls', 'javafx.web']
+})
+
+dependencies(
+{
+    implementation project(':axiora-javafx')
+    implementation project(':axiora-ui')
+    testImplementation testFixtures(project(':axiora-javafx'))
+})
+
+// Preserve package-relative resource paths for files stored beside their controllers.
+tasks.named('processResources',
+{
+    from('src/main/java',
+    {
+        include '**/*.html', '**/*.css'
+    })
+})
+
+application(
+{
+    mainClass = 'example.axiora.Launcher'
+})
+
+// Each WebView check owns a fresh JavaFX runtime.
+[releaseSmoke: 'ReleaseSmoke', asyncSmoke: 'AsyncSmoke', renderingSmoke: 'RenderingSmoke'].each(
+{ taskName, entryPoint ->
+    tasks.register(taskName, JavaExec,
+    {
+        dependsOn testClasses
+        def fx = configurations.runtimeClasspath.filter(
+        { file ->
+            file.name.startsWith('javafx-')
+        })
+        classpath = sourceSets.test.runtimeClasspath - fx
+        jvmArgs '--enable-native-access=javafx.graphics,javafx.web', '--module-path', fx.asPath, '--add-modules', 'javafx.web'
+        mainClass = "example.axiora.${entryPoint}"
+    })
+})
+
+apply from: rootProject.file('samples/generate-component.gradle')
+
+apply from: rootProject.file('javafx-distribution.gradle')
+
+distributions.main.contents.from('src/main/resources/vendor',
+{
+    include '**/LICENSE', '**/POPPER-LICENSE.md'
+    into 'licenses'
+})

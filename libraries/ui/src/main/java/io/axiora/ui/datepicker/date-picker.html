@@ -1,0 +1,19 @@
+<div class="picker">
+    <button class="trigger" type="button" [disabled]="disabled()" [attr.aria-expanded]="expanded()" (click)="toggle()">
+        {{ label() }} <span *axIf="value() == ''">{{ placeholder() }}</span>{{ value() }} ▾
+    </button>
+    <div class="calendar" *axIf="expanded() && !disabled()">
+        <div class="month">
+            <button class="previous" type="button" (click)="previous()">‹</button>
+            <strong aria-live="polite">{{ month() }}</strong>
+            <button class="next" type="button" (click)="next()">›</button>
+        </div>
+        <div class="days">
+            <span *axFor="let weekday of weekdays()">{{ weekday }}</span>
+            <button type="button" *axFor="let day of days()" [disabled]="day.iso == ''"
+                    [attr.aria-label]="day.iso" [class.active]="day.iso == value()"
+                    (click)="choose(day.iso)">{{ day.number }}</button>
+        </div>
+        <button class="clear" type="button" (click)="choose('')">{{ clearLabel() }}</button>
+    </div>
+</div>

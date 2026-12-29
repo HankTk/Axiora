@@ -1,0 +1,31 @@
+<!--
+    Axiora | user-detail.html
+    Presents the current request state and offers cancellation or retry.
+-->
+
+<section class="card panel">
+    <h1 class="h3 mb-3">{{ i18n('users.detail') }}</h1>
+    <div role="status" aria-live="polite">
+        <p *axIf="lookup.loading" class="d-flex align-items-center gap-2">
+            <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+            {{ i18n('users.loading') }}
+        </p>
+        <div *axIf="lookup.succeeded">
+            <h2>{{ lookup.value.name }}</h2>
+            <p>{{ i18n('users.id', lookup.value.id) }}</p>
+        </div>
+        <p *axIf="lookup.failed" class="text-danger">{{ i18n(errorKey()) }}</p>
+        <p *axIf="lookup.cancelled">{{ i18n('users.cancelled') }}</p>
+    </div>
+    <div class="d-flex align-items-center gap-2 mt-4">
+        <button *axIf="lookup.loading" type="button" class="btn btn-outline-secondary" (click)="cancel()">
+            {{ i18n('users.cancel') }}
+        </button>
+        <button *axIf="!lookup.loading" type="button" class="btn btn-primary" (click)="reload()">
+            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+            <span *axIf="lookup.succeeded">{{ i18n('users.reload') }}</span>
+            <span *axIf="!lookup.succeeded">{{ i18n('users.retry') }}</span>
+        </button>
+        <a class="btn quiet" routerLink="/users">{{ i18n('users.title') }}</a>
+    </div>
+</section>

@@ -1,0 +1,10 @@
+<div class="veil" *axIf="open()">
+    <section role="dialog" aria-modal="true" data-ax-dialog="true" [attr.aria-label]="title()">
+        <h2>{{ title() }}</h2>
+        <p>{{ message() }}</p>
+        <div class="choices">
+            <button type="button" (click)="finish(false)">{{ cancelLabel() }}</button>
+            <button type="button" class="active" (click)="finish(true)">{{ confirmLabel() }}</button>
+        </div>
+    </section>
+</div>

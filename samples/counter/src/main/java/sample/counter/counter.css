@@ -1,0 +1,28 @@
+/*
+ * Axiora | counter.css
+ * Styles the independent counter example.
+ */
+
+main
+{
+    font: 16px Arial, sans-serif;
+    text-align: center;
+    color: #0a202d;
+}
+
+output
+{
+    display: block;
+    font-size: 48px;
+    margin: 24px;
+}
+
+button
+{
+    background: #006653;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-size: 16px;
+}

@@ -1,0 +1,9 @@
+/*
+ * Axiora | base.css
+ * Supplies the first global rule in stylesheet ordering tests.
+ */
+
+button
+{
+    color: black;
+}

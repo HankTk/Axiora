@@ -1,0 +1,7 @@
+<fieldset [disabled]="disabled()">
+    <legend>{{ label() }}</legend>
+    <label *axFor="let option of options()">
+        <input type="radio" [attr.name]="group" [checked]="value() == option" (change)="choose(option)">
+        {{ option }}
+    </label>
+</fieldset>

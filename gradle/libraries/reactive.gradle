@@ -1,0 +1,9 @@
+/*
+ * Axiora | reactive.gradle
+ * Builds the standalone signal, computed value, and effect library.
+ */
+
+plugins(
+{
+    id 'java-library'
+})

@@ -1,0 +1,25 @@
+<div class="scroll">
+    <table>
+        <caption>{{ caption() }}</caption>
+        <thead><tr>
+            <th scope="col" *axFor="let heading of headings()" [attr.aria-sort]="heading.direction">
+                <button type="button" (click)="sortBy($index)">{{ heading.name }} <span aria-hidden="true">{{ heading.marker }}</span></button>
+            </th>
+        </tr></thead>
+        <tbody>
+            <tr *axFor="let row of displayed()">
+                <td *axFor="let cell of row.cells">
+                    <span *axIf="!editable()">{{ cell }}</span>
+                    <button type="button" class="cell" *axIf="editable() && (editingRow() != row.source || editingColumn() != $index)"
+                            (click)="edit(row.source, $index)">{{ cell }}</button>
+                    <form *axIf="editable() && editingRow() == row.source && editingColumn() == $index" (submit)="save()">
+                        <input type="text" [(axModel)]="draft" [attr.aria-label]="editingLabel()" autofocus>
+                        <button type="submit" class="active">{{ saveLabel() }}</button>
+                        <button type="button" class="cancel" (click)="cancel()">{{ cancelLabel() }}</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p role="status" *axIf="rows().isEmpty()">{{ emptyText() }}</p>

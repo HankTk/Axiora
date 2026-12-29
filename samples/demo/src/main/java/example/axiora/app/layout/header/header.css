@@ -1,0 +1,85 @@
+/*
+ * Axiora | header.css
+ * Styles the header and positions its logo and text.
+ */
+
+:host
+{
+    display: block;
+    min-width: 0;
+}
+
+.bar
+{
+    gap: 12px;
+    height: 76px;
+}
+
+header
+{
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+.bar b
+{
+    font-size: 23px;
+    letter-spacing: -.7px;
+}
+
+.subtitle
+{
+    border-left: 1px solid var(--line);
+    margin-left: 8px;
+    padding-left: 20px;
+}
+
+.subtitle, .version
+{
+    color: var(--muted);
+}
+
+.version
+{
+    margin-left: auto;
+    font: 13px Menlo, monospace;
+}
+
+.languages
+{
+    gap: 2px;
+    padding: 3px;
+    background: #dee8ec;
+    border-radius: 5px;
+}
+
+.languages button
+{
+    height: 31px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.languages button:hover
+{
+    color: var(--accent);
+}
+
+.languages button[aria-pressed="true"]
+{
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 1px 4px #153a4526;
+}
+
+@media (max-width: 660px)
+{
+    .subtitle
+    {
+        display: none;
+    }
+}

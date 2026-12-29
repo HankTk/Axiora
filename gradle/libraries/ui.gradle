@@ -1,0 +1,13 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    api project(':axiora-core')
+}
+
+tasks.named('processResources', {
+    from('src/main/java') {
+        include '**/*.html', '**/*.css', '**/*.js'
+    }
+})

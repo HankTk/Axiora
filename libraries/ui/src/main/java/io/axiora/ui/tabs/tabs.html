@@ -1,0 +1,4 @@
+<div role="group" [attr.aria-label]="label()">
+    <button type="button" *axFor="let item of items()" [class.active]="selected() == $index"
+            [attr.aria-pressed]="selected() == $index" (click)="select($index)">{{ item }}</button>
+</div>

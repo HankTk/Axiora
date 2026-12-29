@@ -1,0 +1,10 @@
+<!--
+    Axiora | router-shell.html
+    Hosts a persistent link, a dynamic link, and the current page.
+-->
+<root>
+    <a routerLink="/">Home</a>
+    <a routerLink="/items/{{ id() }}">Item</a>
+    <a [routerLink]="destination()">Dynamic</a>
+    <router-outlet></router-outlet>
+</root>

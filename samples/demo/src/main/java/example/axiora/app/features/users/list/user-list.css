@@ -1,0 +1,110 @@
+/*
+ * Axiora | user-list.css
+ * Styles the name input, user rows, and empty state.
+ */
+
+:host
+{
+    display: block;
+    min-width: 0;
+}
+
+.preview
+{
+    margin-top: 14px;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+}
+
+.number, .avatar
+{
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #bbefdf;
+    color: #086252;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.number
+{
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+}
+
+label
+{
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+input
+{
+    flex: 1;
+    min-width: 0;
+}
+
+li
+{
+    border: 0;
+    border-top: 1px solid var(--line);
+    min-height: 75px;
+    padding: 10px 0;
+}
+
+.avatar
+{
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+li:nth-child(3n+2) .avatar
+{
+    background: #dad5ff;
+    color: #554799;
+}
+
+li:nth-child(3n) .avatar
+{
+    background: #ffdac2;
+    color: #944622;
+}
+
+.name
+{
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.delete
+{
+    color: #b33849;
+    font-weight: 500;
+}
+
+.delete:hover
+{
+    background: #fff0f2;
+}
+
+.empty
+{
+    text-align: center;
+    padding: 70px 0;
+}
+
+a.name
+{
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a.name:hover
+{
+    text-decoration: underline;
+}

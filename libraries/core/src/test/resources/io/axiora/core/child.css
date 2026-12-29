@@ -1,0 +1,9 @@
+/*
+ * Axiora | child.css
+ * Provides a child stylesheet for testing duplicate style prevention.
+ */
+
+button
+{
+    color: teal;
+}

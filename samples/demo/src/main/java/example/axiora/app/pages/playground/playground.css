@@ -1,0 +1,29 @@
+/*
+ * Axiora | playground.css
+ * Arranges the counter and user list on the landing page.
+ */
+
+:host
+{
+    display: block;
+}
+
+h1
+{
+    margin-bottom: 6px;
+    font-size: 36px;
+    letter-spacing: -.8px;
+}
+
+.workspace
+{
+    margin-top: 8px;
+}
+
+@media (max-width: 991.98px)
+{
+    h1
+    {
+        font-size: 30px;
+    }
+}

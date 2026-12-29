@@ -1,0 +1,21 @@
+:host { display: inline-block; max-width: 100%; }
+button {
+    box-sizing: border-box;
+    font: inherit;
+    display: block;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    width: 100%;
+    background: var(--ax-accent, #006653);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+}
+button:hover { filter: brightness(.9); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button:focus-visible {
+    outline: 3px solid #2483bf;
+    outline-offset: 2px;
+}

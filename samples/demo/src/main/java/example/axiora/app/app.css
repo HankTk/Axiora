@@ -1,0 +1,38 @@
+/*
+ * Axiora | app.css
+ * Styles the persistent navigation, page outlet, and footer.
+ */
+
+nav
+{
+    flex-wrap: wrap;
+    margin: 16px 0 20px;
+}
+
+nav a
+{
+    padding: 8px 12px;
+    color: var(--muted);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+nav a:hover, nav a.router-link-active
+{
+    background: #d4ebe6;
+    color: var(--accent);
+}
+
+router-outlet
+{
+    display: block;
+    margin-bottom: 32px;
+}
+
+footer
+{
+    padding: 20px 0 32px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+}

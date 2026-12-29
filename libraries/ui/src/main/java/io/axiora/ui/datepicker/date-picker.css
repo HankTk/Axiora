@@ -1,0 +1,20 @@
+button {
+    font: inherit;
+    color: #163745;
+    background: white;
+    border: 1px solid #b4c8cf;
+    border-radius: 7px;
+    padding: 7px 12px;
+    cursor: pointer;
+}
+button:hover { background: #eaf6f2; }
+button:focus-visible { outline: 3px solid #2483bf; outline-offset: 1px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.active { background: var(--ax-accent, #006653); color: white; border-color: transparent; }
+.picker { display: inline-block; max-width: 100%; }
+.calendar { padding: 12px; margin-top: 6px; border: 1px solid #c7d7dd; background: white; border-radius: 10px; }
+.month { display: flex; align-items: center; justify-content: space-between; }
+.days { margin: 10px 0; display: grid; grid-template-columns: repeat(7, minmax(0, 2.35rem)); text-align: center; gap: 2px; }
+.days button { padding: 6px 0; border-color: transparent; }
+.days button:disabled { visibility: hidden; }
+.days span { font-size: .85rem; color: #425963; }

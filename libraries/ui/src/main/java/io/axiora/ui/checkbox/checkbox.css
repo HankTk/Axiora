@@ -1,0 +1,14 @@
+:host { display: inline-block; max-width: 100%; }
+label { display: block; font: inherit; font-weight: 600; }
+input {
+    box-sizing: border-box;
+    font: inherit;
+    color: inherit;
+    accent-color: var(--ax-accent, #006653);
+}
+input[type="checkbox"] { width: 18px; height: 18px; vertical-align: middle; margin-right: 6px; }
+input:disabled { opacity: .55; cursor: not-allowed; }
+input:focus-visible {
+    outline: 3px solid #2483bf;
+    outline-offset: 2px;
+}

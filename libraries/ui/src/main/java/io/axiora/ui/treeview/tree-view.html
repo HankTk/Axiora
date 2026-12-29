@@ -1,0 +1,11 @@
+<ul [attr.aria-label]="label()">
+    <li *axFor="let entry of visible(); track entry.node.id" [attr.style]="entry.indent">
+        <button type="button" class="branch" *axIf="entry.branch" [attr.aria-expanded]="entry.expanded"
+                [attr.aria-label]="entry.node.label" (click)="toggle(entry.node.id)">
+            <span *axIf="entry.expanded">▾</span><span *axIf="!entry.expanded">▸</span>
+        </button>
+        <span class="leaf" *axIf="!entry.branch">·</span>
+        <button type="button" class="node" [class.active]="selected() == entry.node.id"
+                [attr.aria-pressed]="selected() == entry.node.id" (click)="select(entry.node.id)">{{ entry.node.label }}</button>
+    </li>
+</ul>

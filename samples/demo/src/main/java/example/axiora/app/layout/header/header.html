@@ -1,0 +1,41 @@
+<!--
+    Axiora | header.html
+    Displays the application name, logo, and version.
+-->
+
+<header>
+    <div class="container-fluid wrap bar d-flex align-items-center">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#083e40"/>
+            <path d="M5 28 15 8h6L11 28z" fill="#fff"/>
+            <path d="M15 8h6l10 20h-6l-2-4h-9l2-4h5z" fill="#61e5bb"/>
+        </svg>
+        <b>{{ title() }}</b>
+        <span class="subtitle">{{ i18n(subtitle) }}</span>
+        <button type="button" class="version btn btn-sm" data-bs-toggle="modal" data-bs-target="#about-axiora"
+                aria-label="{{ i18n('about.title') }}">v1.0.0 <i class="bi bi-info-circle" aria-hidden="true"></i></button>
+        <div class="languages btn-group" role="group" aria-label="{{ i18n('header.language') }}">
+            <button class="btn btn-sm" lang="en" (click)="setLanguage('en')" [attr.aria-pressed]="!japanese()">{{ i18n('language.english') }}</button>
+            <button class="btn btn-sm" lang="ja" (click)="setLanguage('ja')" [attr.aria-pressed]="japanese()">{{ i18n('language.japanese') }}</button>
+        </div>
+    </div>
+</header>
+
+<div class="modal fade" id="about-axiora" tabindex="-1" aria-labelledby="about-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="about-title" class="modal-title">{{ i18n('about.title') }}</h2>
+                <button type="button" class="btn btn-sm quiet ms-auto" data-bs-dismiss="modal"
+                        aria-label="{{ i18n('about.close') }}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-2">{{ i18n('about.description') }}</p>
+                <small class="text-body-secondary">Axiora 1.0.0 · Bootstrap 5.3.9</small>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{ i18n('about.close') }}</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,21 @@
+:host { display: inline-block; max-width: 100%; }
+label { display: block; font: inherit; font-weight: 600; }
+input {
+    box-sizing: border-box;
+    font: inherit;
+    display: block;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #93a9b4;
+    border-radius: 7px;
+    background: white;
+    color: #153344;
+    width: 100%;
+    margin-top: 6px;
+    font-weight: 400;
+}
+input:disabled { opacity: .55; cursor: not-allowed; }
+input:focus-visible {
+    outline: 3px solid #2483bf;
+    outline-offset: 2px;
+}

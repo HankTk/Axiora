@@ -1,0 +1,49 @@
+/*
+ * Axiora | javafx.gradle
+ * Keeps the renderer and its graphical test fixtures separate from the core.
+ */
+
+plugins(
+{
+    id 'java-library'
+    id 'java-test-fixtures'
+    id 'org.openjfx.javafxplugin'
+})
+
+// Applications select the JavaFX binaries for their own operating system.
+javafx(
+{
+    version = '21.0.8'
+    modules = ['javafx.controls', 'javafx.web']
+    configuration = 'compileOnly'
+})
+
+configurations.testFixturesCompileOnly.extendsFrom(configurations.compileOnly)
+sourceSets(
+{
+    smoke(
+    {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    })
+})
+
+dependencies(
+{
+    api project(':axiora-core')
+})
+
+[keyedFocusSmoke: 'KeyedFocusSmoke', formsSmoke: 'FormsSmoke'].each(
+{ taskName, entryPoint ->
+    tasks.register(taskName, JavaExec,
+    {
+        dependsOn smokeClasses
+        def fx = configurations.compileClasspath.filter(
+        { file ->
+            file.name.startsWith('javafx-')
+        })
+        classpath = sourceSets.smoke.runtimeClasspath
+        jvmArgs '--enable-native-access=javafx.graphics,javafx.web', '--module-path', fx.asPath, '--add-modules', 'javafx.web'
+        mainClass = "io.axiora.template.${entryPoint}"
+    })
+})

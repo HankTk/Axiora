@@ -1,0 +1,111 @@
+/*
+ * Axiora | javafx-distribution.gradle
+ * Places OpenJFX modules on the module path in installed and archived applications.
+ */
+
+import java.nio.file.Files
+
+// The application plugin puts every runtime dependency on the classpath by default.
+// Keep Axiora and the application on the classpath and load only OpenJFX as modules.
+tasks.named('startScripts',
+{
+    def fx = configurations.runtimeClasspath.filter(
+    { file ->
+        file.name.startsWith('javafx-')
+    })
+    classpath = files(tasks.named('jar'), configurations.runtimeClasspath - fx)
+    inputs.files(fx).withPropertyName('javafxModules')
+    doLast(
+    {
+        def patch =
+        { script, token, prefix, separator ->
+            String modules = fx.files.collect(
+            { file ->
+                prefix + file.name
+            }).sort().join(separator)
+            String contents = script.getText('UTF-8')
+            if (modules.isEmpty() || !contents.contains(token))
+            {
+                throw new GradleException("Cannot configure the JavaFX module path in ${script.name}")
+            }
+            String options = '--enable-native-access=javafx.graphics,javafx.web --module-path "' + modules + '" --add-modules javafx.web '
+            script.setText(contents.replace(token, options + token), 'UTF-8')
+        }
+        patch(unixScript, '-classpath "$CLASSPATH"', '$APP_HOME/lib/', ':')
+        patch(windowsScript, '-classpath "%CLASSPATH%"', '%APP_HOME%\\lib\\', ';')
+    })
+})
+
+tasks.named('run',
+{
+    jvmArgs '--enable-native-access=javafx.graphics,javafx.web'
+})
+
+// Both applications use a build script in gradle/samples.
+def distributionRoot = buildFile.parentFile.parentFile.parentFile
+distributions.main.contents.from(new File(distributionRoot, 'licenses'),
+{
+    into 'licenses'
+})
+distributions.main.contents.from(new File(distributionRoot, 'LICENSE'))
+
+if (project != rootProject)
+{
+    def appName = "Axiora ${project.name.capitalize()}".toString()
+    def bundle = rootProject.layout.buildDirectory.dir("apps/${appName}.app")
+    def install = tasks.named('installDist')
+    def jdk = tasks.named('compileJava').flatMap { it.javaCompiler }.map { it.metadata.installationPath }
+    def mainJar = tasks.named('jar').flatMap { it.archiveFileName }
+    def entryPoint = application.mainClass
+    def identifier = "io.axiora.${project.name}".toString()
+    def appVersion = project.version.toString()
+
+    def appInput = tasks.register('prepareAppInput', Sync,
+    {
+        from(install.map { it.destinationDir },
+        {
+            include 'LICENSE', 'licenses/**'
+        })
+        from(install.map { new File(it.destinationDir, 'lib') })
+        dependsOn install
+        into layout.buildDirectory.dir('app-input')
+    })
+
+    tasks.register('buildApp', Exec,
+    {
+        group = 'distribution'
+        description = "Package ${appName} as a self-contained macOS application."
+        inputs.dir(appInput.map { it.destinationDir })
+        inputs.property('mainClass', entryPoint)
+        inputs.property('version', appVersion)
+        inputs.file(jdk.map { it.file('release') })
+        outputs.dir(bundle)
+
+        doFirst(
+        {
+            if (!System.getProperty('os.name').startsWith('Mac'))
+            {
+                throw new GradleException('buildApp requires macOS and a JDK with jpackage.')
+            }
+            new File(temporaryDir, appName + '.app').deleteDir()
+            commandLine jdk.get().file('bin/jpackage').asFile,
+                '--type', 'app-image', '--name', appName, '--app-version', appVersion,
+                '--mac-package-identifier', identifier, '--dest', temporaryDir,
+                '--input', appInput.get().destinationDir, '--main-jar', mainJar.get(),
+                '--main-class', entryPoint.get(),
+                '--java-options', '--module-path=$APPDIR',
+                '--java-options', '--add-modules=javafx.web',
+                '--java-options', '--enable-native-access=javafx.graphics,javafx.web'
+        })
+        doLast(
+        {
+            // Replace only this bundle once jpackage has succeeded.
+            def target = bundle.get().asFile
+            if (target.exists() && !target.deleteDir())
+            {
+                throw new GradleException("Cannot replace ${target}")
+            }
+            Files.move(new File(temporaryDir, target.name).toPath(), target.toPath())
+        })
+    })
+}

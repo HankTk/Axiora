@@ -1,0 +1,15 @@
+button {
+    font: inherit;
+    color: #163745;
+    background: white;
+    border: 1px solid #b4c8cf;
+    border-radius: 7px;
+    padding: 7px 12px;
+    cursor: pointer;
+}
+button:hover { background: #eaf6f2; }
+button:focus-visible { outline: 3px solid #2483bf; outline-offset: 1px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.active { background: var(--ax-accent, #006653); color: white; border-color: transparent; }
+div { display: flex; gap: 5px; flex-wrap: wrap; }
+button { font-weight: 600; border-color: transparent; }

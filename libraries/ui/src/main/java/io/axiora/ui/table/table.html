@@ -1,0 +1,10 @@
+<table>
+    <caption>{{ caption() }}</caption>
+    <thead><tr><th scope="col" *axFor="let column of columns()">{{ column }}</th></tr></thead>
+    <tbody>
+        <tr *axFor="let row of rows()">
+            <td *axFor="let cell of row">{{ cell }}</td>
+        </tr>
+    </tbody>
+</table>
+<p role="status" *axIf="rows().isEmpty()">{{ emptyText() }}</p>

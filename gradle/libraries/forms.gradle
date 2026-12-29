@@ -1,0 +1,14 @@
+/*
+ * Axiora | forms.gradle
+ * Builds typed controls and validators without a UI dependency.
+ */
+
+plugins(
+{
+    id 'java-library'
+})
+
+dependencies(
+{
+    api project(':axiora-reactive')
+})

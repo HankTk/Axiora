@@ -1,0 +1,232 @@
+/*
+ * Axiora | root.gradle
+ * Configures shared project settings and Java compilation.
+ */
+
+plugins(
+{
+    id 'org.openjfx.javafxplugin' version '0.1.0' apply false
+})
+
+def workspace = rootDir.parentFile
+layout.buildDirectory = new File(workspace, 'build')
+
+allprojects(
+{
+    group = 'io.axiora'
+    version = '1.0.0'
+    repositories(
+    {
+        mavenCentral()
+    })
+})
+
+subprojects(
+{
+    // Mirror each module's source location under the workspace build directory.
+    def modulePath = workspace.toPath().relativize(projectDir.toPath())
+    layout.buildDirectory = rootProject.layout.buildDirectory.dir(modulePath.toString())
+
+    plugins.withId('java',
+    {
+        java(
+        {
+            if (!JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_21))
+            {
+                toolchain.languageVersion = JavaLanguageVersion.of(23)
+            }
+            sourceCompatibility = JavaVersion.VERSION_21
+            targetCompatibility = JavaVersion.VERSION_21
+        })
+        dependencies(
+        {
+            testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+            testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+        })
+        tasks.withType(JavaCompile).configureEach(
+        {
+            options.encoding = 'UTF-8'
+            options.release = 21
+        })
+        tasks.withType(Jar).configureEach(
+        {
+            from(new File(workspace, 'LICENSE'),
+            {
+                into 'META-INF'
+            })
+        })
+        tasks.withType(Test).configureEach(
+        {
+            useJUnitPlatform()
+        })
+    })
+})
+
+tasks.register('clean', Delete,
+{
+    group = 'build'
+    description = 'Remove workspace build outputs including packaged applications.'
+    // Remove bundles first so Finder can update .DS_Store before the directory sweep.
+    delete layout.buildDirectory.dir('apps/Axiora Demo.app'), layout.buildDirectory.dir('apps/Axiora Counter.app')
+    delete layout.buildDirectory
+})
+
+tasks.register('buildApp',
+{
+    group = 'distribution'
+    description = 'Package both macOS applications with their own Java runtimes.'
+    dependsOn ':samples:demo:buildApp', ':samples:counter:buildApp'
+})
+
+// Keep graphical checks opt-in for build agents without a display.
+tasks.register('desktopCheck',
+{
+    group = 'verification'
+    description = 'Run the JavaFX rendering, routing, form, and focus checks.'
+    dependsOn ':samples:demo:renderingSmoke', ':samples:demo:asyncSmoke', ':axiora-javafx:formsSmoke', ':axiora-javafx:keyedFocusSmoke'
+})
+
+// Publish only libraries. Never upload artifacts to a remote repository.
+subprojects(
+{
+    plugins.withId('java-library',
+    {
+        apply plugin: 'maven-publish'
+        java.withSourcesJar()
+        java.withJavadocJar()
+        tasks.withType(Javadoc).configureEach(
+        {
+            options.encoding = "UTF-8"
+            options.addBooleanOption("Xdoclint:all,-missing", true)
+            options.addBooleanOption("notimestamp", true)
+        })
+        publishing(
+        {
+            publications(
+            {
+                library(MavenPublication,
+                {
+                    from components.java
+                    pom(
+                    {
+                        name = project.name
+                        description = "Axiora desktop UI framework, ${project.name} module"
+                        licenses(
+                        {
+                            license(
+                            {
+                                name = 'MIT License'
+                                url = 'https://opensource.org/license/mit'
+                                distribution = 'repo'
+                            })
+                        })
+                    })
+                })
+            })
+            repositories(
+            {
+                maven(
+                {
+                    name = 'localBuild'
+                    url = rootProject.layout.buildDirectory.dir("repository/${rootProject.version}")
+                })
+            })
+        })
+    })
+})
+
+tasks.register('repositoryZip', Zip,
+{
+    group = 'distribution'
+    dependsOn ':axiora-reactive:publish', ':axiora-forms:publish', ':axiora-core:publish', ':axiora-javafx:publish', ':axiora-ui:publish'
+    archiveFileName = "axiora-${project.version}-repository.zip"
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(layout.buildDirectory.dir("repository/${rootProject.version}"))
+})
+
+tasks.register('counterZip', Zip,
+{
+    group = 'distribution'
+    archiveFileName = "axiora-${project.version}-counter.zip"
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(new File(workspace, 'samples/counter'),
+    {
+        include 'src/**'
+    })
+    from('samples/counter/settings.gradle',
+    {
+        into 'gradle'
+    })
+    from(rootDir,
+    {
+        into 'gradle'
+        include 'gradlew.bat', 'wrapper/**', 'samples/counter.gradle', 'javafx-distribution.gradle'
+    })
+    from(new File(workspace, 'licenses'),
+    {
+        into 'licenses'
+    })
+    from(new File(workspace, 'LICENSE'))
+    from('gradlew',
+    {
+        into 'gradle'
+        filePermissions(
+        {
+            unix('rwxr-xr-x')
+        })
+    })
+
+})
+
+tasks.register('releaseCheck',
+{
+    group = 'verification'
+    description = 'Run the unit, headless, graphical and repeated user workflow checks.'
+    dependsOn subprojects.findAll(
+    { child ->
+        child.plugins.hasPlugin('java')
+    }).collect(
+    { child ->
+        child.path + ':test'
+    })
+    dependsOn ':axiora-core:coreSmoke', 'desktopCheck', ':samples:demo:releaseSmoke'
+})
+
+tasks.register('releaseZip', Zip,
+{
+    group = 'distribution'
+    description = 'Assemble local artifacts, examples, API documentation and release notes.'
+    def platform = System.getProperty('os.name').toLowerCase(Locale.ROOT).replace(' ', '-')
+    archiveFileName = "axiora-${project.version}-${platform}-${System.getProperty('os.arch')}.zip"
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(workspace,
+    {
+        include 'LICENSE', 'docs/**/*.md'
+        include '.github/workflows/release-check.yml', 'gradle/*.gradle', 'gradle/gradlew.bat', 'gradle/wrapper/**', 'licenses/**'
+        include 'gradle/libraries/*.gradle', 'gradle/samples/*.gradle'
+        include 'samples/demo/src/**'
+        include 'libraries/*/src/**'
+        include 'samples/counter/src/**', 'gradle/samples/counter/settings.gradle'
+    })
+    from(workspace,
+    {
+        include 'gradle/gradlew', 'scripts/verify-distribution.sh'
+        filePermissions(
+        {
+            unix('rwxr-xr-x')
+        })
+    })
+    from(tasks.named('repositoryZip'))
+    from(tasks.named('counterZip'))
+    from(project(':samples:demo').tasks.named('distZip'))
+    subprojects.findAll(
+    { child ->
+        child.name.startsWith('axiora-')
+    }).each(
+    { child ->
+        from(child.tasks.named('javadoc'),
+        {
+            into "api/${child.name}"
+        })
+    })
+})

@@ -1,0 +1,125 @@
+/*
+ * Axiora | styles.css
+ * Customizes Bootstrap colors, controls, and shared card styles.
+ */
+
+:root
+{
+    --accent: #006653;
+    --line: #c3d0d9;
+    --muted: #344b5c;
+    --bs-body-color: #0a202d;
+    --bs-body-bg: #edf2f6;
+    --bs-font-sans-serif: Arial, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+    --bs-body-font-size: 15px;
+    --bs-border-color: var(--line);
+    --bs-border-radius: 6px;
+}
+
+.wrap
+{
+    width: 90%;
+    max-width: 1180px;
+    padding-inline: 0;
+}
+
+h1, h2, p
+{
+    margin: 0;
+}
+
+h1, h2
+{
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+footer, p
+{
+    color: var(--muted);
+}
+
+.panel
+{
+    --bs-card-bg: white;
+    --bs-card-border-radius: 11px;
+    --bs-card-border-color: var(--line);
+    padding: 28px;
+    box-shadow: 0 2px 5px rgba(15,39,56,.09);
+}
+
+.heading
+{
+    gap: 10px;
+}
+
+.bi
+{
+    pointer-events: none;
+}
+
+.heading > .bi
+{
+    font-size: 23px;
+    color: var(--accent);
+}
+
+h2
+{
+    font-size: 21px;
+    letter-spacing: -.5px;
+}
+
+.btn
+{
+    --bs-btn-font-weight: 700;
+    --bs-btn-disabled-opacity: .76;
+    --bs-btn-focus-shadow-rgb: 0, 102, 83;
+    white-space: nowrap;
+}
+
+.btn-primary
+{
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: #056052;
+    --bs-btn-hover-border-color: #056052;
+    --bs-btn-active-bg: #034f44;
+    --bs-btn-active-border-color: #034f44;
+    --bs-btn-disabled-bg: var(--accent);
+    --bs-btn-disabled-border-color: var(--accent);
+}
+
+.quiet
+{
+    --bs-btn-color: var(--muted);
+    --bs-btn-hover-bg: #ecf5f3;
+    --bs-btn-hover-color: var(--accent);
+    --bs-btn-disabled-color: var(--muted);
+    min-height: 36px;
+}
+
+.form-control, .form-row .btn
+{
+    height: 46px;
+}
+
+.form-control, .form-control:focus, .list-group-item
+{
+    background-color: white;
+}
+
+.form-control:focus
+{
+    border-color: var(--accent);
+    box-shadow: 0 0 0 .2rem rgba(0,102,83,.16);
+}
+
+@media (max-width: 991.98px)
+{
+    .panel
+    {
+        padding: 22px;
+    }
+}

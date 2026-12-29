@@ -1,0 +1,23 @@
+<!--
+    Axiora | app.html
+    Defines the demo layout and positions the child components.
+-->
+
+<app-header></app-header>
+<main class="container-fluid wrap">
+    <nav class="d-flex align-items-center gap-2" aria-label="{{ i18n('nav.label') }}">
+        <a routerLink="/">{{ i18n('nav.home') }}</a>
+        <a routerLink="/users">{{ i18n('users.title') }}</a>
+        <a routerLink="/ui">{{ i18n('ui.title') }}</a>
+        <button class="btn btn-sm quiet ms-auto" (click)="back()" [disabled]="!router.canGoBack"
+                aria-label="{{ i18n('nav.back') }}" title="{{ i18n('nav.back') }}">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        </button>
+        <button class="btn btn-sm quiet" (click)="forward()" [disabled]="!router.canGoForward"
+                aria-label="{{ i18n('nav.forward') }}" title="{{ i18n('nav.forward') }}">
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+    </nav>
+    <router-outlet></router-outlet>
+    <footer>{{ i18n('app.footer') }}</footer>
+</main>
