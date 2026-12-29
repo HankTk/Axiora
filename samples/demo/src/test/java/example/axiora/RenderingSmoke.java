@@ -319,24 +319,29 @@ public final class RenderingSmoke
         checkFocus(page, "#new-user");
     }
 
+    private static void verifyPlaygroundWidth(ComponentFixture<App> page)
+    {
+        if (!Boolean.TRUE.equals(page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")))
+        {
+            throw new AssertionError("Playground width " + page.evaluate("document.documentElement.clientWidth") +
+                    " overflows to " + page.evaluate("document.documentElement.scrollWidth"));
+        }
+    }
+
     private static void verifyNavigation(ComponentFixture<App> page)
     {
         page.click("ax-button[lang=en] button");
         page.assertAttribute("ax-navbar a[href='/']", "aria-current", "page");
-        for (int width : new int[]
-        {
-            1400, 1024, 560
-        })
-        {
-            page.setWindowWidth(width);
-            page.await("playground viewport " + width, () -> Boolean.TRUE.equals(page.evaluate(
-                    "Math.abs(document.documentElement.clientWidth - " + width + ") < 48")));
-            if (!Boolean.TRUE.equals(page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")))
-            {
-                throw new AssertionError("Playground width " + width + " overflows to " +
-                        page.evaluate("document.documentElement.scrollWidth"));
-            }
-        }
+        // The window manager can constrain the fixture's initial 1400px scene.
+        page.await("desktop playground", () -> Boolean.TRUE.equals(page.evaluate("window.innerWidth > 640")));
+        verifyPlaygroundWidth(page);
+        page.setWindowWidth(900);
+        page.await("tablet playground", () -> Boolean.TRUE.equals(page.evaluate(
+                "window.innerWidth > 640 && window.innerWidth < 992")));
+        verifyPlaygroundWidth(page);
+        page.setWindowWidth(560);
+        page.await("mobile playground", () -> Boolean.TRUE.equals(page.evaluate("window.innerWidth <= 640")));
+        verifyPlaygroundWidth(page);
         if (!Boolean.TRUE.equals(page.evaluate("""
                 getComputedStyle(document.querySelector('main')).backgroundColor ===
                     getComputedStyle(document.body).backgroundColor &&
