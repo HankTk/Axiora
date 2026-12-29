@@ -7,8 +7,14 @@ package sample.counter;
 
 import io.axiora.core.Component;
 import io.axiora.reactive.Signal;
+import io.axiora.ui.button.Button;
 
-@Component(selector = "sample-counter", templateUrl = "counter.html", styleUrl = "counter.css")
+@Component(
+    imports = Button.class,
+    selector = "sample-counter",
+    templateUrl = "counter.html",
+    styleUrl = "counter.css"
+)
 public class Counter
 {
     public final Signal<Integer> count = new Signal<>(0);

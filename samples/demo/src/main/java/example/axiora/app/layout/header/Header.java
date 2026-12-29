@@ -13,11 +13,13 @@ import io.axiora.core.Self;
 import io.axiora.i18n.I18n;
 import io.axiora.reactive.Computed;
 import io.axiora.reactive.Signal;
+import io.axiora.ui.button.Button;
 import java.util.Locale;
 import static io.axiora.reactive.Signals.computed;
 import static io.axiora.reactive.Signals.signal;
 
 @Component(
+    imports = Button.class,
     selector = "app-header",
     templateUrl = "header.html",
     styleUrl = "header.css",

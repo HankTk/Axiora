@@ -34,14 +34,7 @@
     padding: 0 6px;
 }
 
-label
-{
-    display: block;
-    font-weight: 700;
-    font-size: 14px;
-}
-
-input
+ax-text-field
 {
     flex: 1;
     min-width: 0;
@@ -79,17 +72,6 @@ li:nth-child(3n) .avatar
     font-weight: 700;
     overflow-wrap: anywhere;
     min-width: 0;
-}
-
-.delete
-{
-    color: #b33849;
-    font-weight: 500;
-}
-
-.delete:hover
-{
-    background: #fff0f2;
 }
 
 .empty

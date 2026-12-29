@@ -23,8 +23,31 @@ public class TextField
     @Input
     public final Signal<Boolean> disabled = signal(false);
 
+    @Input
+    public final Signal<String> autocomplete = signal(null);
+
+    @Input
+    public final Signal<String> inputId = signal(null);
+
+    @Input
+    public final Signal<String> describedBy = signal(null);
+
+    @Input
+    public final Signal<Boolean> required = signal(false);
+
+    @Input
+    public final Signal<Boolean> invalid = signal(false);
+
     @Output
     public final EventEmitter<String> valueChange = new EventEmitter<>();
+
+    @Output
+    public final EventEmitter<Void> blurred = new EventEmitter<>();
+
+    public void onBlur()
+    {
+        blurred.emit(null);
+    }
 
     public void publish()
     {

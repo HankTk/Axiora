@@ -7,7 +7,8 @@
     <div class="heading d-flex align-items-center mb-4">
         <i class="bi bi-activity" aria-hidden="true"></i>
         <h2>{{ i18n('counter.title') }}</h2>
-        <button class="btn btn-sm quiet ms-auto" (click)="reset()" [disabled]="count() == 0"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> {{ i18n('counter.reset') }}</button>
+        <ax-button class="ms-auto" buttonClass="btn btn-sm quiet" (action)="reset()" [disabled]="count() == 0"
+                   iconClass="bi bi-arrow-counterclockwise" label="{{ i18n('counter.reset') }}"></ax-button>
     </div>
     <div class="display">
         <svg class="rings" viewBox="0 0 320 250" aria-hidden="true">
@@ -27,10 +28,12 @@
         <div class="computed"><span>{{ i18n('counter.double') }}</span> <b>{{ doubleCount() }}</b></div>
     </div>
     <div class="actions d-flex gap-3">
-        <button class="btn btn-outline-secondary" (click)="decrement()" data-bs-toggle="tooltip"
-                data-bs-title="{{ i18n('counter.decrement') }}" aria-label="{{ i18n('counter.decrement') }}"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
-        <button class="btn btn-primary primary" (click)="increment()" data-bs-toggle="tooltip"
-                data-bs-title="{{ i18n('counter.increment') }}" aria-label="{{ i18n('counter.increment') }}"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+        <ax-button buttonClass="btn btn-outline-secondary" (action)="decrement()" data-bs-toggle="tooltip"
+                   data-bs-title="{{ i18n('counter.decrement') }}" ariaLabel="{{ i18n('counter.decrement') }}"
+                   iconClass="bi bi-dash-lg"></ax-button>
+        <ax-button class="increment" buttonClass="btn btn-primary primary" (action)="increment()"
+                   data-bs-toggle="tooltip" data-bs-title="{{ i18n('counter.increment') }}"
+                   ariaLabel="{{ i18n('counter.increment') }}" iconClass="bi bi-plus-lg"></ax-button>
     </div>
     <p class="notice" *axIf="count() > 10">{{ i18n('counter.notice') }}</p>
 </section>

@@ -63,10 +63,12 @@ dependencies(
     if (project == rootProject)
     {
         implementation 'io.axiora:axiora-javafx:1.0.0'
+        implementation 'io.axiora:axiora-ui:1.0.0'
     }
     else
     {
         implementation project(':axiora-javafx')
+        implementation project(':axiora-ui')
     }
 })
 

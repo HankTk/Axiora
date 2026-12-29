@@ -14,21 +14,28 @@ import io.axiora.core.DestroyRef;
 import io.axiora.core.OnInit;
 import io.axiora.reactive.Computed;
 import io.axiora.router.ActivatedRoute;
+import io.axiora.ui.button.Button;
 import java.util.NoSuchElementException;
 
-@Component(selector = "app-user-detail", templateUrl = "user-detail.html")
+@Component(
+    imports = Button.class,
+    selector = "app-user-detail",
+    templateUrl = "user-detail.html"
+)
 public class UserDetail implements OnInit
 {
     private final String id;
     private final UserDirectory directory;
     public final AsyncTask<User> lookup;
     public final Computed<String> errorKey;
+    public final Computed<String> reloadKey;
 
     public UserDetail(ActivatedRoute route, UserDirectory directory, UiExecutor ui, DestroyRef lifetime)
     {
         this.id = route.param("id");
         this.directory = directory;
         lookup = new AsyncTask<>(ui, lifetime);
+        reloadKey = new Computed<>(() -> lookup.succeeded.get() ? "users.reload" : "users.retry");
         errorKey = new Computed<>(() -> lookup.error.get() instanceof NoSuchElementException
                 ? "users.missing" : "users.loadError");
     }

@@ -11,9 +11,11 @@ import io.axiora.core.Input;
 import io.axiora.core.Output;
 import io.axiora.reactive.Computed;
 import io.axiora.reactive.Signal;
+import io.axiora.ui.button.Button;
 import static io.axiora.reactive.Signals.*;
 
 @Component(
+    imports = Button.class,
     selector = "app-counter",
     templateUrl = "counter.html",
     styleUrl = "counter.css"

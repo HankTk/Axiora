@@ -13,9 +13,12 @@ import io.axiora.forms.FormGroup;
 import io.axiora.forms.Validators;
 import io.axiora.reactive.Computed;
 import io.axiora.reactive.Signal;
+import io.axiora.ui.button.Button;
+import io.axiora.ui.textfield.TextField;
 import java.util.List;
 
 @Component(
+    imports = { Button.class, TextField.class },
     selector = "app-user-list",
     templateUrl = "user-list.html",
     styleUrl = "user-list.css"
@@ -36,6 +39,16 @@ public class UserList
         this.directory = directory;
         users = directory.users();
         userCount = directory.userCount();
+    }
+
+    public void editName(String value)
+    {
+        name.input(value);
+    }
+
+    public void touchName()
+    {
+        name.markAsTouched();
     }
 
     public void addUser()

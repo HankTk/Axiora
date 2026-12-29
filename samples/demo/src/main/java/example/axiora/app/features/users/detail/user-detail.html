@@ -18,14 +18,10 @@
         <p *axIf="lookup.cancelled">{{ i18n('users.cancelled') }}</p>
     </div>
     <div class="d-flex align-items-center gap-2 mt-4">
-        <button *axIf="lookup.loading" type="button" class="btn btn-outline-secondary" (click)="cancel()">
-            {{ i18n('users.cancel') }}
-        </button>
-        <button *axIf="!lookup.loading" type="button" class="btn btn-primary" (click)="reload()">
-            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
-            <span *axIf="lookup.succeeded">{{ i18n('users.reload') }}</span>
-            <span *axIf="!lookup.succeeded">{{ i18n('users.retry') }}</span>
-        </button>
+        <ax-button *axIf="lookup.loading" buttonClass="btn btn-outline-secondary"
+                   label="{{ i18n('users.cancel') }}" (action)="cancel()"></ax-button>
+        <ax-button *axIf="!lookup.loading" buttonClass="btn btn-primary" iconClass="bi bi-arrow-clockwise"
+                   label="{{ i18n(reloadKey()) }}" (action)="reload()"></ax-button>
         <a class="btn quiet" routerLink="/users">{{ i18n('users.title') }}</a>
     </div>
 </section>

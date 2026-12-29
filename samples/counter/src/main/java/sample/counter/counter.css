@@ -16,13 +16,3 @@ output
     font-size: 48px;
     margin: 24px;
 }
-
-button
-{
-    background: #006653;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    padding: 12px 24px;
-    font-size: 16px;
-}

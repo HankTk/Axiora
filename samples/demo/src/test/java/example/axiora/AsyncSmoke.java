@@ -49,7 +49,7 @@ public final class AsyncSmoke
         try (var fixture = ComponentFixture.mount(App.class))
         {
             page = fixture;
-            page.click("button[lang=en]");
+            page.click("ax-button[lang=en] button");
             verifyLookup();
         }
     }
@@ -75,7 +75,7 @@ public final class AsyncSmoke
                 """);
         await("detail().textContent.includes('This user is no longer available.')");
         check("action().textContent.trim() === 'Try again'");
-        page.click("button[lang=ja]");
+        page.click("ax-button[lang=ja] button");
         check("action().textContent.trim() === '再試行'");
     }
 

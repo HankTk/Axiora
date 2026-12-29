@@ -17,6 +17,21 @@ public class Button
     @Input
     public final Signal<Boolean> disabled = signal(false);
 
+    @Input
+    public final Signal<String> type = signal("button");
+
+    @Input
+    public final Signal<String> buttonClass = signal("ax-default");
+
+    @Input
+    public final Signal<String> iconClass = signal("");
+
+    @Input
+    public final Signal<String> ariaLabel = signal(null);
+
+    @Input
+    public final Signal<Boolean> pressed = signal(null);
+
     @Output
     public final EventEmitter<Void> action = new EventEmitter<>();
 

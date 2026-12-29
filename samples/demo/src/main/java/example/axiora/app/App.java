@@ -11,6 +11,7 @@ import example.axiora.app.layout.header.Header;
 import io.axiora.core.Component;
 import io.axiora.core.Provider;
 import io.axiora.router.Router;
+import io.axiora.ui.button.Button;
 
 @Component(
     selector = "app-root",
@@ -33,7 +34,7 @@ import io.axiora.router.Router;
     {
         @Provider(provide = UserDirectory.class, useExisting = UserService.class)
     },
-    imports = Header.class
+    imports = { Header.class, Button.class }
 )
 public class App
 {

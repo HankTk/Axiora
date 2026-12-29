@@ -53,29 +53,6 @@ header
     border-radius: 5px;
 }
 
-.languages button
-{
-    height: 31px;
-    padding: 0 12px;
-    border: none;
-    border-radius: 5px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.languages button:hover
-{
-    color: var(--accent);
-}
-
-.languages button[aria-pressed="true"]
-{
-    background: var(--accent);
-    color: white;
-    box-shadow: 0 1px 4px #153a4526;
-}
-
 @media (max-width: 660px)
 {
     .subtitle

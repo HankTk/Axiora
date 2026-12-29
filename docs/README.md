@@ -465,6 +465,7 @@ Each child must be a public concrete class with one public constructor. The cons
 ```java
 @Component(
     selector = "app-counter",
+    imports = io.axiora.ui.button.Button.class,
     templateUrl = "counter.html",
     styleUrl = "counter.css"
 )
@@ -500,7 +501,7 @@ The counter template displays both values and binds the button to the Java metho
 ```html
 <p>Count: {{ count() }}</p>
 <p>Double: {{ doubleCount() }}</p>
-<button (click)="increment()">Increment</button>
+<ax-button label="Increment" (action)="increment()"></ax-button>
 <p *axIf="count() > 10">Count is greater than 10.</p>
 ```
 

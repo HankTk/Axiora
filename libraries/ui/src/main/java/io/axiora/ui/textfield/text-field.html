@@ -1,3 +1,5 @@
 <label (input)="publish()">{{ label() }}
-    <input type="text" [(axModel)]="value" [attr.placeholder]="placeholder()" [disabled]="disabled()">
+    <input type="text" [attr.autocomplete]="autocomplete()" [attr.id]="inputId()" [attr.aria-describedby]="describedBy()"
+           [attr.aria-required]="required()" [attr.aria-invalid]="invalid()" (blur)="onBlur()"
+           [(axModel)]="value" [attr.placeholder]="placeholder()" [disabled]="disabled()">
 </label>

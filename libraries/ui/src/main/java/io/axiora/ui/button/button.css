@@ -1,5 +1,5 @@
 :host { display: inline-block; max-width: 100%; }
-button {
+.ax-default {
     box-sizing: border-box;
     font: inherit;
     display: block;
@@ -13,9 +13,9 @@ button {
     cursor: pointer;
     font-weight: 700;
 }
-button:hover { filter: brightness(.9); }
-button:disabled { opacity: .55; cursor: not-allowed; }
-button:focus-visible {
+.ax-default:hover { filter: brightness(.9); }
+.ax-default:disabled { opacity: .55; cursor: not-allowed; }
+.ax-default:focus-visible {
     outline: 3px solid #2483bf;
     outline-offset: 2px;
 }

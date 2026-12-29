@@ -1,1 +1,4 @@
-<button type="button" [disabled]="disabled()" (click)="activate()">{{ label() }}</button>
+<button [attr.type]="type()" [attr.class]="buttonClass()" [disabled]="disabled()"
+        [attr.aria-label]="ariaLabel()" [attr.aria-pressed]="pressed()" (click)="activate()">
+    <i *axIf="!iconClass().isEmpty()" [attr.class]="iconClass()" aria-hidden="true"></i> {{ label() }}
+</button>

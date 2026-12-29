@@ -19,3 +19,4 @@ input:focus-visible {
     outline: 3px solid #2483bf;
     outline-offset: 2px;
 }
+input[aria-invalid="true"] { border-color: #b33849; }

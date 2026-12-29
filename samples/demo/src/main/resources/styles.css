@@ -100,17 +100,17 @@ h2
     min-height: 36px;
 }
 
-.form-control, .form-row .btn
+.form-row input, .form-row .btn
 {
     height: 46px;
 }
 
-.form-control, .form-control:focus, .list-group-item
+.list-group-item
 {
     background-color: white;
 }
 
-.form-control:focus
+.form-row input:focus
 {
     border-color: var(--accent);
     box-shadow: 0 0 0 .2rem rgba(0,102,83,.16);
@@ -122,4 +122,51 @@ h2
     {
         padding: 22px;
     }
+}
+
+.languages button
+{
+    height: 31px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.languages button:hover
+{
+    color: var(--accent);
+}
+
+.languages button[aria-pressed="true"]
+{
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 1px 4px #153a4526;
+}
+
+.users .delete
+{
+    color: #b33849;
+    font-weight: 500;
+}
+
+.users .delete:hover
+{
+    background: #fff0f2;
+}
+
+.actions ax-button button
+{
+    width: 100%;
+    height: 100%;
+    font-size: inherit;
+}
+
+.version button
+{
+    font: inherit;
+    color: inherit;
 }

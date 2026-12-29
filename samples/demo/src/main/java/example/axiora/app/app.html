@@ -9,14 +9,12 @@
         <a routerLink="/">{{ i18n('nav.home') }}</a>
         <a routerLink="/users">{{ i18n('users.title') }}</a>
         <a routerLink="/ui">{{ i18n('ui.title') }}</a>
-        <button class="btn btn-sm quiet ms-auto" (click)="back()" [disabled]="!router.canGoBack"
-                aria-label="{{ i18n('nav.back') }}" title="{{ i18n('nav.back') }}">
-            <i class="bi bi-arrow-left" aria-hidden="true"></i>
-        </button>
-        <button class="btn btn-sm quiet" (click)="forward()" [disabled]="!router.canGoForward"
-                aria-label="{{ i18n('nav.forward') }}" title="{{ i18n('nav.forward') }}">
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-        </button>
+        <ax-button class="ms-auto" buttonClass="btn btn-sm quiet" (action)="back()" [disabled]="!router.canGoBack"
+                   ariaLabel="{{ i18n('nav.back') }}" title="{{ i18n('nav.back') }}"
+                   iconClass="bi bi-arrow-left"></ax-button>
+        <ax-button buttonClass="btn btn-sm quiet" (action)="forward()" [disabled]="!router.canGoForward"
+                   ariaLabel="{{ i18n('nav.forward') }}" title="{{ i18n('nav.forward') }}"
+                   iconClass="bi bi-arrow-right"></ax-button>
     </nav>
     <router-outlet></router-outlet>
     <footer>{{ i18n('app.footer') }}</footer>

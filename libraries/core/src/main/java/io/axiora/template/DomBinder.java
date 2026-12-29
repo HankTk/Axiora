@@ -558,6 +558,7 @@ public final class DomBinder implements AutoCloseable
         }
         scope.add(control::clearInputError);
         scope.watch(binding::render);
+        boolean explicitInvalid = element.hasAttribute("data-ax-prop-attr.aria-invalid");
         scope.watch(() ->
         {
             boolean invalid = control.invalid.get();
@@ -565,7 +566,10 @@ public final class DomBinder implements AutoCloseable
             applyProperty(element, "class.ax-valid", !invalid);
             applyProperty(element, "class.ax-dirty", control.dirty.get());
             applyProperty(element, "class.ax-touched", control.touched.get());
-            element.setAttribute("aria-invalid", Boolean.toString(invalid));
+            if (!explicitInvalid)
+            {
+                element.setAttribute("aria-invalid", Boolean.toString(invalid));
+            }
         });
         EventListener listener = event -> binding.read();
         listen(element, "input", listener, context, scope);

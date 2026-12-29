@@ -8,24 +8,17 @@
     <i class="bi bi-people" aria-hidden="true"></i>
     <h2>{{ i18n('users.title') }}</h2>
     <span class="badge rounded-pill number">{{ userCount() }}</span>
-    <button class="btn btn-sm quiet ms-auto" (click)="clearUsers()" [disabled]="users().isEmpty()"><i
-            class="bi bi-trash3" aria-hidden="true"></i> {{ i18n('users.clear') }}
-    </button>
+    <ax-button class="ms-auto" buttonClass="btn btn-sm quiet" (action)="clearUsers()" [disabled]="users().isEmpty()"
+               iconClass="bi bi-trash3" label="{{ i18n('users.clear') }}"></ax-button>
   </div>
   <form novalidate (submit)="addUser()">
-    <label class="form-label" for="new-user">{{ i18n('users.name') }}</label>
-    <div class="form-row d-flex align-items-center gap-2">
-      <input class="form-control" id="new-user" type="text" placeholder="{{ i18n('users.placeholder') }}"
-             autocomplete="off"
-             *axModel="name" aria-required="true" aria-describedby="name-error"
-             [class.is-invalid]="name.touched && name.invalid">
-      <button class="btn btn-primary primary" type="submit"
-              [disabled]="!canAdd()">
-        <i class="bi bi-person-plus"
-           aria-hidden="true">
-        </i>
-        {{ i18n('users.add') }}
-      </button>
+    <div class="form-row d-flex align-items-end gap-2">
+      <ax-text-field inputId="new-user" autocomplete="off" label="{{ i18n('users.name') }}"
+                     placeholder="{{ i18n('users.placeholder') }}"
+                     [value]="newUser()" (valueChange)="editName($event)" (blurred)="touchName()"
+                     [required]="true" describedBy="name-error" [invalid]="name.touched && name.invalid"></ax-text-field>
+      <ax-button buttonClass="btn btn-primary primary" type="submit" [disabled]="!canAdd()"
+                 iconClass="bi bi-person-plus" label="{{ i18n('users.add') }}"></ax-button>
     </div>
     <div id="name-error" role="alert">
       <span class="invalid-feedback d-block" *axIf="name.touched && name.invalid">{{ i18n('users.required') }}</span>
@@ -36,10 +29,9 @@
     <li class="list-group-item d-flex align-items-center gap-3 px-0" *axFor="let user of users(); track user.id">
       <span class="avatar">{{ $index }}</span>
       <a class="name" routerLink="/users/{{ user.id }}">{{ user.name }}</a>
-      <button class="btn btn-sm quiet delete ms-auto" (click)="removeUser(user)"
-              aria-label="{{ i18n('users.deleteLabel', user.name) }}"><i class="bi bi-trash" aria-hidden="true"></i> {{
-        i18n('users.delete') }}
-      </button>
+      <ax-button class="ms-auto" buttonClass="btn btn-sm quiet delete" (action)="removeUser(user)"
+                 ariaLabel="{{ i18n('users.deleteLabel', user.name) }}" iconClass="bi bi-trash"
+                 label="{{ i18n('users.delete') }}"></ax-button>
     </li>
   </ul>
   <p *axIf="users().isEmpty()" class="empty">{{ i18n('users.empty') }}</p>

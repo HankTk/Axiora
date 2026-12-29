@@ -35,11 +35,20 @@ public final class RenderingSmoke
         users.addUser("Fixture");
         try (var page = ComponentFixture.mount(App.class, Map.of(UserDirectory.class, users)))
         {
-            page.click("button[lang=en]");
+            page.click("ax-button[lang=en] button");
             page.assertText("h1", "Component playground");
             page.assertText(".users .name", "Fixture");
+            page.assertAttribute("ax-button[lang=en] button", "aria-pressed", "true");
+            page.input("#new-user", "  ");
+            page.dispatch("#new-user", "blur");
+            page.assertAttribute("ax-text-field #new-user", "aria-invalid", "true");
+            if (!Boolean.TRUE.equals(page.evaluate("document.querySelector('.users button[type=submit]').disabled")))
+            {
+                throw new AssertionError("Blank names must disable the submit button");
+            }
             page.input("#new-user", "Morgan");
-            page.dispatch(".users form", "submit");
+            page.assertAttribute("#new-user", "aria-invalid", "false");
+            page.click(".users ax-button button[type=submit]");
             page.assertText(".users .number", "2");
             page.assertText(".users li:last-child .name", "Morgan");
             page.click(".actions .primary");
@@ -57,7 +66,7 @@ public final class RenderingSmoke
                         /(?:jar:)?file:/.test(rule.cssText))
                     """)));
             page.input("#new-user", "Draft");
-            page.click("button[lang=ja]");
+            page.click("ax-button[lang=ja] button");
             page.assertText("h1", "コンポーネントのデモ");
             page.assertText(".display strong", "1");
             page.assertAttribute("html", "lang", "ja");
@@ -68,7 +77,7 @@ public final class RenderingSmoke
                     modal.addEventListener('shown.bs.modal', () => modal.dataset.ready = 'yes', {once: true});
                     modal.addEventListener('hidden.bs.modal', () => modal.dataset.ready = 'no', {once: true});
                     """);
-            page.click(".version");
+            page.click(".version button");
             page.await("visible Bootstrap modal", () -> Boolean.TRUE.equals(page.evaluate("""
                     document.querySelector('#about-axiora.show')?.dataset.ready === 'yes' &&
                     getComputedStyle(document.querySelector('#about-axiora')).opacity === '1'
@@ -79,28 +88,28 @@ public final class RenderingSmoke
                     !document.querySelector('.modal-backdrop') &&
                     document.querySelector('#about-axiora').dataset.ready === 'no'
                     """)));
-            page.dispatch(".actions .primary", "mouseover");
+            page.dispatch(".actions .increment", "mouseover");
             page.await("translated Bootstrap tooltip", () -> Boolean.TRUE.equals(page.evaluate("""
                     document.querySelector('.tooltip.show .tooltip-inner')?.textContent === '1増やす'
                     """)));
-            page.dispatch(".actions .primary", "mouseout");
+            page.dispatch(".actions .increment", "mouseout");
             page.await("tooltip removal", () -> Boolean.TRUE.equals(page.evaluate("!document.querySelector('.tooltip')")));
-            page.click("button[lang=en]");
+            page.click("ax-button[lang=en] button");
             page.assertText("h1", "Component playground");
             page.update(app -> app.router.navigate("/users"));
             page.assertText(".users .number", "2");
             page.click("nav a:last-of-type");
             page.assertText("ax-table p", "No tasks to display.");
             page.input("ax-text-field input", "  ");
-            page.click("ax-button button");
+            page.click(".entry ax-button button");
             page.assertText("ax-table p", "No tasks to display.");
             page.input("ax-text-field input", "Review");
-            page.click("ax-button button");
+            page.click(".entry ax-button button");
             page.assertText("ax-table td", "Review");
             page.assertText("ax-table td:last-child", "P2");
             if (!Boolean.TRUE.equals(page.evaluate("""
                     document.querySelector('ax-text-field input').value === '' &&
-                    document.querySelector('ax-button button').disabled
+                    document.querySelector('.entry ax-button button').disabled
                     """)))
             {
                 throw new AssertionError("The entry field and button did not reset after adding a task");
@@ -110,11 +119,11 @@ public final class RenderingSmoke
             page.evaluate("document.querySelector('ax-select select').value = 'P1'");
             page.dispatch("ax-select select", "change");
             page.input("ax-text-field input", "Ship");
-            page.click("ax-button button");
+            page.click(".entry ax-button button");
             page.assertText("ax-table td", "Ship");
-            page.click("button[lang=ja]");
+            page.click("ax-button[lang=ja] button");
             page.assertText("ax-table th", "タスク名");
-            page.assertText("ax-button button", "追加");
+            page.assertText(".entry ax-button button", "追加");
             page.click("ax-checkbox input");
             page.assertText("ax-table tbody tr:first-child td", "Review");
             page.assertText("ax-table tbody tr:last-child td", "Ship");
