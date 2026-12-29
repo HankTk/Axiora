@@ -4,6 +4,8 @@ English | [日本語](README.ja.md)
 
 Axiora is a Java desktop UI framework inspired by Angular. Write components in Java, describe their views in HTML and CSS, and run them in a JavaFX WebView.
 
+![Axiora component playground with sidebar navigation, a counter, and a user list](images/axiora-playground.png)
+
 ## Template directives
 
 Use `*axIf` for conditional rendering, `*axFor` for lists and `*axModel` for two-way form binding. The equivalent `[(axModel)]` form is also supported. Component bindings such as `[(count)]` keep their property names.

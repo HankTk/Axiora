@@ -201,7 +201,7 @@ tasks.register('releaseZip', Zip,
     destinationDirectory = layout.buildDirectory.dir('distributions')
     from(workspace,
     {
-        include 'LICENSE', 'docs/**/*.md'
+        include 'LICENSE', 'docs/**/*.md', 'docs/images/*.png'
         include '.github/workflows/release-check.yml', 'gradle/*.gradle', 'gradle/gradlew.bat', 'gradle/wrapper/**', 'licenses/**'
         include 'gradle/libraries/*.gradle', 'gradle/samples/*.gradle'
         include 'samples/demo/src/**'

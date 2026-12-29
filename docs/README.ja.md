@@ -4,6 +4,8 @@
 
 Axiora は Angular の設計を参考にした Java デスクトップ UI フレームワークです。Java でコンポーネントを作成し、HTML と CSS で記述した画面を JavaFX WebView に表示します。
 
+![Axiora のデモ画面。左側にナビゲーション、右側にカウンターとユーザー一覧を表示](images/axiora-playground.png)
+
 ## テンプレートディレクティブ
 
 条件付き表示には `*axIf`、リストには `*axFor`、フォームの双方向バインディングには `*axModel` を使います。`[(axModel)]` も同じ意味です。コンポーネントでは `[(count)]` のようにプロパティ名をそのまま使います。
