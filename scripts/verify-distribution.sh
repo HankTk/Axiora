@@ -3,6 +3,13 @@
 # Build a standalone counter and exercise both packaged applications offline.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+extract_distribution() (
+    local archive="$PWD/$1"
+    mkdir -p "$2"
+    cd "$2"
+    jar --extract --file "$archive"
+)
+
 version=1.0.0
 ./gradle/gradlew --offline -q releaseZip :samples:demo:installDist
 suffix=""
@@ -18,14 +25,16 @@ if [[ -n "$suffix" ]]
 then
     repository=$(cygpath -m "$repository")
 fi
-unzip -q "build/distributions/axiora-$version-repository.zip" -d "$work/repository"
-unzip -q "build/distributions/axiora-$version-counter.zip" -d "$work/counter"
-unzip -q "build/samples/demo/distributions/demo-$version.zip" -d "$work/apps"
+extract_distribution "build/distributions/axiora-$version-repository.zip" "$work/repository"
+extract_distribution "build/distributions/axiora-$version-counter.zip" "$work/counter"
+extract_distribution "build/samples/demo/distributions/demo-$version.zip" "$work/apps"
 (
     cd "$work/counter"
     test -s LICENSE
+    # jar does not restore Unix execute permissions.
+    chmod +x gradle/gradlew
     ./gradle/gradlew --offline -q -PaxioraRepository="$repository" distZip
-    unzip -q build/distributions/axiora-counter.zip -d "$work/apps"
+    extract_distribution build/distributions/axiora-counter.zip "$work/apps"
 )
 (
     cd "$work/apps"
@@ -40,6 +49,10 @@ unzip -q "build/samples/demo/distributions/demo-$version.zip" -d "$work/apps"
     test -s "demo-$version/licenses/bootstrap/LICENSE"
     test -s "demo-$version/licenses/bootstrap/POPPER-LICENSE.md"
     test -s "demo-$version/licenses/bootstrap-icons/LICENSE"
+    if [[ -z "$suffix" ]]
+    then
+        chmod +x "demo-$version/bin/demo" axiora-counter/bin/axiora-counter
+    fi
     "./demo-$version/bin/demo$suffix" --smoke-test
     "./axiora-counter/bin/axiora-counter$suffix" --smoke-test
 )
