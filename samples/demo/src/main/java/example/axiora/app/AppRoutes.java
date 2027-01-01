@@ -15,6 +15,7 @@ import example.axiora.app.pages.controls.ButtonExample.ButtonExample;
 import example.axiora.app.pages.controls.ButtonGroupExample.ButtonGroupExample;
 import example.axiora.app.pages.controls.CardExample.CardExample;
 import example.axiora.app.pages.controls.CarouselExample.CarouselExample;
+import example.axiora.app.pages.controls.ChartExample.ChartExample;
 import example.axiora.app.pages.controls.CheckboxExample.CheckboxExample;
 import example.axiora.app.pages.controls.CloseButtonExample.CloseButtonExample;
 import example.axiora.app.pages.controls.CollapseExample.CollapseExample;
@@ -62,6 +63,7 @@ import io.axiora.router.Routes;
     @Route(path = "/ui/button-group", component = ButtonGroupExample.class),
     @Route(path = "/ui/card", component = CardExample.class),
     @Route(path = "/ui/carousel", component = CarouselExample.class),
+    @Route(path = "/ui/chart", component = ChartExample.class),
     @Route(path = "/ui/checkbox", component = CheckboxExample.class),
     @Route(path = "/ui/close-button", component = CloseButtonExample.class),
     @Route(path = "/ui/collapse", component = CollapseExample.class),

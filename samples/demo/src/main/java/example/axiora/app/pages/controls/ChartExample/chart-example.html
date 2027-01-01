@@ -1,0 +1,16 @@
+<app-controls>
+    <div class="chart-types d-flex gap-2 flex-wrap mb-4" role="group" aria-label="{{ i18n('ui.chart.type') }}">
+        <button type="button" class="btn btn-sm btn-outline-success" [class.active]="type() == 'horizontal'"
+                [attr.aria-pressed]="type() == 'horizontal'" (click)="select('horizontal')">{{ i18n('ui.chart.horizontal') }}</button>
+        <button type="button" class="btn btn-sm btn-outline-success" [class.active]="type() == 'vertical'"
+                [attr.aria-pressed]="type() == 'vertical'" (click)="select('vertical')">{{ i18n('ui.chart.vertical') }}</button>
+        <button type="button" class="btn btn-sm btn-outline-success" [class.active]="type() == 'line'"
+                [attr.aria-pressed]="type() == 'line'" (click)="select('line')">{{ i18n('ui.chart.line') }}</button>
+        <button type="button" class="btn btn-sm btn-outline-success" [class.active]="type() == 'pie'"
+                [attr.aria-pressed]="type() == 'pie'" (click)="select('pie')">{{ i18n('ui.chart.pie') }}</button>
+    </div>
+    <ax-chart [type]="type()" label="{{ i18n(title()) }}" [items]="cities()" [series]="trends()"></ax-chart>
+    <div class="mt-4">
+        <ax-checkbox label="{{ i18n('ui.chart.previous') }}" [(checked)]="previous"></ax-checkbox>
+    </div>
+</app-controls>

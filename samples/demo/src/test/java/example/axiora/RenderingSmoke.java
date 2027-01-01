@@ -286,7 +286,7 @@ public final class RenderingSmoke
         page.assertText(".states button:disabled", "無効");
         page.click("ax-button[lang=en] button");
         String options = page.evaluate("Array.from(document.querySelectorAll('#component-tree li:not(:last-child) a'), o => o.textContent.trim()).join(',')").toString();
-        if (options.split(",").length != 34)
+        if (options.split(",").length != 35)
         {
             throw new AssertionError("Incomplete component catalog: " + options);
         }
@@ -296,6 +296,41 @@ public final class RenderingSmoke
             page.click("#component-tree li:nth-child(" + (++index) + ") a");
             page.assertText(".catalog h2", name);
             page.assertText("#component-tree [aria-current=page]", name);
+            if (name.equals("AxChart"))
+            {
+                page.assertText("ax-chart li:nth-child(2) strong", "-12");
+                page.assertAttribute("ax-chart .track", "aria-hidden", "true");
+                page.click(".sample ax-checkbox input");
+                page.assertText("ax-chart li:nth-child(2) strong", "12");
+                page.await("chart updates the negative bar", () -> Boolean.TRUE.equals(page.evaluate("""
+                        document.querySelector('ax-chart li:last-child .negative').offsetWidth > 0 &&
+                        !document.querySelector('ax-chart li:nth-child(2) .negative')
+                        """)));
+                page.click(".chart-types button:nth-child(2)");
+                page.await("vertical bar", () -> Boolean.TRUE.equals(page.evaluate(
+                        "document.querySelector('ax-chart .vertical .negative').offsetHeight > 0")));
+                page.click(".chart-types button:nth-child(3)");
+                page.await("three monthly series", () -> Boolean.TRUE.equals(page.evaluate("""
+                        document.querySelectorAll('ax-chart .dot').length === 18 &&
+                        document.querySelectorAll('ax-chart polyline').length === 3 &&
+                        Array.from(document.querySelectorAll('ax-chart polyline')).every(p => p.getTotalLength() > 0)
+                        """)));
+                page.assertText("ax-chart tbody tr:first-child th", "Tokyo");
+                page.assertText("ax-chart tbody tr:first-child td:last-child", "120");
+                page.click(".sample ax-checkbox input");
+                page.assertText("ax-chart tbody tr:first-child td:last-child", "156");
+                page.click(".sample ax-checkbox input");
+                page.click(".chart-types button:nth-child(4)");
+                page.assertText("ax-chart li:first-child strong", "120");
+                page.await("pie slices", () -> Boolean.TRUE.equals(page.evaluate("""
+                        document.querySelector('ax-chart .pie').offsetHeight > 0 &&
+                        getComputedStyle(document.querySelector('ax-chart .pie')).backgroundImage.includes('conic-gradient')
+                        """)));
+                page.click(".sample ax-checkbox input");
+                page.assertText("ax-chart li:first-child strong", "156");
+                page.click(".chart-types button:first-child");
+                page.assertText("ax-chart li:nth-child(2) strong", "-12");
+            }
             String tag = name.replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase(java.util.Locale.ROOT);
             if (!Boolean.TRUE.equals(page.evaluate("!!document.querySelector('.sample " + tag + "')")))
             {

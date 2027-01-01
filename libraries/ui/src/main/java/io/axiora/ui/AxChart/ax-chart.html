@@ -1,0 +1,53 @@
+<figure>
+    <figcaption>{{ label() }}</figcaption>
+    <p *axIf="empty()">{{ emptyText() }}</p>
+    <ul class="bars" *axIf="type() == 'horizontal' || type() == 'vertical'" [class.vertical]="type() == 'vertical'">
+        <li *axFor="let bar of bars()">
+            <span>{{ bar.item.label }}</span>
+            <span class="track" aria-hidden="true">
+                <span class="axis" [attr.style]="bar.axis"></span>
+                <span class="bar" [class.negative]="bar.item.value < 0" [attr.style]="bar.style"></span>
+            </span>
+            <strong>{{ bar.item.value }}</strong>
+        </li>
+    </ul>
+    <div class="line" *axIf="type() == 'line' && !empty()">
+        <div [attr.style]="lineWidth()">
+            <div class="plot" aria-hidden="true">
+                <span class="baseline" [attr.style]="baseline()"></span>
+                <div class="series" *axFor="let line of lines()" [attr.style]="line.style">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <polyline [attr.points]="line.points" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"></polyline>
+                    </svg>
+                    <span class="point" *axFor="let marker of line.markers">
+                        <span class="dot" [attr.style]="marker"></span>
+                    </span>
+                </div>
+            </div>
+            <table [attr.aria-label]="label()">
+                <thead>
+                    <tr>
+                        <td></td>
+                        <th scope="col" *axFor="let category of categories()">{{ category.label }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *axFor="let line of lines()">
+                        <th scope="row"><span class="key" aria-hidden="true" [attr.style]="line.style"></span>{{ line.source.name }}</th>
+                        <td *axFor="let value of line.source.values">{{ value.value }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="distribution" *axIf="type() == 'pie' && !slices().isEmpty()">
+        <div class="pie" aria-hidden="true" [attr.style]="pieStyle()"></div>
+        <ul>
+            <li *axFor="let slice of slices()">
+                <span class="swatch" aria-hidden="true" [attr.style]="slice.style"></span>
+                <span>{{ slice.item.label }}</span>
+                <strong>{{ slice.item.value }}</strong>
+            </li>
+        </ul>
+    </div>
+</figure>

@@ -211,6 +211,6 @@ Use Boolean signals for `pinned` and `open`, an Integer signal for `selected` an
 
 ## Coverage status
 
-All 24 tracked categories have a corresponding control. The UI library provides 34 controls in total.
+All 24 tracked categories have a corresponding control. The UI library provides 35 controls in total.
 
 For each addition, update this inventory and both READMEs, add a working demo with English and Japanese strings, run `./gradle/gradlew build releaseCheck releaseZip`, then run `bash scripts/verify-distribution.sh` with JDK 21 or later. Demo checks should assert the actual rendered control, including its accessible state.

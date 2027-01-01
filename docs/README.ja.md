@@ -138,7 +138,7 @@ Axiora/
 | `axiora-forms` | フォームの状態管理と入力検証 | reactive |
 | `axiora-core` | コンポーネント、依存性注入、ライフサイクル、テンプレート、W3C DOM バインディング、ルーティング、国際化、非同期処理 | reactive, forms |
 | `axiora-javafx` | WebView の描画、UI スレッドへの処理委譲、テスト用フィクスチャ | core |
-| `axiora-ui` | 入力、選択、日付、確認ダイアログ、タブ、ツリー、表、編集グリッドなど全34種類 | core |
+| `axiora-ui` | 入力、選択、日付、確認ダイアログ、タブ、ツリー、チャート、表、編集グリッドなど全35種類 | core |
 | `samples:demo` | デスクトップアプリ、翻訳、Bootstrap と Bootstrap Icons | javafx, ui |
 | `samples:counter` | 単独でビルドできるカウンターの例 | javafx |
 
@@ -282,6 +282,8 @@ Demo の **入力と日付** と **ツリーと表** で試せます。使用す
 - `AxTabs` は 0 始まりの選択番号を返します。`[linked]="true"` で各項目に子パネルを対応させます。[AxButton、AxNav、AxTabs、AxModal の Bootstrap 設定](BOOTSTRAP.md#bootstrap-53-runtime)を参照してください。
 - `AxTreeView` の `nodes` は `List<AxTreeView.Node>` です。各ノードにはツリー内で一意な ID、表示名、必要に応じて子のリストを渡します。選択値は ID です。
 - `AxDialog` は確認で true、キャンセルで false を通知します。フォーカス管理と Esc キーを有効にするにはルートの `globalScriptUrls` に `"/io/axiora/ui/AxDialog/ax-dialog.js"` を追加します。
+- `AxChart` `<ax-chart label="利用者数" [items]="cities()"></ax-chart>` に `List<AxChart.Item>` を渡します。各項目はラベルと符号付き整数の組です。`type` には横棒（既定の `horizontal`）、縦棒（`vertical`）、折れ線（`line`）、円（`pie`）を指定できます。`[type]="type()"` で動的に切り替えられます。円グラフは負の値を含む場合や合計がゼロの場合に `emptyText` を表示します。データがない場合の表示は `emptyText` で指定できます。[使用例](../samples/demo/src/main/java/example/axiora/app/pages/controls/ChartExample/ChartExample.java)。
+  折れ線を複数表示するには `[series]="trends()"` に `List<AxChart.Series>` を渡します。各系列に名前と同じ順序のラベルを持つ項目リストを指定します。全系列を共通の縮尺で描画し、系列未指定時は `items` を使います。
 - `AxDataGrid` では列見出しを押すたびに昇順・降順を切り替えます。大文字と小文字を区別せず文字列として比較します。各行は列数と同じ長さの文字列リストです。セルを押して編集し、保存すると `rowsChange` に元の行順の新しいリストを通知します。キャンセル時は変更しません。親が行データを差し替えると編集中の値は破棄されます。`[editable]="false"` で編集を無効にできます。永続化はアプリ側で行います。
 
 ### ライフサイクルと後処理

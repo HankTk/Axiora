@@ -138,7 +138,7 @@ Axiora/
 | `axiora-forms` | Form state and validation | reactive |
 | `axiora-core` | Components, DI, lifecycle, templates, W3C DOM bindings, routing, localization and asynchronous tasks | reactive, forms |
 | `axiora-javafx` | WebView rendering, WebKit input validity, UI dispatch and optional test fixtures | core |
-| `axiora-ui` | 34 controls including inputs, date picker, dialog, tabs, tree, table and editable grid | core |
+| `axiora-ui` | 35 controls including inputs, date picker, dialog, tabs, tree, chart, table and editable grid | core |
 | `samples:demo` | Desktop application, translations, Bootstrap and Bootstrap Icons | javafx, ui |
 | `samples:counter` | Counter example with a standalone build | javafx |
 
@@ -282,6 +282,8 @@ Try **Inputs and dates** and **Tree and grid** in Demo. Register the required cl
 - `AxTabs` emits a zero-based index. Use `[linked]="true"` with one panel per item. See [Bootstrap setup for AxButton, AxNav, AxTabs and AxModal](BOOTSTRAP.md#bootstrap-53-runtime).
 - `AxTreeView` accepts a `List<AxTreeView.Node>`. Each node takes a unique ID, a label and an optional list of children. Selection returns the ID.
 - `AxDialog` emits true on confirmation and false on cancellation. Add `"/io/axiora/ui/AxDialog/ax-dialog.js"` to the root's `globalScriptUrls` for focus management and Escape handling.
+- `AxChart` Bind a `List<AxChart.Item>` to `<ax-chart label="Users" [items]="cities()"></ax-chart>`. Each item pairs a label with a signed integer. Set `type` to `horizontal` (default), `vertical`, `line` or `pie`. Bind `[type]="type()"` to switch at runtime. Pie charts show `emptyText` for negative values or a zero total. Set `emptyText` for an empty list. See the [interactive example](../samples/demo/src/main/java/example/axiora/app/pages/controls/ChartExample/ChartExample.java).
+  For multiple lines, bind `[series]="trends()"` to a `List<AxChart.Series>`. Each series takes a name and a list of items with the same ordered labels. All lines share one scale. With no series, the chart uses `items`.
 - `AxDataGrid` toggles ascending and descending case-insensitive text order on header clicks. Supply one string per column in each row. Click a cell to edit. Saving emits a new list in source order through `rowsChange`. Cancellation leaves the data unchanged. Replacing the rows from the parent discards pending edits. Use `[editable]="false"` to disable editing. The application handles persistence.
 
 ### Lifecycle and cleanup
