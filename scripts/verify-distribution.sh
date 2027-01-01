@@ -32,8 +32,8 @@ extract_distribution "build/samples/demo/distributions/demo-$version.zip" "$work
     cd "$work/counter"
     test -s LICENSE
     # jar does not restore Unix execute permissions.
-    chmod +x gradle/gradlew
-    ./gradle/gradlew --offline -q -PaxioraRepository="$repository" distZip
+    chmod +x gradlew
+    ./gradlew --offline -q -PaxioraRepository="$repository" distZip
     extract_distribution build/distributions/axiora-counter.zip "$work/apps"
 )
 (

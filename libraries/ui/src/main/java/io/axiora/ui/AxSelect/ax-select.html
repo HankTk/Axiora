@@ -1,5 +1,16 @@
-<label (change)="publish()">{{ label() }}
-    <select [(axModel)]="value" [disabled]="disabled()">
-        <option *axFor="let item of options()" [attr.value]="item">{{ item }}</option>
-    </select>
+<label
+    (change)="publish()">
+    {{ label() }}
+    <span
+        class="field">
+        <select
+            [(axModel)]="value"
+            [disabled]="disabled()">
+            <option
+                *axFor="let item of options()"
+                [attr.value]="item">
+                {{ item }}
+            </option>
+        </select>
+    </span>
 </label>

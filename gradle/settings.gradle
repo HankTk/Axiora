@@ -1,23 +1,15 @@
-/*
- * Axiora | settings.gradle
- * Defines the project name and includes the build modules.
- */
-
-def workspace = settingsDir.parentFile
 rootProject.name = 'Axiora'
-rootProject.buildFileName = 'root.gradle'
+
+def workspace = rootProject.buildFile.parentFile.parentFile
 include 'samples:demo', 'samples:counter'
 project(':samples').projectDir = new File(workspace, 'samples')
 project(':samples:demo').projectDir = new File(workspace, 'samples/demo')
 project(':samples:counter').projectDir = new File(workspace, 'samples/counter')
-project(':samples:demo').buildFileName = '../../gradle/samples/demo.gradle'
-project(':samples:counter').buildFileName = '../../gradle/samples/counter.gradle'
 
-// Keep Gradle paths and Maven coordinates independent of the source layout.
+// Keep the published module names independent of the source directory names.
 ['reactive', 'forms', 'core', 'javafx', 'ui'].each(
 { library ->
-    String module = "axiora-${library}"
+    def module = "axiora-${library}"
     include module
     project(":${module}").projectDir = new File(workspace, "libraries/${library}")
-    project(":${module}").buildFileName = "../../gradle/libraries/${library}.gradle"
 })

@@ -1,27 +1,29 @@
 /*
  * Axiora | app.css
- * Styles the persistent navigation, page outlet, and footer.
+ * Styles the persistent navigation and page outlet.
  */
 
 .layout
 {
     display: grid;
     grid-template-columns: clamp(11rem, 18vw, 14rem) minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
+    grid-template-rows: 1fr;
     min-height: calc(100vh - var(--header-height) - 1px);
-    background: white;
+    background: var(--navigation-bg);
 }
 
 .sidebar
 {
     position: sticky;
     top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
     align-self: start;
-    grid-row: 1 / 3;
+    grid-area: 1 / 1 / 2 / 2;
     padding: var(--layout-padding);
 }
 
-main, footer
+main
 {
     background: var(--bs-body-bg);
     min-width: 0;
@@ -29,32 +31,42 @@ main, footer
     padding: var(--layout-padding);
 }
 
-.history
-{
-    display: flex;
-    width: 100%;
-    gap: 6px;
-    padding-top: 8px;
-    border-top: 1px solid var(--line);
-}
-
 ax-navbar a
 {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
     padding: 11px 12px;
     color: var(--muted);
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
-    border-radius: 6px;
+    border-radius: 9px;
 }
 
-ax-navbar a:hover, ax-navbar a.router-link-active
+ax-navbar a .bi
 {
-    background: #d4ebe6;
+    font-size: 17px;
+    line-height: 1;
+}
+
+ax-navbar a:hover
+{
+    background: var(--selection-bg);
     color: var(--accent);
+}
+
+ax-navbar a.router-link-active, ax-navbar a.current
+{
+    background: var(--panel-bg);
+    color: var(--accent);
+    box-shadow: inset 3px 0 var(--accent), var(--panel-shadow);
+}
+
+ax-navbar a:focus-visible
+{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 router-outlet
@@ -62,28 +74,93 @@ router-outlet
     display: block;
 }
 
-footer
+@media (min-width: 641px)
 {
-    border-top: 1px solid var(--line);
-    font-size: 13px;
+    .sidebar-toggle
+    {
+        position: sticky;
+        top: 16px;
+        grid-area: 1 / 1 / 2 / 2;
+        align-self: start;
+        justify-self: end;
+        z-index: 1;
+        margin-top: 24px;
+        box-shadow: var(--panel-shadow);
+        transform: translateX(50%);
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        line-height: 1;
+        background: var(--panel-bg);
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--accent);
+    }
+
+    .sidebar-toggle:hover
+    {
+        background: var(--selection-bg);
+    }
+
+    .layout.sidebar-closed
+    {
+        grid-template-columns: 0 minmax(0, 1fr);
+    }
+
+    .sidebar-closed .sidebar-toggle
+    {
+        transform: translateX(100%);
+        border-radius: 0 14px 14px 0;
+    }
+
+    .sidebar-closed main
+    {
+        padding-left: 36px;
+    }
+
+    .sidebar-closed main.controls-page
+    {
+        border-left: 0;
+        padding-left: var(--layout-padding);
+        --controls-title-offset: 20px;
+    }
+
+    .sidebar-closed .sidebar-toggle.controls-page
+    {
+        position: relative;
+        top: auto;
+    }
+
+    .sidebar-closed .sidebar
+    {
+        display: none;
+    }
 }
 
 @media (max-width: 640px)
 {
+    .sidebar-toggle
+    {
+        display: none;
+    }
+
     .layout
     {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto 1fr auto;
+        grid-template-rows: auto 1fr;
     }
 
     .sidebar
     {
         position: static;
-        grid-row: auto;
+        max-height: none;
+        grid-area: auto;
         border-bottom: 1px solid var(--line);
     }
 
-    main, footer
+    main
     {
         border-left: 0;
     }

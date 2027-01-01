@@ -8,11 +8,16 @@
     --header-height: calc(36px + 2 * var(--layout-padding));
     --layout-padding: 16px;
     --accent: #006653;
-    --line: #c3d0d9;
+    --line: #bdced9;
+    --navigation-bg: #d6e3eb;
+    --panel-bg: #f5f8fa;
+    --selection-bg: #d9eee9;
+    --panel-radius: 12px;
+    --panel-shadow: 0 2px 4px rgba(23, 54, 73, .05), 0 6px 18px rgba(23, 54, 73, .04);
     --muted: #344b5c;
     --bs-body-color: #0a202d;
-    --bs-body-bg: #edf2f6;
-    --bs-font-sans-serif: Arial, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+    --bs-body-bg: #e3ebf1;
+    --bs-font-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", Arial, "Yu Gothic UI", Meiryo, sans-serif;
     --bs-body-font-family: var(--bs-font-sans-serif);
     --bs-body-font-size: 15px;
     --bs-border-color: var(--line);
@@ -37,11 +42,12 @@ footer, p
 
 .panel
 {
-    --bs-card-bg: white;
-    --bs-card-border-radius: 11px;
+    --bs-card-bg: var(--panel-bg);
+    --bs-card-border-radius: var(--panel-radius);
     --bs-card-border-color: var(--line);
     --ax-card-padding: 28px;
-    box-shadow: 0 2px 5px rgba(15,39,56,.09);
+    box-shadow: var(--panel-shadow);
+    border-radius: var(--panel-radius);
 }
 
 .heading
@@ -164,4 +170,53 @@ h2
 {
     font: inherit;
     color: inherit;
+}
+
+.app-settings .btn
+{
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    color: var(--muted);
+    background: var(--panel-bg);
+    border-color: var(--line);
+}
+
+.app-settings .btn:hover
+{
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+app-controls ax-data-grid table thead th
+{
+    background: #dfeaf0;
+    border-bottom-color: var(--line);
+}
+
+app-controls ax-data-grid thead th:first-child
+{
+    border-top-left-radius: 8px;
+}
+
+app-controls ax-data-grid thead th:last-child
+{
+    border-top-right-radius: 8px;
+}
+
+app-controls ax-data-grid table th button
+{
+    font-weight: 600;
+}
+
+app-controls ax-data-grid tbody tr:nth-child(even)
+{
+    background: #ebf1f5;
+}
+
+app-controls ax-data-grid table tbody tr:hover
+{
+    background: var(--selection-bg);
 }

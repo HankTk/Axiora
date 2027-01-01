@@ -1,5 +1,5 @@
 /*
- * Axiora | javafx.gradle
+ * Axiora | build.gradle
  * Keeps the renderer and its graphical test fixtures separate from the core.
  */
 

@@ -1,0 +1,6 @@
+/*
+ * Axiora | settings.gradle
+ * Defines an independent counter build without project substitutions.
+ */
+
+rootProject.name = 'axiora-counter'

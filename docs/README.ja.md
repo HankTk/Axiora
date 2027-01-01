@@ -80,15 +80,15 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 | 症状 | 確認事項 |
 | --- | --- |
-| Wrapper が見つからない | `gradle/` があるプロジェクトルートで実行します。 |
+| Wrapper が見つからない | `gradle/gradlew` があるプロジェクトルートで実行します。 |
 | macOS または Linux で実行権限がない | `chmod +x gradle/gradlew` で実行権限を復元します。 |
 | サンプルのタスクが見つからない | `./gradle/gradlew projects` で `:samples:demo` と `:samples:counter` を確認します。システムの Gradle では `gradle -p gradle projects` を使います。 |
 | ウィンドウが開かない | GUI 環境で実行します。ヘッドレス環境については[テスト](#7-テスト)を参照してください。 |
 
-## 2. IntelliJ IDEA でプロジェクトを開く
+## 2. Gradle のリンク先がルートまたは `gradle/` なら **Reload All Gradle Projects** で再同期します。新しくリンクする場合は `gradle/build.gradle` を選択し、付属の Wrapper を使用します。両方を同時にリンクする必要はありません。
 
 1. `libraries/` と `samples/` の両方が見えるようにプロジェクトルートを開きます。
-2. `gradle/settings.gradle` を Gradle プロジェクトとしてリンクします。IDE が Wrapper を検出できない場合はローカルの Gradle 9.8.0 を指定します。
+2. Gradle ツールウィンドウで `gradle/build.gradle` をリンクし、付属の Wrapper を使用します。ルートをリンク済みの場合は、先にそのリンクを解除します。`gradle/` がすでにリンクされている場合は **Reload All Gradle Projects** で再同期します。
 3. Project SDK と Gradle JVM に JDK 21 を指定し、同期します。
 4. Gradle ツールウィンドウで **samples** → **demo** または **counter** → **Tasks → application → run** を実行します。
 
@@ -109,14 +109,15 @@ Axiora/
 │   ├── libraries/
 │   └── samples/
 ├── docs/                  README、API ガイド、リリース情報、開発計画
+├── settings.gradle
 ├── gradle/
-│   ├── libraries/         モジュール別ビルドスクリプト
-│   ├── samples/           サンプル用スクリプトと Counter の単独ビルド設定
-│   ├── wrapper/           Gradle Wrapper の JAR と設定
+│   ├── settings.gradle
+│   ├── build.gradle
 │   ├── gradlew
 │   ├── gradlew.bat
-│   ├── root.gradle
-│   └── settings.gradle
+│   ├── generate-component.gradle
+│   ├── javafx-distribution.gradle
+│   └── gradle/wrapper/
 ├── libraries/
 │   ├── core/
 │   ├── forms/
@@ -187,13 +188,13 @@ Finder で `build/apps/` を開き、**Axiora Demo.app** または **Axiora Coun
 
 ```sh
 ./gradle/gradlew repositoryZip counterZip :samples:demo:distZip
-./gradle/gradlew -p gradle/samples/counter run
+./gradle/gradlew -p samples/counter run
 ```
 
-最初のコマンドはソースとメタデータを含む 5 ライブラリをローカルの `build/repository/1.0.0` に配置します。外部への送信はありません。[Counter の単独ビルド](../gradle/samples/counter.gradle)は、この Maven リポジトリから `io.axiora:axiora-javafx:1.0.0` とその推移的依存関係を解決します。アプリ側で対象環境の OpenJFX 21.0.8 の controls と web を用意します。GUI テストには `testImplementation testFixtures('io.axiora:axiora-javafx:1.0.0')` を追加します。
+最初のコマンドはソースとメタデータを含む 5 ライブラリをローカルの `build/repository/1.0.0` に配置します。外部への送信はありません。[Counter の単独ビルド](../samples/counter/build.gradle)は、この Maven リポジトリから `io.axiora:axiora-javafx:1.0.0` とその推移的依存関係を解決します。アプリ側で対象環境の OpenJFX 21.0.8 の controls と web を用意します。GUI テストには `testImplementation testFixtures('io.axiora:axiora-javafx:1.0.0')` を追加します。
 
 - `build/distributions/axiora-1.0.0-repository.zip` をリポジトリ用ディレクトリに展開します。
-- `build/distributions/axiora-1.0.0-counter.zip` を別のディレクトリに展開し、そこで `./gradle/gradlew -PaxioraRepository=/absolute/path/to/repository run` を実行します。Wrapper と起動設定は同梱されています。
+- `build/distributions/axiora-1.0.0-counter.zip` を別のディレクトリに展開し、そこで `./gradlew -PaxioraRepository=/absolute/path/to/repository run` を実行します。Wrapper と起動設定は同梱されています。
 - `build/samples/demo/distributions/demo-1.0.0.zip` を展開し、`demo-1.0.0/bin/demo` または `demo-1.0.0/bin/demo.bat` を実行します。対象環境の JavaFX とローカルリソースを含むので、配布先と同じ OS・アーキテクチャでビルドしてください。この ZIP には別途 JDK 21 または 25 が必要です。起動時に Gradle やネット接続は不要です。
 
 macOS、Linux、または Git Bash を使える Windows の GUI 環境で、`JAVA_HOME` に対応する JDK を設定します。Gradle、プラグイン、依存関係をキャッシュした後、`./scripts/verify-distribution.sh` を実行します。Gradle をオフラインで使い、展開した 2 つのアーカイブからビルドし、両方のランチャーを `--smoke-test` で検証します。

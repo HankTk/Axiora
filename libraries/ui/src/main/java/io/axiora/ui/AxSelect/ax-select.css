@@ -1,19 +1,76 @@
-:host { display: inline-block; max-width: 100%; }
-label { display: block; font: inherit; font-weight: 600;     box-sizing: border-box;
-    font: inherit;
+:host
+{
+    display: inline-block;
+    min-width: 0;
+    max-width: 100%;
+}
+
+label
+{
+    display: flex;
+    flex-direction: var(--ax-select-direction, column);
+    align-items: var(--ax-select-align, stretch);
+    gap: 6px;
+    font-weight: 600;
+    color: #344b5c;
+}
+
+.field
+{
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.field::after
+{
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 8px;
+    height: 8px;
+    border: solid var(--ax-accent, #006653);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+select
+{
+    -webkit-appearance: none;
+    appearance: none;
     display: block;
+    box-sizing: border-box;
+    width: 100%;
     min-height: 42px;
-    padding: 8px 14px;
+    padding: 8px 38px 8px 12px;
     border: 1px solid #93a9b4;
     border-radius: 7px;
     background: white;
+    font: inherit;
+    font-weight: 500;
     color: #153344;
-    width: 100%;
-    margin-top: 6px;
-    font-weight: 400;
+    cursor: pointer;
+    text-overflow: ellipsis;
 }
-select:disabled { opacity: .55; cursor: not-allowed; }
-select:focus-visible {
-    outline: 3px solid #2483bf;
-    outline-offset: 2px;
+
+select:enabled:hover, select:focus
+{
+    border-color: var(--ax-accent, #006653);
+}
+
+select:focus
+{
+    outline: 3px solid rgba(0, 102, 83, .18);
+}
+
+.field:has(select:disabled)
+{
+    opacity: .55;
+}
+
+select:disabled
+{
+    cursor: not-allowed;
 }

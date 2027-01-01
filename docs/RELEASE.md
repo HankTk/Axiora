@@ -55,7 +55,7 @@ Keep user data in signals and render names through text interpolation. The relea
 | Both desktop apps | OpenJFX 21.0.8 base, controls, graphics, media, web | Maven metadata lists GPLv2 with Classpath Exception. [SDK notices](../licenses/javafx-21.0.8) include module terms and third-party files for WebKit, media and other native code. Both ZIPs include these under licenses. |
 | UI | Bootstrap 5.3.9 and bundled Popper | MIT notices from [vendor/bootstrap](../libraries/ui/src/main/resources/vendor/bootstrap) are in the application resources and distribution. |
 | Demo | Bootstrap Icons 1.13.1 CSS and font | [MIT notice](../samples/demo/src/main/resources/vendor/bootstrap-icons/LICENSE) accompanies the assets and distribution. |
-| Counter sample source | Gradle wrapper 9.8.0 | [Distribution terms and notices](../gradle/wrapper/notices) accompany the wrapper. The Gradle distribution is downloaded separately. |
+| Counter sample source | Gradle wrapper 9.8.0 | [Distribution terms and notices](../gradle/gradle/wrapper/notices) accompany the wrapper. The Gradle distribution is downloaded separately. |
 | Build and tests | OpenJFX Gradle plugin 0.1.0, JUnit Jupiter 5.10.2 and Platform 1.10.2 | Build and test classpaths only. These artifacts are absent from the desktop runtime. |
 
 The Java runtime is supplied by the user. The local Maven repository contains Axiora artifacts only. The verification script checks license files in the unpacked applications. Before public redistribution, confirm corresponding source availability and third-party obligations for each target platform. This inventory records the bundled materials and does not certify legal compliance.

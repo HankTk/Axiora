@@ -19,9 +19,9 @@
 リリース用 ZIP の展開先に `repository` フォルダーを作り、その中にリポジトリ用 ZIP を展開します。対応する JDK と Gradle の依存ライブラリを用意し、リリース用 ZIP の展開先を作業ディレクトリにして次のコマンドを実行します。
 
 ```sh
-./gradle/gradlew -p gradle/samples/counter -PaxioraRepository="$PWD/repository" run
+./gradle/gradlew -p samples/counter -PaxioraRepository="$PWD/repository" run
 ```
 
-Windows では `gradle/gradlew.bat` を使い、リポジトリの場所を絶対パスで指定してください。
+Windows では `gradle\gradlew.bat` を使い、リポジトリの場所を絶対パスで指定してください。
 
 ルーティング、言語切り替え、非同期のユーザー検索を試すには、`./gradle/gradlew :samples:demo:run` を実行し、一覧からユーザーを選んで詳細画面を開きます。テンプレート構文、コンポーネントのライフサイクル、プロバイダー、テスト用フィクスチャについては、[日本語版 README](README.ja.md) を参照してください。

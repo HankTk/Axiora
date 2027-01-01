@@ -1,6 +1,6 @@
 <!--
     Axiora | header.html
-    Displays the application name, logo, and version.
+    Displays branding, language controls, and the settings dialog.
 -->
 
 <header>
@@ -24,51 +24,28 @@
                 fill="#61e5bb"/>
         </svg>
         <b>{{ title() }}</b>
-        <span
-            class="subtitle">
-            {{ i18n(subtitle) }}
-        </span>
         <ax-button
-            class="version"
+            class="app-settings"
             buttonClass="btn btn-sm"
             data-bs-toggle="modal"
-            data-bs-target="#about-axiora"
-            ariaLabel="{{ i18n('about.title') }}"
-            iconClass="bi bi-info-circle"
-            label="v1.0.0">
+            data-bs-target="#app-settings"
+            ariaLabel="{{ i18n('header.settings') }}"
+            iconClass="bi bi-gear fs-5">
         </ax-button>
-        <ax-button-group
-            class="languages"
-            label="{{ i18n('header.language') }}">
-            <ax-button
-                buttonClass="btn btn-sm"
-                lang="en"
-                (action)="setLanguage('en')"
-                [pressed]="!japanese()"
-                label="{{ i18n('language.english') }}">
-            </ax-button>
-            <ax-button
-                buttonClass="btn btn-sm"
-                lang="ja"
-                (action)="setLanguage('ja')"
-                [pressed]="japanese()"
-                label="{{ i18n('language.japanese') }}">
-            </ax-button>
-        </ax-button-group>
     </div>
 </header>
 <ax-modal
-    modalId="about-axiora"
-    labelledBy="about-title"
+    modalId="app-settings"
+    labelledBy="settings-title"
     describedBy="about-description"
     [centered]="true"
-    [(open)]="aboutOpen">
+    [(open)]="settingsOpen">
     <div
         class="modal-header">
         <h2
-            id="about-title"
+            id="settings-title"
             class="modal-title">
-            {{ i18n('about.title') }}
+            {{ i18n('header.settings') }}
         </h2>
         <ax-close-button
             class="ms-auto"
@@ -78,6 +55,33 @@
     </div>
     <div
         class="modal-body">
+        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-3">
+            <h3 class="h6 mb-0">{{ i18n('header.language') }}</h3>
+            <ax-button-group
+                class="languages"
+                label="{{ i18n('header.language') }}">
+                <ax-button
+                    buttonClass="btn btn-sm"
+                    lang="en"
+                    (action)="setLanguage('en')"
+                    [pressed]="!japanese()"
+                    label="{{ i18n('language.english') }}">
+                </ax-button>
+                <ax-button
+                    buttonClass="btn btn-sm"
+                    lang="ja"
+                    (action)="setLanguage('ja')"
+                    [pressed]="japanese()"
+                    label="{{ i18n('language.japanese') }}">
+                </ax-button>
+            </ax-button-group>
+        </div>
+        <hr>
+        <h3 class="h6">{{ i18n('about.title') }}</h3>
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="subtitle">{{ i18n(subtitle) }}</span>
+            <span class="version font-monospace text-body-secondary">v1.0.0</span>
+        </div>
         <p
             class="mb-2"
             id="about-description">
@@ -85,7 +89,7 @@
         </p>
         <small
             class="text-body-secondary">
-            Axiora 1.0.0 · Bootstrap 5.3.9
+            Bootstrap 5.3.9
         </small>
     </div>
     <div

@@ -19,7 +19,7 @@ The [counter](../samples/counter/src/main/java/sample/counter/Counter.java) owns
 Extract the repository ZIP into a directory named repository inside the release directory. From the release directory run the following command with a matching JDK and Gradle dependencies available.
 
 ```sh
-./gradle/gradlew -p gradle/samples/counter -PaxioraRepository="$PWD/repository" run
+./gradle/gradlew -p samples/counter -PaxioraRepository="$PWD/repository" run
 ```
 
-On Windows use gradle/gradlew.bat and provide an absolute repository path. For routing, localization and asynchronous user lookup, run `./gradle/gradlew :samples:demo:run` and open a user from the list. The [complete guide](README.md) covers template syntax, component lifetimes, providers and test fixtures.
+On Windows use `gradle\gradlew.bat` and provide an absolute repository path. For routing, localization and asynchronous user lookup, run `./gradle/gradlew :samples:demo:run` and open a user from the list. The [complete guide](README.md) covers template syntax, component lifetimes, providers and test fixtures.

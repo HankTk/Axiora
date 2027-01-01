@@ -48,7 +48,7 @@ public class Header
     {
     }
 
-    public final Signal<Boolean> aboutOpen = signal(false);
+    public final Signal<Boolean> settingsOpen = signal(false);
     private final I18n messages;
     public final Computed<Boolean> japanese;
     public final Signal<String> title;

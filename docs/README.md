@@ -80,15 +80,15 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 | Symptom | What to check |
 | --- | --- |
-| Wrapper not found | Run commands from the workspace root. The wrapper is inside `gradle/`. |
+| Wrapper not found | Run commands from the workspace root. Look for `gradle/gradlew`. |
 | Permission denied on macOS or Linux | Restore the executable bit with `chmod +x gradle/gradlew`. |
 | Sample task not found | Run `./gradle/gradlew projects` and look for `:samples:demo` and `:samples:counter`. With a system Gradle installation, use `gradle -p gradle projects`. |
 | Desktop window cannot open | Run in a graphical session. For headless checks, see [Testing](#7-testing). |
 
-## 2. Open the project in IntelliJ IDEA
+## 2. If either the workspace root or `gradle/` is already linked, select **Reload All Gradle Projects**. For a new link, choose `gradle/build.gradle` and the included Wrapper. Only one link is needed.
 
 1. Open the workspace directory so both `libraries/` and `samples/` are visible.
-2. Link the workspace build at `gradle/settings.gradle`. If the IDE cannot detect the relocated wrapper, select a local Gradle 9.8.0 installation.
+2. In the Gradle tool window, link `gradle/build.gradle` and select the included Wrapper. If the workspace root is already linked, unlink it first. If `gradle/` is already linked, use **Reload All Gradle Projects**.
 3. Set the Project SDK and Gradle JVM to JDK 21 and sync the project.
 4. In the Gradle tool window, expand **samples**, choose **demo** or **counter**, then run **Tasks → application → run**.
 
@@ -109,14 +109,15 @@ Axiora/
 │   ├── libraries/
 │   └── samples/
 ├── docs/                  README, API guide, release notes and roadmap
+├── settings.gradle
 ├── gradle/
-│   ├── libraries/         Module build scripts
-│   ├── samples/           Sample scripts and standalone counter settings
-│   ├── wrapper/           Gradle wrapper JAR and configuration
+│   ├── settings.gradle
+│   ├── build.gradle
 │   ├── gradlew
 │   ├── gradlew.bat
-│   ├── root.gradle
-│   └── settings.gradle
+│   ├── generate-component.gradle
+│   ├── javafx-distribution.gradle
+│   └── gradle/wrapper/
 ├── libraries/
 │   ├── core/
 │   ├── forms/
@@ -187,13 +188,13 @@ Run from the project root with the wrapper.
 
 ```sh
 ./gradle/gradlew repositoryZip counterZip :samples:demo:distZip
-./gradle/gradlew -p gradle/samples/counter run
+./gradle/gradlew -p samples/counter run
 ```
 
-The first command publishes five libraries with sources and metadata into `build/repository/1.0.0` locally. No upload is involved. The independent [counter build](../gradle/samples/counter.gradle) resolves `io.axiora:axiora-javafx:1.0.0` and its transitive dependencies from that Maven repository. Applications supply OpenJFX 21.0.8 with the controls and web modules for their target platform. For graphical tests add `testImplementation testFixtures('io.axiora:axiora-javafx:1.0.0')`.
+The first command publishes five libraries with sources and metadata into `build/repository/1.0.0` locally. No upload is involved. The independent [counter build](../samples/counter/build.gradle) resolves `io.axiora:axiora-javafx:1.0.0` and its transitive dependencies from that Maven repository. Applications supply OpenJFX 21.0.8 with the controls and web modules for their target platform. For graphical tests add `testImplementation testFixtures('io.axiora:axiora-javafx:1.0.0')`.
 
 - Extract `build/distributions/axiora-1.0.0-repository.zip` into a repository directory.
-- Extract `build/distributions/axiora-1.0.0-counter.zip` separately. In that directory run `./gradle/gradlew -PaxioraRepository=/absolute/path/to/repository run`. The archive includes the wrapper and launcher configuration.
+- Extract `build/distributions/axiora-1.0.0-counter.zip` separately. In that directory run `./gradlew -PaxioraRepository=/absolute/path/to/repository run`. The archive includes the wrapper and launcher configuration.
 - Extract `build/samples/demo/distributions/demo-1.0.0.zip` and run `demo-1.0.0/bin/demo` or `demo-1.0.0/bin/demo.bat`. The archive contains platform-specific JavaFX libraries and local assets. Build on the target OS and architecture. Install a matching JDK 21 or 25 separately. Launching the packaged application requires neither Gradle nor network access.
 
 On macOS, Linux or Windows with Git Bash and a graphical session, set `JAVA_HOME` to a compatible JDK and run `./scripts/verify-distribution.sh` after caching Gradle, plugins and dependencies. It uses Gradle offline, builds from the two extracted archives and runs both packaged launchers with `--smoke-test`.

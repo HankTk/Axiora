@@ -1,5 +1,5 @@
 /*
- * Axiora | demo.gradle
+ * Axiora | build.gradle
  * Configures the demo entry point and JavaFX dependencies.
  */
 
@@ -52,9 +52,9 @@ application(
     })
 })
 
-apply from: rootProject.file('samples/generate-component.gradle')
+apply from: new File(rootProject.buildFile.parentFile, 'generate-component.gradle')
 
-apply from: rootProject.file('javafx-distribution.gradle')
+apply from: new File(rootProject.buildFile.parentFile, 'javafx-distribution.gradle')
 
 distributions.main.contents.from('src/main/resources/vendor',
 {

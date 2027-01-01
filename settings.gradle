@@ -1,0 +1,3 @@
+// Let IDEs and Gradle clients start the same build from the repository root.
+rootProject.buildFileName = 'gradle/build.gradle'
+apply from: 'gradle/settings.gradle'

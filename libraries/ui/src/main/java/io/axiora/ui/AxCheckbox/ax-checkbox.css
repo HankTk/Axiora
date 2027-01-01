@@ -1,14 +1,61 @@
-:host { display: inline-block; max-width: 100%; }
-label { display: block; font: inherit; font-weight: 600; }
-input {
-    box-sizing: border-box;
-    font: inherit;
-    color: inherit;
-    accent-color: var(--ax-accent, #006653);
+:host
+{
+    display: inline-block;
+    max-width: 100%;
 }
-input[type="checkbox"] { width: 18px; height: 18px; vertical-align: middle; margin-right: 6px; }
-input:disabled { opacity: .55; cursor: not-allowed; }
-input:focus-visible {
-    outline: 3px solid #2483bf;
-    outline-offset: 2px;
+
+label
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    color: #153344;
+    cursor: pointer;
+}
+
+input
+{
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    background: white;
+    border: 2px solid #849aa7;
+    border-radius: 5px;
+    cursor: inherit;
+}
+
+label:hover input:enabled, input:checked
+{
+    border-color: var(--ax-accent, #006653);
+}
+
+input:checked
+{
+    background-color: var(--ax-accent, #006653);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3.3 3.3L13 4.6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+input:focus-visible
+{
+    outline: 2px solid var(--ax-accent, #006653);
+    outline-offset: 3px;
+}
+
+label:has(input:disabled)
+{
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+@media (forced-colors: active)
+{
+    input
+    {
+        appearance: auto;
+    }
 }

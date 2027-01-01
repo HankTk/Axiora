@@ -1,8 +1,0 @@
-/*
- * Axiora | settings.gradle
- * Defines an independent counter build without project substitutions.
- */
-
-rootProject.name = 'axiora-counter'
-// The standalone archive includes its own copy of the shared build script.
-rootProject.buildFileName = file('samples/counter.gradle').exists() ? 'samples/counter.gradle' : '../counter.gradle'

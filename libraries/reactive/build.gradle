@@ -1,5 +1,5 @@
 /*
- * Axiora | reactive.gradle
+ * Axiora | build.gradle
  * Builds the standalone signal, computed value, and effect library.
  */
 

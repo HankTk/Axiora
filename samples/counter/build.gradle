@@ -1,5 +1,5 @@
 /*
- * Axiora | counter.gradle
+ * Axiora | build.gradle
  * Runs against local projects in the workspace and published artifacts when standalone.
  */
 
@@ -9,15 +9,14 @@ plugins(
     id 'org.openjfx.javafxplugin' version '0.1.0'
 })
 
-// The build script lives in gradle/samples in both layouts.
-def workspace = buildFile.parentFile.parentFile.parentFile
-def sourceDir = projectDir == new File(workspace, 'gradle') ? workspace : new File(workspace, 'samples/counter')
+// The standalone ZIP includes the shared scripts and licenses at its root.
+ext.workspace = file('gradle/javafx-distribution.gradle').isFile() ? projectDir : file('../..')
 if (project == rootProject)
 {
-    // Keep the independent build separate from the workspace counter.
-    layout.buildDirectory = new File(workspace, sourceDir == workspace ? 'build' : 'build/standalone/counter')
-    sourceSets.main.java.setSrcDirs([new File(sourceDir, 'src/main/java')])
-    sourceSets.main.resources.setSrcDirs([new File(sourceDir, 'src/main/resources')])
+    if (workspace != rootDir)
+    {
+        layout.buildDirectory = new File(workspace, 'build/standalone/counter')
+    }
     repositories(
     {
         exclusiveContent(
@@ -75,7 +74,7 @@ dependencies(
 // Preserve package-relative resource paths for files stored beside their controllers.
 tasks.named('processResources',
 {
-    from(new File(sourceDir, 'src/main/java'),
+    from('src/main/java',
     {
         include '**/*.html', '**/*.css'
     })

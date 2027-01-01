@@ -5,34 +5,44 @@
     <div
         class="toolbar">
         <h1>{{ i18n('ui.title') }}</h1>
-        <ax-select
-            *axIf="!combined"
-            label="{{ i18n('ui.component') }}"
-            [options]="components"
-            [value]="current"
-            (valueChange)="navigate($event)">
-        </ax-select>
-        <a
-            *axIf="!combined"
-            routerLink="/ui/examples">
-            {{ i18n('ui.combined') }}
-        </a>
-        <a
-            *axIf="combined"
-            routerLink="/ui">
-            {{ i18n('ui.component') }}
-        </a>
     </div>
-    <h2
-        *axIf="!combined">
-        {{ current }}
-    </h2>
-    <h2
-        *axIf="combined">
-        {{ i18n('ui.combined') }}
-    </h2>
     <div
-        class="sample"
-        data-ax-slot>
+        class="catalog-body">
+        <nav
+            class="component-nav"
+            aria-label="{{ i18n('ui.component') }}">
+            <ul
+                id="component-tree"
+                aria-label="{{ i18n('ui.component') }}">
+                <li
+                    *axFor="let component of components; track component.value">
+                    <a
+                        [routerLink]="component.value">
+                        {{ component.label }}
+                    </a>
+                </li>
+                <li>
+                    <a
+                        routerLink="/ui/examples">
+                        {{ i18n('ui.combined') }}
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div
+            class="preview">
+            <h2
+                *axIf="!combined">
+                {{ current }}
+            </h2>
+            <h2
+                *axIf="combined">
+                {{ i18n('ui.combined') }}
+            </h2>
+            <div
+                class="sample"
+                data-ax-slot>
+            </div>
+        </div>
     </div>
 </section>

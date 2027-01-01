@@ -41,8 +41,7 @@ tasks.named('run',
     jvmArgs '--enable-native-access=javafx.graphics,javafx.web'
 })
 
-// Both applications use a build script in gradle/samples.
-def distributionRoot = buildFile.parentFile.parentFile.parentFile
+def distributionRoot = project == rootProject ? workspace : rootProject.buildFile.parentFile.parentFile
 distributions.main.contents.from(new File(distributionRoot, 'licenses'),
 {
     into 'licenses'

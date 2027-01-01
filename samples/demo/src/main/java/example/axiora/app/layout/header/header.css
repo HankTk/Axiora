@@ -18,7 +18,7 @@
 
 header
 {
-    background: white;
+    background: var(--navigation-bg);
     border-bottom: 1px solid var(--line);
 }
 
@@ -28,22 +28,9 @@ header
     letter-spacing: -.7px;
 }
 
-.subtitle
-{
-    border-left: 1px solid var(--line);
-    margin-left: 8px;
-    padding-left: 20px;
-}
-
-.subtitle, .version
-{
-    color: var(--muted);
-}
-
-.version
+.app-settings
 {
     margin-left: auto;
-    font: 13px Menlo, monospace;
 }
 
 .languages
@@ -52,12 +39,4 @@ header
     padding: 3px;
     background: #dee8ec;
     border-radius: 5px;
-}
-
-@media (max-width: 660px)
-{
-    .subtitle
-    {
-        display: none;
-    }
 }

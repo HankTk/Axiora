@@ -38,16 +38,25 @@ public final class RenderingSmoke
         users.addUser("Fixture");
         try (var page = ComponentFixture.mount(App.class, Map.of(UserDirectory.class, users)))
         {
+            page.click(".sidebar-toggle");
+            page.assertAttribute(".sidebar-toggle", "aria-expanded", "false");
+            page.assertAttribute(".sidebar-toggle .bi-chevron-right", "aria-hidden", "true");
+            page.await("sidebar closed", () -> Boolean.TRUE.equals(page.evaluate(
+                "document.querySelector('.sidebar').offsetWidth === 0")));
+            page.click(".sidebar-toggle");
+            page.assertAttribute(".sidebar-toggle", "aria-expanded", "true");
+            page.assertAttribute(".sidebar-toggle .bi-chevron-left", "aria-hidden", "true");
+            page.await("sidebar open", () -> Boolean.TRUE.equals(page.evaluate(
+                "document.querySelector('.sidebar').offsetWidth > 0")));
             page.click("ax-button[lang=en] button");
             page.assertText("h1", "Component playground");
             page.assertText("ax-card.users .card ax-list-group .list-group-flush li .name", "Fixture");
             page.assertAttribute("ax-button-group .btn-group", "role", "group");
             if (!Boolean.TRUE.equals(page.evaluate("""
-                    getComputedStyle(document.querySelector('ax-card.users .card')).paddingLeft === '28px' &&
-                    document.querySelector('ax-button-group fieldset').getBoundingClientRect().width > 0
+                    getComputedStyle(document.querySelector('ax-card.users .card')).paddingLeft === '28px'
                     """)))
             {
-                throw new AssertionError("Card spacing or language switcher layout is incorrect");
+                throw new AssertionError("Card spacing is incorrect");
             }
             page.assertText("ax-badge .badge.rounded-pill.text-bg-success", "1");
             page.assertAttribute("ax-progress .progress", "aria-valuenow", "0");
@@ -89,20 +98,31 @@ public final class RenderingSmoke
             page.assertAttribute("#new-user", "placeholder", "名前を入力");
             page.assertText(".preview", "プレビュー：Draft");
             page.evaluate("""
-                    const modal = document.querySelector('#about-axiora');
+                    const modal = document.querySelector('#app-settings');
                     modal.addEventListener('shown.bs.modal', () => modal.dataset.ready = 'yes', {once: true});
                     modal.addEventListener('hidden.bs.modal', () => modal.dataset.ready = 'no', {once: true});
                     """);
-            page.click(".version button");
+            page.click(".app-settings button");
             page.await("visible Bootstrap modal", () -> Boolean.TRUE.equals(page.evaluate("""
-                    document.querySelector('#about-axiora.show')?.dataset.ready === 'yes' &&
-                    getComputedStyle(document.querySelector('#about-axiora')).opacity === '1'
+                    document.querySelector('#app-settings.show')?.dataset.ready === 'yes' &&
+                    getComputedStyle(document.querySelector('#app-settings')).opacity === '1'
                     """)));
-            page.assertText("#about-title", "Axiora について");
+            page.assertText("#settings-title", "設定");
+            page.assertText("#app-settings .modal-body > h3", "Axiora について");
+            page.await("visible language switcher in settings", () -> Boolean.TRUE.equals(page.evaluate("""
+                    document.querySelector('#app-settings .languages fieldset').offsetWidth > 0 &&
+                    !document.querySelector('header .languages')
+                    """)));
+            page.click("#app-settings ax-button[lang=en] button");
+            page.assertText("#app-settings.show #settings-title", "Settings");
+            page.click("#app-settings ax-button[lang=ja] button");
+            page.assertText("#app-settings.show #settings-title", "設定");
+            page.assertText("#app-settings .subtitle", "Java UI サンプル");
+            page.assertText("#app-settings .version", "v1.0.0");
             page.click(".modal-header ax-close-button button");
             page.await("modal backdrop removal", () -> Boolean.TRUE.equals(page.evaluate("""
                     !document.querySelector('.modal-backdrop') &&
-                    document.querySelector('#about-axiora').dataset.ready === 'no'
+                    document.querySelector('#app-settings').dataset.ready === 'no'
                     """)));
             page.dispatch(".actions .increment", "mouseover");
             page.await("translated AxTooltip", () -> Boolean.TRUE.equals(page.evaluate("""
@@ -123,9 +143,23 @@ public final class RenderingSmoke
                     "!document.querySelector('.tooltip.show')")));
             page.update(app -> app.router.navigate("/users"));
             page.assertText(".users .number", "2");
-            page.click("nav a:last-of-type");
+            page.click(".sidebar a[href='/ui']");
+            page.await("list inside Controls beside the preview", () -> Boolean.TRUE.equals(page.evaluate("""
+                    !document.querySelector('.sidebar #component-tree') &&
+                    document.querySelector('.catalog #component-tree').offsetWidth > 0 &&
+                    document.querySelector('.catalog #component-tree').getBoundingClientRect().right <=
+                        document.querySelector('.catalog .preview').getBoundingClientRect().left
+                    """)));
+
+            page.assertText("#component-tree [aria-current=page]", "AxButton");
+
+            page.click("#component-tree a[href='/ui/alert']");
+            page.assertText(".catalog h2", "AxAlert");
+            page.update(app -> app.router.back());
+            page.assertText("#component-tree [aria-current=page]", "AxButton");
             verifyCatalog(page);
-            page.click("a[href='/ui/examples']");
+            page.click("#component-tree a[href='/ui/examples']");
+            page.assertText("#component-tree [aria-current=page]", "Combined examples");
             page.assertAttribute("ax-alert .alert-info", "role", "alert");
             page.assertAttribute("ax-alert ax-close-button button", "aria-label", "Close");
             page.click("ax-alert ax-close-button button");
@@ -168,6 +202,11 @@ public final class RenderingSmoke
                 throw new AssertionError("The entry field and button did not reset after adding a task");
             }
             page.click("ax-checkbox input");
+            if (!Boolean.TRUE.equals(page.evaluate(
+                    "getComputedStyle(document.querySelector('ax-checkbox input:checked')).backgroundImage !== 'none'")))
+            {
+                throw new AssertionError("Missing ax-checkbox selection indicator");
+            }
             page.assertText("ax-table p", "No tasks to display.");
             page.evaluate("document.querySelector('ax-select select').value = 'P1'");
             page.dispatch("ax-select select", "change");
@@ -202,13 +241,32 @@ public final class RenderingSmoke
         page.await("edge-to-edge controls layout", () -> Boolean.TRUE.equals(page.evaluate("""
                 (() => {
                     const box = selector => document.querySelector(selector).getBoundingClientRect();
-                    return box('.sidebar').left === 0 &&
+                    const list = document.querySelector('#component-tree');
+                    return Math.abs(innerHeight - box('.component-nav').bottom - 16) <= 1 &&
+                        list.offsetWidth - list.clientWidth <= 10 &&
+                        box('#component-tree').left + list.clientWidth -
+                            box('#component-tree [aria-current=page]').right >= 8 &&
+                        !document.querySelector('footer') && box('.sidebar').left === 0 &&
                         box('.sidebar').right === box('main').left &&
                         box('main').top === box('header').bottom &&
                         box('main').right === document.documentElement.clientWidth;
                 })()
                 """)));
         page.assertText(".catalog h2", "AxButton");
+        page.click(".sidebar-toggle");
+        page.await("closed sidebar spacing", () -> Boolean.TRUE.equals(page.evaluate("""
+                document.querySelector('.component-nav').getBoundingClientRect().left === 16 &&
+                document.querySelector('.catalog h1').getBoundingClientRect().left >=
+                    document.querySelector('.sidebar-toggle').getBoundingClientRect().right + 8
+                """)));
+        page.click(".sidebar-toggle");
+        page.setWindowWidth(900);
+        page.await("compact component navigation", () -> Boolean.TRUE.equals(page.evaluate("""
+                document.querySelector('#component-tree').scrollHeight >
+                    document.querySelector('#component-tree').clientHeight &&
+                document.querySelector('.component-nav').getBoundingClientRect().bottom <=
+                    document.querySelector('.preview').getBoundingClientRect().top
+                """)));
         page.assertText(".states button:disabled", "Disabled");
         page.assertText(".states button.active:not([aria-pressed])", "Active");
         for (String color : new String[]
@@ -227,22 +285,32 @@ public final class RenderingSmoke
         page.click("ax-button[lang=ja] button");
         page.assertText(".states button:disabled", "無効");
         page.click("ax-button[lang=en] button");
-        String options = page.evaluate("Array.from(document.querySelectorAll('.toolbar option'), o => o.value).join(',')").toString();
+        String options = page.evaluate("Array.from(document.querySelectorAll('#component-tree li:not(:last-child) a'), o => o.textContent.trim()).join(',')").toString();
         if (options.split(",").length != 34)
         {
             throw new AssertionError("Incomplete component catalog: " + options);
         }
+        int index = 0;
         for (String name : options.split(","))
         {
-            page.evaluate("document.querySelector('.toolbar select').value = '" + name + "'");
-            page.dispatch(".toolbar select", "change");
+            page.click("#component-tree li:nth-child(" + (++index) + ") a");
             page.assertText(".catalog h2", name);
+            page.assertText("#component-tree [aria-current=page]", name);
             String tag = name.replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase(java.util.Locale.ROOT);
             if (!Boolean.TRUE.equals(page.evaluate("!!document.querySelector('.sample " + tag + "')")))
             {
                 throw new AssertionError("Missing sample for " + name);
             }
         }
+        page.setWindowWidth(1200);
+        page.await("active component tree link is in view", () -> Boolean.TRUE.equals(page.evaluate("""
+                (() => {
+                    const tree = document.querySelector('#component-tree');
+                    const item = tree.querySelector('[aria-current=page]').getBoundingClientRect();
+                    const bounds = tree.getBoundingClientRect();
+                    return tree.scrollTop > 0 && item.top >= bounds.top - 1 && item.bottom <= bounds.bottom + 1;
+                })()
+                """)));
     }
 
     private static void verifyTour(ComponentFixture<App> page)
@@ -374,9 +442,9 @@ public final class RenderingSmoke
                 document.querySelector('.sidebar a').getBoundingClientRect().bottom <=
                     document.querySelector('.sidebar a[href="/users"]').getBoundingClientRect().top
                 """)));
-        page.click(".history ax-button:first-child button");
+        page.update(app -> app.router.back());
         page.assertAttribute("ax-navbar a[href='/']", "aria-current", "page");
-        page.click(".history ax-button:last-child button");
+        page.update(app -> app.router.forward());
         page.assertAttribute("ax-navbar a[href='/users']", "aria-current", "page");
         for (String name : new String[]
         {
@@ -411,6 +479,11 @@ public final class RenderingSmoke
     {
         page.click("ax-tabs [role=tablist] button:nth-child(2)");
         page.click("ax-radio-button input");
+        if (!Boolean.TRUE.equals(page.evaluate(
+                "getComputedStyle(document.querySelector('ax-radio-button input:checked')).boxShadow !== 'none'")))
+        {
+            throw new AssertionError("Missing ax-radio-button selection indicator");
+        }
         page.click("ax-date-picker .trigger");
         page.click("ax-date-picker .next");
         page.click("ax-date-picker .previous");

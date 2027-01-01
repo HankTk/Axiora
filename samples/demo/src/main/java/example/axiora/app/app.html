@@ -5,8 +5,25 @@
 
 <app-header></app-header>
 <div
-    class="layout">
+    class="layout"
+    [class.sidebar-closed]="!sidebarOpen()">
+    <button
+        type="button"
+        class="sidebar-toggle btn btn-sm"
+        [class.controls-page]="inControls()"
+        aria-controls="app-sidebar"
+        [attr.aria-expanded]="sidebarOpen()"
+        aria-label="{{ i18n(sidebarAction()) }}"
+        title="{{ i18n(sidebarAction()) }}"
+        (click)="toggleSidebar()">
+        <i
+            class="bi fs-6"
+            [class.bi-chevron-left]="sidebarOpen()"
+            [class.bi-chevron-right]="!sidebarOpen()"
+            aria-hidden="true"></i>
+    </button>
     <ax-navbar
+        id="app-sidebar"
         class="sidebar"
         label="{{ i18n('nav.label') }}"
         toggleLabel="{{ i18n('nav.menu') }}">
@@ -27,35 +44,16 @@
             {{ i18n('users.title') }}
         </a>
         <a
-            routerLink="/ui">
+            routerLink="/ui"
+            [class.current]="inControls()">
             <i
                 class="bi bi-grid"
                 aria-hidden="true">
             </i>
             {{ i18n('ui.title') }}
         </a>
-        <div
-            class="history">
-            <ax-button
-                buttonClass="btn btn-sm quiet"
-                (action)="back()"
-                [disabled]="!router.canGoBack"
-                ariaLabel="{{ i18n('nav.back') }}"
-                title="{{ i18n('nav.back') }}"
-                iconClass="bi bi-arrow-left">
-            </ax-button>
-            <ax-button
-                buttonClass="btn btn-sm quiet"
-                (action)="forward()"
-                [disabled]="!router.canGoForward"
-                ariaLabel="{{ i18n('nav.forward') }}"
-                title="{{ i18n('nav.forward') }}"
-                iconClass="bi bi-arrow-right">
-            </ax-button>
-        </div>
     </ax-navbar>
-    <main>
+    <main [class.controls-page]="inControls()">
         <router-outlet></router-outlet>
     </main>
-    <footer>{{ i18n('app.footer') }}</footer>
 </div>

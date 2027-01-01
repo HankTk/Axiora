@@ -1,5 +1,5 @@
 /*
- * Axiora | core.gradle
+ * Axiora | build.gradle
  * Builds component services and the standard Java DOM binding engine.
  */
 

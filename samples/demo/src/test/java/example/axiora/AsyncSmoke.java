@@ -70,13 +70,11 @@ public final class AsyncSmoke
         check("action().click(); action().textContent.trim() === 'Cancel'");
         await("detail().textContent.includes('Alex') && action().textContent.trim() === 'Reload'");
         check("!detail().querySelector('ax-placeholder')");
-        check("""
-                action().click();
-                detail().querySelector("ax-breadcrumb a[href='/users']").click();
-                document.querySelector('.users .delete').click();
-                document.querySelector('nav button').click();
-                action().textContent.trim() === 'Cancel'
-                """);
+        page.evaluate("action().click()");
+        page.click("app-user-detail ax-breadcrumb a[href='/users']");
+        page.click(".users .delete");
+        page.update(app -> app.router.back());
+        check("action().textContent.trim() === 'Cancel'");
         await("detail().textContent.includes('This user is no longer available.')");
         page.assertText("ax-alert .alert-danger", "This user is no longer available.");
         check("action().textContent.trim() === 'Try again'");

@@ -1,5 +1,5 @@
 /*
- * Axiora | root.gradle
+ * Axiora | build.gradle
  * Configures shared project settings and Java compilation.
  */
 
@@ -8,7 +8,8 @@ plugins(
     id 'org.openjfx.javafxplugin' version '0.1.0' apply false
 })
 
-def workspace = rootDir.parentFile
+def scriptsDir = buildFile.parentFile
+def workspace = scriptsDir.parentFile
 layout.buildDirectory = new File(workspace, 'build')
 
 allprojects(
@@ -151,25 +152,23 @@ tasks.register('counterZip', Zip,
     destinationDirectory = layout.buildDirectory.dir('distributions')
     from(new File(workspace, 'samples/counter'),
     {
-        include 'src/**'
+        include 'src/**', 'build.gradle', 'settings.gradle'
     })
-    from('samples/counter/settings.gradle',
+    from(scriptsDir,
+    {
+        include 'gradlew.bat', 'gradle/wrapper/**'
+    })
+    from(new File(scriptsDir, 'javafx-distribution.gradle'),
     {
         into 'gradle'
-    })
-    from(rootDir,
-    {
-        into 'gradle'
-        include 'gradlew.bat', 'wrapper/**', 'samples/counter.gradle', 'javafx-distribution.gradle'
     })
     from(new File(workspace, 'licenses'),
     {
         into 'licenses'
     })
     from(new File(workspace, 'LICENSE'))
-    from('gradlew',
+    from(new File(scriptsDir, 'gradlew'),
     {
-        into 'gradle'
         filePermissions(
         {
             unix('rwxr-xr-x')
@@ -202,11 +201,11 @@ tasks.register('releaseZip', Zip,
     from(workspace,
     {
         include 'LICENSE', 'docs/**/*.md', 'docs/images/*.png'
-        include '.github/workflows/release-check.yml', 'gradle/*.gradle', 'gradle/gradlew.bat', 'gradle/wrapper/**', 'licenses/**'
-        include 'gradle/libraries/*.gradle', 'gradle/samples/*.gradle'
+        include '.github/workflows/release-check.yml', 'gradle/*.gradle', 'gradle/gradlew.bat', 'gradle/gradle/wrapper/**', 'licenses/**'
+        include 'settings.gradle', 'libraries/*/build.gradle', 'samples/*/build.gradle'
         include 'samples/demo/src/**'
         include 'libraries/*/src/**'
-        include 'samples/counter/src/**', 'gradle/samples/counter/settings.gradle'
+        include 'samples/counter/src/**', 'samples/counter/settings.gradle'
     })
     from(workspace,
     {
