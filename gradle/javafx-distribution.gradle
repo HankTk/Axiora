@@ -58,6 +58,11 @@ if (project != rootProject)
     def entryPoint = application.mainClass
     def identifier = "io.axiora.${project.name}".toString()
     def appVersion = project.version.toString()
+    def icon = file('src/main/icons/Axiora.icns')
+    if (icon.isFile() && System.getProperty('os.name').startsWith('Mac'))
+    {
+        tasks.named('run', { jvmArgs "-Xdock:icon=${icon.absolutePath}" })
+    }
 
     def appInput = tasks.register('prepareAppInput', Sync,
     {
@@ -75,6 +80,10 @@ if (project != rootProject)
         group = 'distribution'
         description = "Package ${appName} as a self-contained macOS application."
         inputs.dir(appInput.map { it.destinationDir })
+        if (icon.isFile())
+        {
+            inputs.file(icon)
+        }
         inputs.property('mainClass', entryPoint)
         inputs.property('version', appVersion)
         inputs.file(jdk.map { it.file('release') })
@@ -95,6 +104,10 @@ if (project != rootProject)
                 '--java-options', '--module-path=$APPDIR',
                 '--java-options', '--add-modules=javafx.web',
                 '--java-options', '--enable-native-access=javafx.graphics,javafx.web'
+            if (icon.isFile())
+            {
+                args '--icon', icon
+            }
         })
         doLast(
         {

@@ -13,6 +13,7 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.concurrent.Worker;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 public class Main extends Application
@@ -32,6 +33,7 @@ public class Main extends Application
             messages.setLocale(Locale.ENGLISH);
         }
         windowTitle = Effect.create(() -> stage.setTitle(messages.translate("window.title")));
+        stage.getIcons().add(new Image(Main.class.getResource("/axiora.png").toExternalForm()));
         stage.setScene(new Scene(axiora.view()));
         stage.setWidth(1400);
         stage.setHeight(900);
