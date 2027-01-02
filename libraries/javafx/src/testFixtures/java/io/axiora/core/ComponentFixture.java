@@ -111,6 +111,11 @@ public final class ComponentFixture<T> implements AutoCloseable
         checkFailures();
     }
 
+    public javafx.scene.image.WritableImage snapshot()
+    {
+        return fx(() -> view.view().snapshot(null, null));
+    }
+
     /** Resize the fixture window. Await the resulting layout before measuring it. */
     public void setWindowWidth(double width)
     {

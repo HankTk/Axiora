@@ -10,7 +10,9 @@
                 [attr.aria-pressed]="type() == 'pie'" (click)="select('pie')">{{ i18n('ui.chart.pie') }}</button>
     </div>
     <ax-chart [type]="type()" label="{{ i18n(title()) }}" [items]="cities()" [series]="trends()"></ax-chart>
-    <div class="mt-4">
+    <div class="mt-4 d-flex flex-wrap gap-3">
         <ax-checkbox label="{{ i18n('ui.chart.previous') }}" [(checked)]="previous"></ax-checkbox>
+        <ax-checkbox *axIf="type() == 'horizontal' || type() == 'vertical'" class="group-toggle"
+                label="{{ i18n('ui.chart.grouped') }}" [(checked)]="grouped"></ax-checkbox>
     </div>
 </app-controls>

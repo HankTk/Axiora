@@ -1,7 +1,7 @@
 <figure>
     <figcaption>{{ label() }}</figcaption>
     <p *axIf="empty()">{{ emptyText() }}</p>
-    <ul class="bars" *axIf="type() == 'horizontal' || type() == 'vertical'" [class.vertical]="type() == 'vertical'">
+    <ul class="bars" *axIf="series().isEmpty() && (type() == 'horizontal' || type() == 'vertical')" [class.vertical]="type() == 'vertical'">
         <li *axFor="let bar of bars()">
             <span>{{ bar.item.label }}</span>
             <span class="track" aria-hidden="true">
@@ -11,6 +11,26 @@
             <strong>{{ bar.item.value }}</strong>
         </li>
     </ul>
+    <div class="grouped" *axIf="!series().isEmpty() && (type() == 'horizontal' || type() == 'vertical')">
+        <ul class="legend">
+            <li *axFor="let key of legend()"><span class="key" [attr.style]="key.style"></span>{{ key.name }}</li>
+        </ul>
+        <ul class="groups" [class.vertical]="type() == 'vertical'">
+            <li *axFor="let group of groups()">
+                <strong>{{ group.label }}</strong>
+                <div class="entries">
+                    <div class="entry" *axFor="let entry of group.entries" [attr.style]="entry.key.style">
+                        <span class="series-name">{{ entry.key.name }}</span>
+                        <span class="track" aria-hidden="true">
+                            <span class="axis" [attr.style]="entry.bar.axis"></span>
+                            <span class="bar" [attr.style]="entry.bar.style"></span>
+                        </span>
+                        <span class="value">{{ entry.bar.item.value }}</span>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
     <div class="line" *axIf="type() == 'line' && !empty()">
         <div [attr.style]="lineWidth()">
             <div class="plot" aria-hidden="true">
@@ -41,7 +61,11 @@
         </div>
     </div>
     <div class="distribution" *axIf="type() == 'pie' && !slices().isEmpty()">
-        <div class="pie" aria-hidden="true" [attr.style]="pieStyle()"></div>
+        <div class="pie" aria-hidden="true">
+            <svg *axFor="let slice of slices()" viewBox="0 0 100 100">
+                <path [attr.d]="slice.path" [attr.fill]="slice.color"></path>
+            </svg>
+        </div>
         <ul>
             <li *axFor="let slice of slices()">
                 <span class="swatch" aria-hidden="true" [attr.style]="slice.style"></span>

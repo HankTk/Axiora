@@ -20,13 +20,7 @@ public class AxChart
     public record Item(String label, long value) {}
     public record Bar(Item item, String style, String axis) {}
 
-    public record Slice(Item item, String color, String style)
-    {
-        private Slice(Item item, String color)
-        {
-            this(item, color, "background-color:" + color);
-        }
-    }
+    public record Slice(Item item, String color, String style, String path) {}
 
     @Input
     public final Signal<String> type = signal("horizontal");
@@ -66,7 +60,7 @@ public class AxChart
             if (values.size() != first.size() || IntStream.range(0, first.size())
                     .anyMatch(i -> !first.get(i).label().equals(values.get(i).label())))
             {
-                throw new IllegalArgumentException("Line series must use the same labels in the same order");
+                throw new IllegalArgumentException("Chart series must use the same labels in the same order");
             }
         }
         return first.isEmpty() ? List.of() : series.get();
@@ -87,34 +81,54 @@ public class AxChart
 
     private final Computed<Scale> scale = new Computed<>(() ->
     {
-        var values = type.get().equals("line")
-                ? datasets.get().stream().flatMap(dataset -> dataset.values().stream())
-                : items.get().stream();
-        var stats = values.mapToLong(Item::value).summaryStatistics();
+        var stats = datasets.get().stream().flatMap(dataset -> dataset.values().stream())
+                .mapToLong(Item::value).summaryStatistics();
         double min = Math.min(0, stats.getMin());
         double max = Math.max(0, stats.getMax());
         double range = Math.max(1, max - min);
         return new Scale(Math.abs(min) / range * 100, range);
     });
 
-    public final Computed<List<Bar>> bars = new Computed<>(() ->
+    private Bar bar(Item item)
     {
         var axis = scale.get();
         boolean vertical = type.get().equals("vertical");
         String offset = vertical ? "bottom:" : "left:";
         String length = vertical ? "height:" : "width:";
-        return items.get().stream().map(item ->
-        {
-            double start = Math.min(axis.zero(), axis.position(item.value()));
-            return new Bar(item, offset + start + "%;" + length + axis.size(item.value()) + "%",
-                    offset + axis.zero() + "%");
-        }).toList();
+        double start = Math.min(axis.zero(), axis.position(item.value()));
+        return new Bar(item, offset + start + "%;" + length + axis.size(item.value()) + "%",
+                offset + axis.zero() + "%");
+    }
+
+    public final Computed<List<Bar>> bars = new Computed<>(() -> items.get().stream().map(this::bar).toList());
+
+    public record Key(String name, String style) {}
+    public record Entry(Key key, Bar bar) {}
+    public record Group(String label, List<Entry> entries) {}
+
+    public final Computed<List<Key>> legend = new Computed<>(() ->
+    {
+        var data = datasets.get();
+        return IntStream.range(0, data.size())
+                .mapToObj(i -> new Key(data.get(i).name(), "color:" + COLORS[i % COLORS.length]))
+                .toList();
     });
 
     public final Computed<String> baseline = new Computed<>(() -> "bottom:" + scale.get().zero() + "%");
 
     public final Computed<List<Item>> categories = new Computed<>(() ->
             datasets.get().isEmpty() ? List.of() : datasets.get().getFirst().values());
+
+    public final Computed<List<Group>> groups = new Computed<>(() ->
+    {
+        var data = datasets.get();
+        var keys = legend.get();
+        var labels = categories.get();
+        return IntStream.range(0, labels.size()).mapToObj(i ->
+                new Group(labels.get(i).label(), IntStream.range(0, data.size())
+                        .mapToObj(j -> new Entry(keys.get(j), bar(data.get(j).values().get(i))))
+                        .toList())).toList();
+    });
 
     public final Computed<String> lineWidth = new Computed<>(() ->
             "min-width:calc(var(--key-width) + " + categories.get().size() * 5 + "rem)");
@@ -136,7 +150,7 @@ public class AxChart
                 path.add(x + "," + (100 - y));
                 markers.add("bottom:" + y + "%");
             }
-            return new Line(dataset, "color:" + COLORS[i % COLORS.length], path.toString(), List.copyOf(markers));
+            return new Line(dataset, legend.get().get(i).style(), path.toString(), List.copyOf(markers));
         }).toList();
     });
 
@@ -149,34 +163,42 @@ public class AxChart
         {
             return List.of();
         }
-        return IntStream.range(0, data.size())
-                .mapToObj(i -> new Slice(data.get(i), COLORS[i % COLORS.length]))
-                .toList();
+        double total = data.stream().mapToDouble(Item::value).sum();
+        double sum = 0;
+        var result = new ArrayList<Slice>();
+        for (int i = 0; i < data.size(); i++)
+        {
+            var item = data.get(i);
+            String color = COLORS[i % COLORS.length];
+            double start = sum / total;
+            sum += item.value();
+            double end = i == data.size() - 1 ? 1 : sum / total;
+            result.add(new Slice(item, color, "background-color:" + color, sector(start, end)));
+        }
+        return List.copyOf(result);
     });
 
-    public final Computed<Boolean> empty = new Computed<>(() -> switch (type.get())
+    // Draw clockwise from twelve o'clock. Two arcs also cover a single full-circle slice.
+    private static String sector(double start, double end)
     {
-        case "line" -> datasets.get().isEmpty();
-        case "pie" -> slices.get().isEmpty();
-        default -> items.get().isEmpty();
-    });
-
-    public final Computed<String> pieStyle = new Computed<>(() ->
-    {
-        var data = slices.get();
-        if (data.isEmpty())
+        if (end <= start)
         {
             return "";
         }
-        double total = data.stream().mapToDouble(slice -> slice.item().value()).sum();
-        double sum = 0;
-        var stops = new StringJoiner(",", "background:conic-gradient(", ")");
-        for (var slice : data)
-        {
-            double start = sum / total * 100;
-            sum += slice.item().value();
-            stops.add(slice.color() + " " + start + "% " + sum / total * 100 + "%");
-        }
-        return stops.toString();
+        String arc = " A50 50 0 0 1 ";
+        return "M50 50 L" + rim(start) + arc + rim((start + end) / 2) + arc + rim(end) + " Z";
+    }
+
+    private static String rim(double fraction)
+    {
+        double angle = fraction * 2 * Math.PI;
+        return (50 + 50 * Math.sin(angle)) + " " + (50 - 50 * Math.cos(angle));
+    }
+
+    public final Computed<Boolean> empty = new Computed<>(() -> switch (type.get())
+    {
+        case "line", "vertical", "horizontal" -> datasets.get().isEmpty();
+        case "pie" -> slices.get().isEmpty();
+        default -> items.get().isEmpty();
     });
 }

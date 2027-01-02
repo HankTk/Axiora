@@ -236,6 +236,49 @@ public final class RenderingSmoke
         }
     }
 
+    private static void verifyPie(ComponentFixture<App> page, int... values)
+    {
+        page.evaluate("document.querySelector('ax-chart .pie').scrollIntoView({block:'center'})");
+        double total = java.util.Arrays.stream(values).sum();
+        page.await("rendered pie sectors match city totals", () ->
+        {
+            String pie = "document.querySelector('ax-chart .pie').getBoundingClientRect()";
+            double radius = ((Number) page.evaluate(pie + ".width")).doubleValue() / 2;
+            double x = ((Number) page.evaluate(pie + ".left")).doubleValue() + radius;
+            double y = ((Number) page.evaluate(pie + ".top")).doubleValue() + radius;
+            var image = page.snapshot();
+            if (radius <= 0 || x < radius || y < radius || x + radius > image.getWidth() || y + radius > image.getHeight())
+            {
+                return false;
+            }
+            int[] colors = { 0x007765, 0x4778b4, 0xd58a32 };
+            int[] counts = new int[colors.length];
+            for (int degree = 0; degree < 360; degree++)
+            {
+                double angle = Math.toRadians(degree);
+                int px = (int) (x + radius * .8 * Math.sin(angle));
+                int py = (int) (y - radius * .8 * Math.cos(angle));
+                int rgb = image.getPixelReader().getArgb(px, py) & 0xffffff;
+                for (int i = 0; i < colors.length; i++)
+                {
+                    if (rgb == colors[i])
+                    {
+                        counts[i]++;
+                    }
+                }
+            }
+            for (int i = 0; i < values.length; i++)
+            {
+                // Allow a few antialiased pixels at each boundary.
+                if (Math.abs(counts[i] - 360 * values[i] / total) > 5)
+                {
+                    return false;
+                }
+            }
+            return true;
+        });
+    }
+
     private static void verifyCatalog(ComponentFixture<App> page)
     {
         page.await("edge-to-edge controls layout", () -> Boolean.TRUE.equals(page.evaluate("""
@@ -298,6 +341,13 @@ public final class RenderingSmoke
             page.assertText("#component-tree [aria-current=page]", name);
             if (name.equals("AxChart"))
             {
+                page.assertText("ax-chart .legend li:first-child", "Tokyo");
+                page.assertText("ax-chart .groups li:last-child .entry:first-child .value", "156");
+                page.await("six horizontal groups of three bars", () -> Boolean.TRUE.equals(page.evaluate("""
+                        document.querySelectorAll('ax-chart .groups .bar').length === 18 &&
+                        document.querySelector('ax-chart .groups .bar').offsetWidth > 0
+                        """)));
+                page.click(".group-toggle input");
                 page.assertText("ax-chart li:nth-child(2) strong", "-12");
                 page.assertAttribute("ax-chart .track", "aria-hidden", "true");
                 page.click(".sample ax-checkbox input");
@@ -309,6 +359,15 @@ public final class RenderingSmoke
                 page.click(".chart-types button:nth-child(2)");
                 page.await("vertical bar", () -> Boolean.TRUE.equals(page.evaluate(
                         "document.querySelector('ax-chart .vertical .negative').offsetHeight > 0")));
+                page.click(".group-toggle input");
+                page.assertText("ax-chart .vertical li:last-child .entry:first-child .value", "120");
+                page.await("vertical series share a scale", () -> Boolean.TRUE.equals(page.evaluate("""
+                        (() => {
+                            const bars = document.querySelectorAll('ax-chart .vertical .bar');
+                            return bars.length === 18 && bars[0].offsetHeight > 0 &&
+                                Math.abs(bars[15].offsetHeight - 2 * bars[0].offsetHeight) <= 1;
+                        })()
+                        """)));
                 page.click(".chart-types button:nth-child(3)");
                 page.await("three monthly series", () -> Boolean.TRUE.equals(page.evaluate("""
                         document.querySelectorAll('ax-chart .dot').length === 18 &&
@@ -322,14 +381,12 @@ public final class RenderingSmoke
                 page.click(".sample ax-checkbox input");
                 page.click(".chart-types button:nth-child(4)");
                 page.assertText("ax-chart li:first-child strong", "120");
-                page.await("pie slices", () -> Boolean.TRUE.equals(page.evaluate("""
-                        document.querySelector('ax-chart .pie').offsetHeight > 0 &&
-                        getComputedStyle(document.querySelector('ax-chart .pie')).backgroundImage.includes('conic-gradient')
-                        """)));
+                verifyPie(page, 120, 96, 84);
                 page.click(".sample ax-checkbox input");
                 page.assertText("ax-chart li:first-child strong", "156");
+                verifyPie(page, 156, 84, 108);
                 page.click(".chart-types button:first-child");
-                page.assertText("ax-chart li:nth-child(2) strong", "-12");
+                page.assertText("ax-chart .groups li:last-child .entry:first-child .value", "156");
             }
             String tag = name.replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase(java.util.Locale.ROOT);
             if (!Boolean.TRUE.equals(page.evaluate("!!document.querySelector('.sample " + tag + "')")))

@@ -21,12 +21,13 @@ import static io.axiora.reactive.Signals.signal;
 public class ChartExample
 {
     public final Signal<String> type = signal("horizontal");
+    public final Signal<Boolean> grouped = signal(true);
     public final Computed<String> title = new Computed<>(() ->
             switch (type.get())
             {
                 case "pie" -> "ui.chart.total";
                 case "line" -> "ui.chart.trend";
-                default -> "ui.chart.title";
+                default -> grouped.get() ? "ui.chart.trend" : "ui.chart.title";
             });
 
     public void select(String name)
@@ -37,6 +38,10 @@ public class ChartExample
     public final Signal<Boolean> previous = signal(false);
     public final Computed<List<Series>> trends = new Computed<>(() ->
     {
+        if (!type.get().equals("line") && !grouped.get())
+        {
+            return List.of();
+        }
         var end = YearMonth.now();
         int offset = previous.get() ? 0 : 1;
         return List.of(

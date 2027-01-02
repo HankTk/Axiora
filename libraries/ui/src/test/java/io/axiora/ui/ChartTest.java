@@ -55,10 +55,13 @@ class ChartTest
         chart.items.set(List.of(new Item("A", -1), new Item("B", 3)));
         assertTrue(chart.slices.get().isEmpty());
         chart.items.set(List.of(new Item("A", 0)));
-        assertEquals("", chart.pieStyle.get());
+        assertTrue(chart.slices.get().isEmpty());
         chart.items.set(List.of(new Item("A", 1), new Item("B", 3)));
-        assertTrue(chart.pieStyle.get().contains("0.0% 25.0%"));
-        assertTrue(chart.pieStyle.get().contains("25.0% 100.0%"));
+        assertTrue(chart.slices.get().getFirst().path().endsWith("100.0 50.0 Z"));
+        assertTrue(chart.slices.get().getLast().path().startsWith("M50 50 L100.0 50.0 "));
+        chart.items.set(List.of(new Item("A", 0), new Item("B", 5)));
+        assertTrue(chart.slices.get().getFirst().path().isEmpty());
+        assertEquals(2, chart.slices.get().getLast().path().chars().filter(c -> c == 'A').count());
     }
 
     @Test
@@ -88,5 +91,28 @@ class ChartTest
         chart.series.set(List.of(new Series("A", List.of(new Item("Jan", 1))),
                 new Series("B", List.of(new Item("Feb", 2)))));
         assertThrows(IllegalArgumentException.class, chart.lines::get);
+    }
+
+    @Test
+    void groupedBarsShareZeroAndColorsAcrossOrientations()
+    {
+        var chart = new AxChart();
+        chart.series.set(List.of(
+                new Series("A", List.of(new Item("Jan", -10), new Item("Feb", 0))),
+                new Series("B", List.of(new Item("Jan", 30), new Item("Feb", 10)))));
+        assertFalse(chart.empty.get());
+        var january = chart.groups.get().getFirst().entries();
+        assertEquals("left:25.0%", january.getFirst().bar().axis());
+        assertEquals("left:0.0%;width:25.0%", january.getFirst().bar().style());
+        assertEquals("left:25.0%;width:75.0%", january.getLast().bar().style());
+        assertNotEquals(january.getFirst().key().style(), january.getLast().key().style());
+        chart.type.set("vertical");
+        var february = chart.groups.get().getLast().entries();
+        assertEquals("bottom:25.0%;height:0.0%", february.getFirst().bar().style());
+        assertEquals("bottom:25.0%;height:25.0%", february.getLast().bar().style());
+        assertEquals(january.getLast().key(), february.getLast().key());
+        chart.series.set(List.of());
+        assertTrue(chart.empty.get());
+        assertTrue(chart.groups.get().isEmpty());
     }
 }

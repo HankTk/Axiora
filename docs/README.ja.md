@@ -283,7 +283,7 @@ Demo の **入力と日付** と **ツリーと表** で試せます。使用す
 - `AxTreeView` の `nodes` は `List<AxTreeView.Node>` です。各ノードにはツリー内で一意な ID、表示名、必要に応じて子のリストを渡します。選択値は ID です。
 - `AxDialog` は確認で true、キャンセルで false を通知します。フォーカス管理と Esc キーを有効にするにはルートの `globalScriptUrls` に `"/io/axiora/ui/AxDialog/ax-dialog.js"` を追加します。
 - `AxChart` `<ax-chart label="利用者数" [items]="cities()"></ax-chart>` に `List<AxChart.Item>` を渡します。各項目はラベルと符号付き整数の組です。`type` には横棒（既定の `horizontal`）、縦棒（`vertical`）、折れ線（`line`）、円（`pie`）を指定できます。`[type]="type()"` で動的に切り替えられます。円グラフは負の値を含む場合や合計がゼロの場合に `emptyText` を表示します。データがない場合の表示は `emptyText` で指定できます。[使用例](../samples/demo/src/main/java/example/axiora/app/pages/controls/ChartExample/ChartExample.java)。
-  折れ線を複数表示するには `[series]="trends()"` に `List<AxChart.Series>` を渡します。各系列に名前と同じ順序のラベルを持つ項目リストを指定します。全系列を共通の縮尺で描画し、系列未指定時は `items` を使います。
+  横棒・縦棒・折れ線で複数系列を表示するには `[series]="trends()"` に `List<AxChart.Series>` を渡します。各系列に名前と同じ順序のラベルを持つ項目リストを指定します。棒は項目ごとに並び、系列の色はグラフを切り替えても維持されます。全系列を共通の縮尺で描画し、系列未指定時は `items` を使います。
 - `AxDataGrid` では列見出しを押すたびに昇順・降順を切り替えます。大文字と小文字を区別せず文字列として比較します。各行は列数と同じ長さの文字列リストです。セルを押して編集し、保存すると `rowsChange` に元の行順の新しいリストを通知します。キャンセル時は変更しません。親が行データを差し替えると編集中の値は破棄されます。`[editable]="false"` で編集を無効にできます。永続化はアプリ側で行います。
 
 ### ライフサイクルと後処理
